@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Confitería en Mar del Plata desde 1949: medialunas, masas y tortas | Ochoa</title>
+<meta name="description" content="Confitería Ochoa: medialunas, masas finas, tortas, saladitos y servicio de lunch en Mar del Plata desde 1949. También catering para eventos. Encargá por teléfono.">
+<!-- Propuesta privada de Traka: no indexar -->
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:title" content="Confitería Ochoa · Mar del Plata desde 1949">
+<meta property="og:image" content="img/masas-finas.jpg">
+<meta property="og:locale" content="es_AR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:wght@400;500;600;700&family=Bodoni+Moda:ital,opsz,wght@1,6..96,700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Bakery","@id":"#ochoa","name":"Confitería Ochoa","alternateName":"Ochoa Catering y Confitería","foundingDate":"1949","description":"Confitería en Mar del Plata: medialunas, masas finas, tortas, saladitos, servicio de lunch y catering para eventos.","telephone":["+542234748469","+542234720656"],"image":"img/masas-finas.jpg","address":{"@type":"PostalAddress","streetAddress":"Independencia y Formosa","addressLocality":"Mar del Plata","addressRegion":"Buenos Aires","addressCountry":"AR"},"sameAs":["https://www.facebook.com/www.ochoacatering.com.ar/"],
+"hasOfferCatalog":{"@type":"OfferCatalog","name":"Vitrina","itemListElement":[
+{"@type":"Offer","itemOffered":{"@type":"Product","name":"Medialunas","image":"img/medialunas.jpg"}},
+{"@type":"Offer","itemOffered":{"@type":"Product","name":"Masas finas","image":"img/masas-finas.jpg"}},
+{"@type":"Offer","itemOffered":{"@type":"Product","name":"Tortas de confitería","image":"img/torta-dulce-de-leche.jpg"}},
+{"@type":"Offer","itemOffered":{"@type":"Product","name":"Selva negra","image":"img/selva-negra.jpg"}},
+{"@type":"Offer","itemOffered":{"@type":"Product","name":"Milhojas de jamón y queso","image":"img/milhojas-jyq.jpg"}},
+{"@type":"Offer","itemOffered":{"@type":"Product","name":"Saladitos y piononitos","image":"img/saladitos.jpg"}},
+{"@type":"Offer","itemOffered":{"@type":"Service","name":"Servicio de lunch para 10 o 20 personas"}},
+{"@type":"Offer","itemOffered":{"@type":"Service","name":"Catering para eventos sociales y corporativos"}}]}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"¿Cómo encargo tortas, masas o un lunch?","acceptedAnswer":{"@type":"Answer","text":"Llamanos al (0223) 474-8469 o al 472-0656 y contanos qué necesitás y para qué día."}},
+{"@type":"Question","name":"¿Qué trae el lunch para 10 personas?","acceptedAnswer":{"@type":"Answer","text":"Saladitos y piononitos, chips de jamón y queso, chips negritos, petit sacramentos de lomo, sándwiches triples de miga, fosforitos, brochettes de lomo y pollo y empanaditas de carne."}},
+{"@type":"Question","name":"¿Hacen catering para eventos?","acceptedAnswer":{"@type":"Answer","text":"Sí: casamientos, 15 años y eventos de empresa, con carpas para 50 a 600 personas y salones frente al mar."}},
+{"@type":"Question","name":"¿Desde cuándo existe Ochoa?","acceptedAnswer":{"@type":"Answer","text":"Confitería Ochoa elabora pastelería en Mar del Plata desde 1949."}}]}
+]}
+</script>
+
+<style>
+/*
+VOICE   La confitería de siempre, mostrada como una vitrina: pocas palabras, mucho producto. Hablás como el mostrador: "¿qué te llevás?".
+IDEA    La vitrina y la caja de masas: fondo blanco de mostrador, fotos enormes de producto y el borde festoneado del papel de las bandejas.
+PICTURE Fotos reales de su producto, corregidas de color, siempre protagonistas y grandes; los salones quedan como sección secundaria.
+COLOUR  Blanco de mostrador y gris azúcar de fondo; azul Ochoa (el de su logo) para texto y botones; dulce de leche como único acento.
+TYPE    Bricolage Grotesque (titulares, apretada y golosa) + Hanken Grotesk (texto). Bodoni solo para el logotipo "Ochoa".
+*/
+:root{
+  --blanco:#FFFFFF;--azucar:#F2F3F7;--azucar-2:#E6E8EF;--linea:#DCDFE8;
+  --ochoa:#13204A;--ochoa-2:#24336A;--gris:#5A6078;
+  --ddl:#B9731C;--ddl-claro:#F6E7CF;
+  --tit:"Bricolage Grotesque", system-ui, sans-serif;
+  --txt:"Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --logo:"Bodoni Moda", Didot, Georgia, serif;
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;scroll-padding-top:20px}
+body{font-family:var(--txt);background:var(--blanco);color:var(--ochoa);font-size:17.5px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body.bloq{overflow:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ddl);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:var(--tit);font-weight:700;font-stretch:80%;line-height:.95;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(2.4rem,5vw,4.4rem)}
+.lead{font-size:1.12rem;color:var(--gris);max-width:48ch}
+section{padding:84px 0}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;font:600 1rem/1 var(--txt);padding:1.05em 1.5em;border-radius:999px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:background .2s,color .2s,transform .12s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-ochoa{background:var(--ochoa);color:var(--blanco)}
+.btn-linea{border-color:var(--ochoa);color:var(--ochoa);background:transparent}
+@media (hover:hover) and (pointer:fine){
+  .btn-ochoa:hover{background:var(--ochoa-2)}
+  .btn-linea:hover{background:var(--azucar)}
+}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+
+/* borde festoneado de bandeja de confitería */
+.festón{position:relative}
+.festón::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:12px;background:radial-gradient(circle at 9px 12px,var(--fondo-feston,#fff) 8.5px,transparent 9px) repeat-x;background-size:18px 12px;pointer-events:none}
+
+/* HEADER */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s;padding-top:env(safe-area-inset-top,0px)}
+.top.borde{border-color:var(--linea)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marca b{font-family:var(--logo);font-style:italic;font-weight:700;font-size:2rem;line-height:1;color:var(--ochoa)}
+.marca svg{width:30px;height:auto}
+.marca span{font-size:.78rem;color:var(--gris);line-height:1.2}
+.menu{display:flex;gap:30px}
+.menu a{text-decoration:none;font-weight:500}
+@media (hover:hover) and (pointer:fine){.menu a:hover{color:var(--ddl)}}
+.top .btn{padding:.8em 1.3em;font-size:.95rem}
+
+/* HERO */
+.hero{padding:36px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center}
+.kicker{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ddl);margin-bottom:18px}
+.kicker svg{width:34px}
+.hero h1{font-size:clamp(3.2rem,5.6vw,5.6rem);font-stretch:76%;font-weight:750}
+.hero .lead{margin:22px 0 28px}
+.mosaico{display:grid;grid-template-columns:1.15fr .85fr;grid-template-rows:1fr 1fr;gap:14px;height:min(620px,72vh);min-height:460px;position:relative}
+.mosaico figure{margin:0;position:relative;border-radius:22px;overflow:hidden;background:var(--azucar)}
+.mosaico figure:first-of-type{grid-row:span 2}
+.mosaico img{width:100%;height:100%;object-fit:cover}
+.mosaico figcaption{position:absolute;left:14px;bottom:14px;background:var(--blanco);color:var(--ochoa);font-weight:600;font-size:.9rem;padding:.45em .9em;border-radius:999px;box-shadow:0 8px 20px -10px rgba(19,32,74,.45)}
+.sello{position:absolute;left:-46px;top:50%;width:132px;height:132px;transform:translateY(-50%);z-index:3;border-radius:50%;background:var(--ddl-claro);display:grid;place-items:center;box-shadow:0 14px 30px -14px rgba(19,32,74,.5)}
+.sello svg{position:absolute;inset:0;width:100%;height:100%;animation:gira 22s linear infinite}
+.sello b{font-family:var(--tit);font-stretch:80%;font-weight:800;font-size:2rem;line-height:1;color:var(--ochoa)}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+/* CINTA DE PRODUCTOS */
+.cinta{border-block:1px solid var(--linea);overflow:hidden;padding:18px 0;background:var(--blanco)}
+.cinta ul{list-style:none;display:flex;align-items:center;gap:34px;width:max-content;animation:cinta 34s linear infinite}
+.cinta li{display:flex;align-items:center;gap:34px;font-family:var(--tit);font-stretch:80%;font-weight:700;font-size:2.1rem;white-space:nowrap}
+.cinta li svg{width:38px;flex:none}
+@keyframes cinta{to{transform:translateX(-50%)}}
+
+/* VITRINA */
+.vitrina{background:var(--azucar)}
+.vitrina .cab{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:36px}
+.productos{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.prod{all:unset;box-sizing:border-box;display:flex;flex-direction:column;width:100%;height:100%;background:var(--blanco);border-radius:22px;overflow:hidden;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .25s var(--ease),box-shadow .25s}
+.prod:focus-visible{outline:3px solid var(--ddl);outline-offset:4px}
+.prod .foto{aspect-ratio:5/4;overflow:hidden}
+.prod .foto img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.prod .info{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prod h3{font-size:2rem}
+.prod p{color:var(--gris);font-size:.98rem}
+.prod .pedir{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.prod .pedir i{width:40px;height:40px;border-radius:50%;background:var(--ochoa);color:var(--blanco);display:grid;place-items:center;font-style:normal;transition:transform .2s var(--ease)}
+.prod .pedir i svg{width:18px;height:18px}
+.prod:active{transform:scale(.98)}
+@media (hover:hover) and (pointer:fine){
+  .prod:hover{box-shadow:0 24px 40px -26px rgba(19,32,74,.5);transform:translateY(-4px)}
+  .prod:hover .foto img{transform:scale(1.05)}
+  .prod:hover .pedir i{transform:rotate(90deg)}
+}
+.productos li:first-child{grid-column:span 2}
+.productos li:first-child .prod{flex-direction:row}
+.productos li:first-child .foto{aspect-ratio:auto;flex:1.4}
+.productos li:first-child .info{flex:1;justify-content:flex-end;padding:30px}
+.productos li:first-child h3{font-size:3.2rem}
+
+/* POPUP DE PRODUCTO */
+dialog{color:var(--ochoa);border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;inset:0;overflow:hidden}
+dialog::backdrop{background:rgba(19,32,74,.45);backdrop-filter:blur(4px)}
+.hoja{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(940px,calc(100% - 48px));max-height:calc(100dvh - 48px);background:var(--blanco);border-radius:26px;display:grid;grid-template-columns:1.1fr .9fr;overflow:hidden;box-shadow:0 40px 80px -30px rgba(19,32,74,.55)}
+.hoja .ph{position:relative;min-height:440px}
+.hoja .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hoja .cont{padding:40px 36px 32px;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column}
+.hoja h3{font-size:3rem}
+.hoja .desc{color:var(--gris);margin-top:12px;font-size:1.05rem}
+.hoja .como{margin-top:22px;padding:18px;border-radius:16px;background:var(--azucar)}
+.hoja .como b{display:block;margin-bottom:4px}
+.hoja .como span{color:var(--gris);font-size:.95rem}
+.hoja .acciones{margin-top:auto;padding-top:22px}
+.cerrar{position:absolute;top:14px;right:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--blanco);color:var(--ochoa);display:grid;place-items:center;cursor:pointer;touch-action:manipulation;box-shadow:0 6px 18px -8px rgba(19,32,74,.5)}
+.cerrar svg{width:18px;height:18px}
+dialog[open] .hoja{animation:sube .38s var(--ease)}
+@keyframes sube{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
+
+/* LUNCH */
+.lunch .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.lunch .foto{border-radius:26px;overflow:hidden;aspect-ratio:1/1}
+.lunch .foto img{width:100%;height:100%;object-fit:cover}
+.lunch .lead{margin:16px 0 26px}
+.ticket{background:var(--azucar);border-radius:6px;padding:26px 26px 22px;position:relative;--fondo-feston:#fff}
+.ticket::before,.ticket::after{content:"";position:absolute;left:0;right:0;height:12px;background:radial-gradient(circle at 9px 0,#fff 8.5px,transparent 9px) repeat-x;background-size:18px 12px}
+.ticket::before{top:0}
+.ticket::after{bottom:0;transform:scaleY(-1)}
+.ticket .t-cab{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px dashed var(--linea);padding:8px 0 12px;margin-bottom:10px}
+.ticket .t-cab b{font-family:var(--tit);font-stretch:80%;font-size:1.7rem}
+.ticket .t-cab span{color:var(--gris);font-size:.92rem}
+.ticket ul{list-style:none;display:grid;gap:6px}
+.ticket li{display:grid;grid-template-columns:34px 1fr;gap:8px;font-size:.98rem}
+.ticket li b{font-family:var(--tit);font-stretch:80%;font-size:1.2rem;color:var(--ddl);text-align:right}
+.ticket .t-pie{border-top:1.5px dashed var(--linea);margin-top:12px;padding:12px 0 6px;color:var(--gris);font-size:.92rem}
+.lunch .acciones{margin-top:24px}
+
+/* EVENTOS */
+.eventos{background:var(--azucar)}
+.eventos .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.eventos .fotos{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+.eventos .fotos img{width:100%;height:100%;object-fit:cover;border-radius:20px;aspect-ratio:3/4}
+.eventos .fotos figure{margin:0;position:relative}
+.eventos .fotos figcaption{position:absolute;left:12px;bottom:12px;background:var(--blanco);font-weight:600;font-size:.85rem;padding:.4em .8em;border-radius:999px}
+.eventos .lead{margin:16px 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chips span{padding:.45em .9em;border-radius:999px;background:var(--blanco);border:1px solid var(--linea);font-weight:500;font-size:.95rem}
+.datos{list-style:none;display:grid;gap:8px;margin-bottom:26px}
+.datos li{display:flex;gap:10px;color:var(--gris)}
+.datos li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ddl);margin-top:.6em;flex:none}
+.datos strong{color:var(--ochoa)}
+
+/* DESDE 1949 */
+.historia .cifras{list-style:none;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;align-items:end;margin-bottom:54px}
+.historia .cifras b{display:block;white-space:nowrap;font-family:var(--tit);font-stretch:75%;font-weight:800;font-size:clamp(3rem,6vw,6rem);line-height:.85}
+.historia .cifras li:first-child b{color:var(--ddl);font-size:clamp(5rem,13vw,12rem)}
+.historia .cifras span{display:block;color:var(--gris);margin-top:10px;max-width:28ch}
+.clientes p{font-weight:600;margin-bottom:14px}
+.clientes ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 10px}
+.clientes li{padding:.5em 1em;border-radius:999px;border:1px solid var(--linea);font-size:.95rem;color:var(--ochoa-2)}
+
+/* ENCARGAR + FAQ */
+.encargar{padding-top:0}
+.encargar .caja{background:var(--azucar);border-radius:30px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.encargar .tels{display:grid;gap:4px;margin:24px 0 10px}
+.encargar .tels a{font-family:var(--tit);font-stretch:80%;font-weight:700;font-size:2.4rem;line-height:1.05;text-decoration:none}
+.encargar .dir{color:var(--gris)}
+.encargar .acciones{margin-top:24px}
+.encargar details{border-bottom:1px solid var(--linea)}
+.encargar details:first-child{border-top:1px solid var(--linea)}
+.encargar summary{list-style:none;cursor:pointer;padding:18px 40px 18px 0;font-weight:600;font-size:1.05rem;position:relative;touch-action:manipulation}
+.encargar summary::-webkit-details-marker{display:none}
+.encargar summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:1.5rem;color:var(--ddl);transition:transform .25s}
+.encargar details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.encargar details p{padding:0 0 18px;color:var(--gris);max-width:60ch}
+
+footer{padding:36px 0 100px;border-top:1px solid var(--linea);color:var(--gris);font-size:.93rem}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{font-family:var(--logo);font-style:italic;color:var(--ochoa);font-size:1.4rem;margin-right:8px}
+
+.firma{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--blanco);border:1px solid var(--linea);border-radius:999px;padding:.55em .95em .55em .75em;font:500 .8rem/1.2 system-ui,sans-serif;display:flex;align-items:center;gap:8px;box-shadow:0 10px 30px -12px rgba(19,32,74,.35);text-decoration:none;color:var(--ochoa)}
+.firma i{width:8px;height:8px;border-radius:50%;background:#E4572E}
+.barra{display:none}
+
+@media (max-width:1000px){
+  .menu{display:none}
+  .hero .wrap,.lunch .wrap,.eventos .wrap,.encargar .caja{grid-template-columns:1fr;gap:32px}
+  .productos{grid-template-columns:1fr 1fr}
+  .sello{left:auto;right:-10px;top:-30px;transform:none;width:110px;height:110px}
+  .historia .cifras{grid-template-columns:1fr 1fr 1fr}
+}
+@media (max-width:680px){
+  body{font-size:16.5px}
+  .wrap{padding:0 18px}
+  section{padding:58px 0}
+  .top .wrap{height:64px}
+  .marca b{font-size:1.7rem}
+  .top .btn{padding:.75em 1.1em;font-size:.9rem}
+  .hero{padding:18px 0 36px}
+  .hero h1{font-size:3.1rem}
+  .hero .lead{margin:16px 0 22px}
+  .hero .acciones .btn{flex:1 1 auto}
+  .hero .wrap{gap:22px}
+  .mosaico{order:-1;height:330px;min-height:0;gap:10px;margin-right:10px}
+  .mosaico figure{border-radius:18px}
+  .sello{width:88px;height:88px;right:-14px;top:-16px}
+  .sello b{font-size:1.4rem}
+  .cinta li{font-size:1.6rem;gap:24px}
+  .cinta ul{gap:24px}
+  .vitrina .cab{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:24px}
+  .productos{gap:10px}
+  .productos li:first-child .prod{flex-direction:column}
+  .productos li:first-child .foto{aspect-ratio:16/10;flex:none}
+  .productos li:first-child .info{padding:18px}
+  .productos li:first-child h3{font-size:2.3rem}
+  .prod{border-radius:18px}
+  .prod .foto{aspect-ratio:1/1}
+  .prod .info{padding:12px 12px 14px;gap:4px}
+  .prod h3{font-size:1.45rem}
+  .prod p{font-size:.86rem;line-height:1.4}
+  .prod .pedir{font-size:.88rem;padding-top:8px}
+  .prod .pedir i{width:32px;height:32px}
+  .hoja{left:0;right:0;top:auto;bottom:0;transform:none;width:100%;max-height:92dvh;border-radius:24px 24px 0 0;grid-template-columns:1fr;grid-template-rows:260px auto}
+  .hoja .ph{min-height:0}
+  .hoja .cont{padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px))}
+  .hoja h3{font-size:2.4rem}
+  .hoja .acciones .btn{flex:1 1 auto}
+  dialog[open] .hoja{animation:hoja .4s var(--ease)}
+  @keyframes hoja{from{transform:translateY(100%)}to{transform:none}}
+  .lunch .foto{aspect-ratio:4/3}
+  .eventos .fotos img{aspect-ratio:4/5}
+  .historia .cifras{gap:12px;margin-bottom:36px}
+  .historia .cifras li:first-child{grid-column:1/-1}
+  .historia .cifras b{font-size:2.8rem}
+  .historia .cifras span{font-size:.88rem}
+  .encargar .caja{padding:32px 20px;border-radius:24px}
+  .encargar .tels a{font-size:2rem}
+  .firma{bottom:calc(80px + env(safe-area-inset-bottom,0px));right:12px}
+  .barra{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:25;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--linea)}
+  .barra .btn{padding:.95em .8em;font-size:.95rem}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="olas" viewBox="0 0 60 30"><path d="M2 8c8-6 14 6 22 0s14-6 22 0 10 2 12 0M2 16c8-6 14 6 22 0s14-6 22 0 10 2 12 0M2 24c8-6 14 6 22 0s14-6 22 0 10 2 12 0" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
+<symbol id="mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="tel" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Confitería Ochoa, inicio"><b>Ochoa</b><svg style="color:var(--ddl)" aria-hidden="true"><use href="#olas"/></svg><span>Confitería<br>y Catering</span></a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#vitrina">Vitrina</a>
+      <a href="#lunch">Lunch</a>
+      <a href="#eventos">Eventos</a>
+      <a href="#encargar">Encargar</a>
+    </nav>
+    <a class="btn btn-ochoa" href="tel:+542234748469"><svg aria-hidden="true"><use href="#tel"/></svg>Encargar</a>
+  </div>
+</header>
+
+<main id="inicio">
+
+<section class="hero" aria-labelledby="t-hero">
+  <div class="wrap">
+    <div>
+      <div class="kicker h-up"><svg aria-hidden="true" viewBox="0 0 60 30"><use href="#olas"/></svg>Confitería en Mar del Plata desde 1949</div>
+      <h1 id="t-hero" class="h-tit">Medialunas, masas y tortas de Mar del Plata</h1>
+      <p class="lead h-up">Lo de la vitrina de Ochoa, para tu desayuno, tu cumpleaños o la mesa de la oficina. Encargalo por teléfono y te lo dejamos listo.</p>
+      <div class="acciones h-up">
+        <a class="btn btn-ochoa" href="tel:+542234748469"><svg aria-hidden="true"><use href="#tel"/></svg>Encargar por teléfono</a>
+        <a class="btn btn-linea" href="#vitrina">Ver la vitrina</a>
+      </div>
+    </div>
+    <div class="mosaico">
+      <div class="sello" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text font-family="Hanken Grotesk, sans-serif" font-size="11.5" font-weight="700" letter-spacing="2.2" fill="#13204A"><textPath href="#circ">CONFITERÍA OCHOA · MAR DEL PLATA ·</textPath></text></svg>
+        <b>1949</b>
+      </div>
+      <figure class="m-foto"><img src="img/masas-finas.jpg" alt="Bandeja de masas finas de Confitería Ochoa" width="1044" height="587" fetchpriority="high" style="object-position:35% center"><figcaption>Masas finas</figcaption></figure>
+      <figure class="m-foto"><img src="img/medialunas.jpg" alt="Medialunas glaseadas de Ochoa" width="560" height="381"><figcaption>Medialunas</figcaption></figure>
+      <figure class="m-foto"><img src="img/selva-negra.jpg" alt="Torta selva negra con cerezas" width="1044" height="587" style="object-position:30% center"><figcaption>Selva negra</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<div class="cinta" aria-hidden="true"><ul>
+  <li>Medialunas<svg style="color:var(--ddl)"><use href="#olas"/></svg></li><li>Masas finas<svg style="color:var(--ddl)"><use href="#olas"/></svg></li><li>Tortas<svg style="color:var(--ddl)"><use href="#olas"/></svg></li><li>Saladitos<svg style="color:var(--ddl)"><use href="#olas"/></svg></li><li>Milhojas<svg style="color:var(--ddl)"><use href="#olas"/></svg></li><li>Lunch<svg style="color:var(--ddl)"><use href="#olas"/></svg></li>
+  <li>Medialunas<svg style="color:var(--ddl)"><use href="#olas"/></svg></li><li>Masas finas<svg style="color:var(--ddl)"><use href="#olas"/></svg></li><li>Tortas<svg style="color:var(--ddl)"><use href="#olas"/></svg></li><li>Saladitos<svg style="color:var(--ddl)"><use href="#olas"/></svg></li><li>Milhojas<svg style="color:var(--ddl)"><use href="#olas"/></svg></li><li>Lunch<svg style="color:var(--ddl)"><use href="#olas"/></svg></li>
+</ul></div>
+
+<section class="vitrina" id="vitrina" aria-labelledby="t-vit">
+  <div class="wrap">
+    <div class="cab">
+      <h2 id="t-vit">¿Qué te llevás hoy?</h2>
+      <p class="lead">Tocá cualquier producto para verlo de cerca y encargarlo.</p>
+    </div>
+    <ul class="productos">
+      <li><button class="prod" type="button" aria-haspopup="dialog"><span class="foto festón"><img src="img/masas-finas.jpg" alt="Masas finas surtidas" width="1044" height="587"></span><span class="info"><h3>Masas finas</h3><p>Bandejas surtidas para cumpleaños, visitas y reuniones: de chocolate, frutas, crema y merengue.</p><span class="pedir">Encargar <i><svg><use href="#mas"/></svg></i></span></span></button></li>
+      <li><button class="prod" type="button" aria-haspopup="dialog"><span class="foto festón"><img src="img/medialunas.jpg" alt="Medialunas glaseadas" width="560" height="381"></span><span class="info"><h3>Medialunas</h3><p>Doradas y glaseadas, las de la mesa marplatense de toda la vida.</p><span class="pedir">Encargar <i><svg><use href="#mas"/></svg></i></span></span></button></li>
+      <li><button class="prod" type="button" aria-haspopup="dialog"><span class="foto festón"><img src="img/torta-dulce-de-leche.jpg" alt="Porción de torta de confitería con dulce de leche" width="1044" height="587"></span><span class="info"><h3>Tortas</h3><p>Tortas de confitería para cumpleaños y celebraciones.</p><span class="pedir">Encargar <i><svg><use href="#mas"/></svg></i></span></span></button></li>
+      <li><button class="prod" type="button" aria-haspopup="dialog"><span class="foto festón"><img src="img/selva-negra.jpg" alt="Torta selva negra" width="1044" height="587"></span><span class="info"><h3>Selva negra</h3><p>Chocolate, crema y cerezas: un clásico de la vitrina.</p><span class="pedir">Encargar <i><svg><use href="#mas"/></svg></i></span></span></button></li>
+      <li><button class="prod" type="button" aria-haspopup="dialog"><span class="foto festón"><img src="img/milhojas-jyq.jpg" alt="Milhojas de jamón y queso" width="600" height="338"></span><span class="info"><h3>Milhojas de jamón y queso</h3><p>Hojaldre, jamón y queso para la picada o el lunch.</p><span class="pedir">Encargar <i><svg><use href="#mas"/></svg></i></span></span></button></li>
+    </ul>
+  </div>
+</section>
+
+<dialog id="ficha" aria-labelledby="f-tit"><article class="hoja">
+  <button class="cerrar" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="ph"><img src="" alt=""></div>
+  <div class="cont">
+    <h3 id="f-tit"></h3>
+    <p class="desc"></p>
+    <div class="como"><b>¿Cómo lo encargo?</b><span>Llamanos, contanos cuánto necesitás y para qué día, y te lo dejamos listo. Estamos en Independencia y Formosa.</span></div>
+    <div class="acciones">
+      <a class="btn btn-ochoa" href="tel:+542234748469"><svg aria-hidden="true"><use href="#tel"/></svg>474-8469</a>
+      <a class="btn btn-linea" href="tel:+542234720656">472-0656</a>
+    </div>
+  </div>
+</article></dialog>
+
+<section class="lunch" id="lunch" aria-labelledby="t-lun">
+  <div class="wrap">
+    <div class="foto"><img src="img/saladitos.jpg" alt="Saladitos del servicio de lunch de Ochoa" width="600" height="338"></div>
+    <div>
+      <h2 id="t-lun">Lunch armado, para 10 o para 20</h2>
+      <p class="lead">Para el cumpleaños, la reunión de la oficina o la previa. Así viene el de 10 personas:</p>
+      <div class="ticket">
+        <div class="t-cab"><b>Lunch para 10</b><span>Confitería Ochoa</span></div>
+        <ul>
+          <li><b>10</b><span>Saladitos surtidos y piononitos</span></li>
+          <li><b>10</b><span>Chips de jamón, queso y tomate</span></li>
+          <li><b>10</b><span>Chips negritos de jamón crudo y queso</span></li>
+          <li><b>10</b><span>Petit sacramentos de lomo</span></li>
+          <li><b>15</b><span>Sándwiches triples de miga surtidos</span></li>
+          <li><b>10</b><span>Fosforitos de jamón y queso</span></li>
+          <li><b>20</b><span>Brochettes calentitas de lomo y de pollo</span></li>
+          <li><b>15</b><span>Empanaditas de carne</span></li>
+        </ul>
+        <div class="t-pie">También lo armamos para 20 personas o más.</div>
+      </div>
+      <div class="acciones"><a class="btn btn-ochoa" href="tel:+542234748469"><svg aria-hidden="true"><use href="#tel"/></svg>Encargar un lunch</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="eventos" id="eventos" aria-labelledby="t-eve">
+  <div class="wrap">
+    <div class="fotos">
+      <figure><img src="img/mesa-evento.jpg" alt="Mesa de un evento con catering de Ochoa" width="880" height="587"><figcaption>Catering para eventos</figcaption></figure>
+      <figure><img src="img/ala-wai.jpg" alt="Salón Ala Wai frente al mar" width="880" height="587" style="object-position:30% center"><figcaption>Salón Ala Wai</figcaption></figure>
+    </div>
+    <div>
+      <h2 id="t-eve">Y si es una fiesta, también la hacemos</h2>
+      <p class="lead">El catering de Ochoa lleva la misma cocina a casamientos, 15 años y eventos de empresa.</p>
+      <div class="chips"><span>Casamientos</span><span>15 años</span><span>Cumpleaños</span><span>Bautismos</span><span>Eventos de empresa</span><span>Congresos</span></div>
+      <ul class="datos">
+        <li><span>Carpas para <strong>50 a 600 personas</strong>, quintas y estancias.</span></li>
+        <li><span>Salones frente al mar: <strong>Ala Wai</strong> (Complejo Waikiki) y <strong>Ocean Club</strong>.</span></li>
+        <li><span>Planta propia de <strong>2400 m²</strong> para elaborar todo el catering.</span></li>
+      </ul>
+      <div class="acciones"><a class="btn btn-ochoa" href="tel:+542234748469"><svg aria-hidden="true"><use href="#tel"/></svg>Pedir presupuesto</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="historia" aria-labelledby="t-his">
+  <div class="wrap">
+    <h2 id="t-his" style="margin-bottom:28px">Desde 1949 en las mesas marplatenses</h2>
+    <ul class="cifras">
+      <li><b>1949</b><span>el año en que abrió Confitería Ochoa</span></li>
+      <li><b>1200 m²</b><span>de planta de pastelería</span></li>
+      <li><b>600</b><span>invitados en las carpas más grandes</span></li>
+    </ul>
+    <div class="clientes">
+      <p>Empresas que eligieron a Ochoa para sus eventos</p>
+      <ul><li>Banco de la Nación Argentina</li><li>Arcor</li><li>Aguas Danone de Argentina</li><li>AFIP</li><li>ARBA</li><li>Automóvil Club Argentino</li><li>Asociación Bancaria</li><li>ACOFAR</li><li>Automotores J. M. Fangio</li><li>Astillero Contessi</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="encargar" id="encargar" aria-labelledby="t-enc">
+  <div class="wrap">
+    <div class="caja">
+      <div>
+        <h2 id="t-enc">Encargá lo tuyo</h2>
+        <div class="tels"><a href="tel:+542234748469">(0223) 474-8469</a><a href="tel:+542234720656">(0223) 472-0656</a></div>
+        <p class="dir">Independencia y Formosa, Mar del Plata</p>
+        <div class="acciones"><a class="btn btn-ochoa" href="tel:+542234748469"><svg aria-hidden="true"><use href="#tel"/></svg>Llamar ahora</a><a class="btn btn-linea" href="https://www.google.com/maps/search/?api=1&query=Independencia+y+Formosa+Mar+del+Plata" target="_blank" rel="noopener">Cómo llegar</a></div>
+      </div>
+      <div>
+        <details><summary>¿Cómo encargo tortas, masas o un lunch?</summary><p>Llamanos al (0223) 474-8469 o al 472-0656 y contanos qué necesitás y para qué día.</p></details>
+        <details><summary>¿Qué trae el lunch para 10 personas?</summary><p>Saladitos y piononitos, chips de jamón y queso, chips negritos, petit sacramentos de lomo, sándwiches triples de miga, fosforitos, brochettes de lomo y pollo y empanaditas de carne.</p></details>
+        <details><summary>¿Hacen catering para eventos?</summary><p>Sí: casamientos, 15 años y eventos de empresa, con carpas para 50 a 600 personas y salones frente al mar.</p></details>
+        <details><summary>¿Desde cuándo existe Ochoa?</summary><p>Confitería Ochoa elabora pastelería en Mar del Plata desde 1949.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Ochoa</b>Confitería y catering en Mar del Plata desde 1949</div>
+    <div>Independencia y Formosa · <a href="tel:+542234748469">(0223) 474-8469</a> · <a href="https://www.facebook.com/www.ochoacatering.com.ar/" target="_blank" rel="noopener">Facebook</a></div>
+  </div>
+</footer>
+
+<a class="firma" href="https://trakadigital.com" target="_blank" rel="noopener"><i></i>Propuesta de home por <strong>Traka</strong></a>
+
+<div class="barra">
+  <a class="btn btn-ochoa" href="tel:+542234748469">Encargar</a>
+  <a class="btn btn-linea" href="#vitrina">Ver vitrina</a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+  const top = document.getElementById('top');
+  addEventListener('scroll', () => top.classList.toggle('borde', scrollY > 10), {passive:true});
+
+  // Ficha de producto: se llena con el contenido de la tarjeta
+  const d = document.getElementById('ficha');
+  let origen = null;
+  document.querySelectorAll('.prod').forEach(b => b.addEventListener('click', () => {
+    origen = b;
+    const im = b.querySelector('img');
+    d.querySelector('.ph img').src = im.src;
+    d.querySelector('.ph img').alt = im.alt;
+    d.querySelector('h3').textContent = b.querySelector('h3').textContent;
+    d.querySelector('.desc').textContent = b.querySelector('p').textContent;
+    d.showModal(); document.body.classList.add('bloq');
+    if (window.lenis) window.lenis.stop();
+  }));
+  d.addEventListener('close', () => { document.body.classList.remove('bloq'); if (window.lenis) window.lenis.start(); if (origen) origen.focus(); });
+  d.addEventListener('click', e => { if (e.target === d) d.close(); });
+  d.querySelector('.cerrar').addEventListener('click', () => d.close());
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (window.gsap && !reduce) {
+    gsap.registerPlugin(ScrollTrigger);
+    if (window.Lenis && matchMedia('(pointer: fine)').matches) {
+      window.lenis = new Lenis({ lerp: .1 });
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(t => lenis.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+    }
+    gsap.timeline({defaults:{ease:'power3.out'}})
+      .from('.m-foto', {clipPath:'inset(100% 0 0 0 round 22px)', duration:1, stagger:.12, ease:'power3.inOut'})
+      .from('.m-foto img', {scale:1.25, duration:1.4, stagger:.12}, 0)
+      .from('.h-tit', {y:30, opacity:0, duration:.9}, .1)
+      .from('.h-up', {y:14, opacity:0, duration:.6, stagger:.1}, .3)
+      .from('.sello', {scale:0, rotate:-90, duration:.8, ease:'back.out(1.6)'}, .8);
+    gsap.from('.productos li', {y:40, opacity:0, duration:.8, stagger:.08, ease:'power3.out', scrollTrigger:{trigger:'.productos', start:'top 85%'}});
+    gsap.from('.ticket li', {x:-12, opacity:0, duration:.4, stagger:.05, scrollTrigger:{trigger:'.ticket', start:'top 80%'}});
+  }
+}
+</script>
+</body>
+</html>
