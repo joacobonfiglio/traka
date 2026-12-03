@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Toston · Tostones uruguayos en Mar del Plata</title>
+<meta name="description" content="Toston: tostones estilo uruguayo en Mar del Plata. Tostadas abundantes, ricas y más sanas para desayunar, almorzar o merendar. Próximamente.">
+<!-- Propuesta privada de Traka: no indexar -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2B1430">
+<meta property="og:title" content="Toston · Tostones uruguayos en Mar del Plata">
+<meta property="og:description" content="Saludable, rico y abundante. Próximamente en Mar del Plata.">
+<meta property="og:locale" content="es_AR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Restaurant","@id":"#toston","name":"Toston","servesCuisine":["Uruguaya","Tostones"],"description":"Tostones estilo uruguayo: tostadas abundantes, ricas y más sanas.","address":{"@type":"PostalAddress","addressLocality":"Mar del Plata","addressRegion":"Buenos Aires","addressCountry":"AR"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"¿Qué es un tostón?","acceptedAnswer":{"@type":"Answer","text":"Una tostada abundante al estilo uruguayo: pan tostado con mucho arriba. Nada que ver con la tostada de siempre."}},
+{"@type":"Question","name":"¿Dónde está Toston?","acceptedAnswer":{"@type":"Answer","text":"En Mar del Plata. Estamos por abrir y vamos a anunciar la dirección muy pronto."}},
+{"@type":"Question","name":"¿Es una opción saludable?","acceptedAnswer":{"@type":"Answer","text":"Toston está pensado para quien busca algo saludable, rico y abundante a la vez."}},
+{"@type":"Question","name":"¿Cómo me entero cuando abren?","acceptedAnswer":{"@type":"Answer","text":"Escribinos por WhatsApp o seguinos en Instagram y te avisamos el día de la apertura."}}]}
+]}
+</script>
+
+<style>
+/*
+VOICE   Del barrio y con hambre: corto, divertido, generoso. Nunca de dieta, siempre de "comé rico y bien".
+IDEA    La rebanada: cada foto vive dentro de la silueta de una feta de pan, y la corteza dibuja la línea que une todo.
+PICTURE Fotos de tostones en mesas de café con luz natural, película 35 mm (provisorias, a reemplazar por fotos del producto real).
+COLOUR  Berenjena dominante, miga clara de soporte, yema como único acento; palta y tomate solo en detalles mínimos.
+TYPE    Bowlby One (títulos) + Instrument Sans (texto).
+*/
+:root{
+  --ber:#2B1430;--ber-2:#3D1F43;--ber-3:#6B4470;
+  --miga:#F7EEDF;--miga-2:#EFE0C6;--blanco:#FFFFFF;
+  --yema:#FFC22E;--yema-2:#FFD766;
+  --palta:#7FA33B;--tomate:#E5533D;
+  --tinta:#22101F;--gris:#6E5A68;--linea:#E8D9C1;
+  --tit:"Bowlby One", Impact, system-ui, sans-serif;
+  --sans:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --feta:46% 46% 14px 14px / 34% 34% 14px 14px;
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;scroll-padding-top:24px}
+body{font-family:var(--sans);background:var(--miga);color:var(--tinta);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body.bloq{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yema);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1220px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:var(--tit);font-weight:400;line-height:.98;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(1.9rem,3.6vw,3rem)}
+.lead{font-size:1.08rem;color:var(--gris);max-width:52ch}
+section{padding:88px 0}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;font:700 .98rem/1 var(--sans);padding:1.05em 1.5em;border-radius:999px;text-decoration:none;border:2px solid transparent;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:background .2s,color .2s,transform .12s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-yema{background:var(--yema);color:var(--ber)}
+.btn-ber{background:var(--ber);color:var(--miga)}
+.btn-linea{border-color:currentColor;background:transparent}
+@media (hover:hover) and (pointer:fine){
+  .btn-yema:hover{background:var(--yema-2)}
+  .btn-ber:hover{background:var(--ber-2)}
+  .btn-linea:hover{background:rgba(255,194,46,.14)}
+}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Header */
+.top{position:absolute;inset:0 0 auto;z-index:20;padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;gap:24px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--yema)}
+.marca svg{width:38px;height:34px;flex:none}
+.marca b{font-family:var(--tit);font-weight:400;font-size:1.7rem;line-height:1;letter-spacing:.01em}
+.menu{display:flex;gap:30px}
+.menu a{color:#E7D6E4;text-decoration:none;font-weight:500;font-size:.95rem}
+@media (hover:hover) and (pointer:fine){.menu a:hover{color:var(--yema)}}
+.top .btn{padding:.8em 1.25em;font-size:.92rem}
+
+/* HERO */
+.hero{background:var(--ber);color:var(--miga);padding:132px 0 0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:auto -10% -45% 38%;height:85%;background:radial-gradient(closest-side,rgba(255,194,46,.18),transparent);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end;position:relative}
+.hero-txt{padding-bottom:72px}
+.pronto{display:inline-flex;align-items:center;gap:8px;background:rgba(255,194,46,.14);color:var(--yema);font-weight:700;font-size:.88rem;padding:.45em .9em;border-radius:999px;margin-bottom:22px}
+.pronto i{width:8px;height:8px;border-radius:50%;background:var(--yema);animation:late 1.6s infinite}
+@keyframes late{50%{opacity:.3}}
+.hero h1{font-size:clamp(2.6rem,5.2vw,4.7rem);max-width:12ch;color:var(--miga)}
+.hero .lead{color:#D9C6D6;margin:22px 0 30px}
+.trio{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;padding-top:24px;border-top:1px solid rgba(247,238,223,.16)}
+.trio span{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.95rem}
+.trio span::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+
+/* Foto con forma de feta */
+.feta{position:relative;border-radius:var(--feta);overflow:hidden;background:var(--miga-2)}
+.feta.vacia{display:grid;place-items:center;background:
+  radial-gradient(circle at 20% 30%,rgba(43,20,48,.06) 0 3px,transparent 4px) 0 0/34px 34px,
+  radial-gradient(circle at 70% 65%,rgba(43,20,48,.05) 0 2px,transparent 3px) 0 0/26px 26px,
+  var(--miga-2)}
+.feta.vacia::after{content:attr(data-foto);font:600 .8rem/1.3 var(--sans);color:var(--ber-3);text-align:center;padding:0 18px;max-width:22ch}
+.feta.vacia::before{content:"";position:absolute;inset:10px;border:2px dashed rgba(107,68,112,.35);border-radius:inherit}
+.feta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-foto .feta img{height:110%}
+.hero-foto{position:relative;justify-self:end;width:min(100%,440px)}
+.hero-foto .feta{aspect-ratio:5/6;border:10px solid #C98A3E;box-shadow:0 -6px 0 0 #A86B2A inset}
+.hero-foto svg{position:absolute;left:-12%;bottom:6%;width:124%;height:auto;pointer-events:none;overflow:visible}
+.sello{position:absolute;right:-18px;top:38px;background:var(--yema);color:var(--ber);border-radius:50%;width:124px;height:124px;display:grid;place-items:center;text-align:center;font-weight:700;font-size:.8rem;line-height:1.15;transform:rotate(10deg);box-shadow:0 24px 50px -24px rgba(0,0,0,.6)}
+.sello b{display:block;font-family:var(--tit);font-weight:400;font-size:1.15rem}
+
+/* SELECTOR */
+.resolver h2{color:var(--ber)}
+.resolver .cab{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:34px}
+.cartas{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.carta{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;border-radius:20px}
+.carta:focus-visible{outline:3px solid var(--yema);outline-offset:4px}
+.carta .feta{display:block;aspect-ratio:4/5;transition:transform .5s var(--ease)}
+.carta .pregunta{display:block;font-weight:700;color:var(--ber);font-size:1.05rem;line-height:1.3;margin-top:14px}
+.carta .trat{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:.92rem;color:var(--gris)}
+.carta .trat i{width:22px;height:22px;border-radius:50%;background:var(--yema-2);display:grid;place-items:center;flex:none;font-style:normal;color:var(--ber);font-size:.9rem;line-height:1;transition:background .2s}
+.carta:active .feta{transform:scale(.98)}
+@media (hover:hover) and (pointer:fine){.carta:hover .feta{transform:translateY(-6px) rotate(-1.5deg)}.carta:hover .trat i{background:var(--yema)}}
+
+/* POPUP */
+dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;inset:0;overflow:hidden}
+dialog::backdrop{background:rgba(34,16,31,.62);backdrop-filter:blur(3px)}
+.hoja{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(860px,calc(100% - 48px));max-height:calc(100dvh - 48px);background:var(--blanco);border-radius:28px;display:grid;grid-template-columns:.85fr 1.15fr;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.hoja .lado{background:var(--miga);padding:26px;display:grid;place-items:center}
+.hoja .lado .feta{width:100%;aspect-ratio:4/5}
+.hoja .cont{padding:40px 40px 34px;overflow-y:auto;overscroll-behavior:contain}
+.hoja .motivo{font-size:.92rem;color:var(--gris);font-weight:600}
+.hoja h3{font-size:2.1rem;color:var(--ber);margin-top:8px}
+.hoja p.que{margin-top:14px}
+.hoja ul{list-style:none;margin:16px 0 0;display:grid;gap:8px}
+.hoja li{display:flex;gap:10px;font-size:.96rem;color:var(--gris)}
+.hoja li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--yema);margin-top:.55em;flex:none}
+.hoja .acciones{margin-top:26px}
+.hoja .btn-linea{color:var(--ber)}
+.hoja .mas{display:inline-block;margin-top:18px;font-size:.92rem;color:var(--ber-3);font-weight:600}
+.cerrar{position:absolute;top:14px;right:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:var(--ber);display:grid;place-items:center;cursor:pointer;touch-action:manipulation;box-shadow:0 6px 18px -8px rgba(0,0,0,.4)}
+.cerrar svg{width:18px;height:18px}
+dialog[open] .hoja{animation:sube .38s var(--ease)}
+@keyframes sube{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
+
+/* ASÍ ES UN TOSTÓN + DÓNDE */
+.capas{background:var(--ber);color:var(--miga)}
+.capas .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+.capas h2{color:var(--yema)}
+.capas .lead{color:#D9C6D6;margin-top:14px}
+.pasos{list-style:none;margin-top:30px;counter-reset:p;display:grid;gap:18px}
+.pasos li{counter-increment:p;display:grid;grid-template-columns:44px 1fr;gap:4px 16px}
+.pasos li::before{content:counter(p);grid-row:1/3;width:44px;height:44px;border-radius:50% 50% 10px 10px;background:var(--yema);color:var(--ber);display:grid;place-items:center;font-family:var(--tit);font-size:1.1rem}
+.pasos b{font-weight:700;font-size:1.05rem}
+.pasos span{color:#D9C6D6;font-size:.95rem}
+.donde{background:var(--ber-2);border-radius:28px;padding:30px}
+.donde h3{font-size:1.7rem;color:var(--miga)}
+.corteza{margin:16px 0}
+.corteza svg{width:100%;height:auto;display:block;overflow:visible}
+.donde p{color:#D9C6D6;font-size:.98rem}
+.donde .acciones{margin-top:20px}
+.donde .btn-linea{color:var(--miga)}
+
+/* FAQ */
+.faq{background:var(--blanco)}
+.faq .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px}
+.faq h2{color:var(--ber)}
+.faq .lead{margin:16px 0 26px}
+.faq .btn-linea{color:var(--ber)}
+details{border-bottom:1px solid var(--linea)}
+details:first-child{border-top:1px solid var(--linea)}
+summary{list-style:none;cursor:pointer;padding:20px 44px 20px 0;font-weight:700;font-size:1.04rem;position:relative;color:var(--ber);touch-action:manipulation}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:50%;width:11px;height:11px;border-right:2.5px solid var(--yema);border-bottom:2.5px solid var(--yema);transform:translateY(-70%) rotate(45deg);transition:transform .25s}
+details[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+details p{padding:0 0 20px;color:var(--gris);max-width:60ch}
+
+footer{background:var(--tinta);color:#B5A0B2;padding:48px 0 100px;font-size:.92rem}
+footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:36px}
+footer b{color:var(--yema);font-family:var(--tit);font-weight:400;font-size:1.5rem;display:block;margin-bottom:8px}
+footer h4{color:var(--miga);font-size:.92rem;margin-bottom:8px}
+footer a{color:#EADCE7}
+
+.firma{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--blanco);border:1px solid var(--linea);border-radius:999px;padding:.55em .95em .55em .75em;font-size:.8rem;display:flex;align-items:center;gap:8px;box-shadow:0 10px 30px -12px rgba(34,16,31,.35);text-decoration:none;color:var(--tinta)}
+.firma i{width:8px;height:8px;border-radius:50%;background:#E4572E}
+.barra{display:none}
+
+@media (max-width:1000px){
+  .menu{display:none}
+  .hero .wrap{grid-template-columns:1fr 1fr;gap:28px}
+  .cartas{grid-template-columns:repeat(2,1fr)}
+  .capas .wrap,.faq .wrap{grid-template-columns:1fr;gap:44px}
+  footer .wrap{grid-template-columns:1fr}
+}
+@media (max-width:680px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  section{padding:60px 0}
+  .top .wrap{height:72px}
+  .top .btn{display:none}
+  .hero{padding-top:90px}
+  .hero .wrap{grid-template-columns:1fr;gap:0}
+  .hero-txt{padding-bottom:26px}
+  .pronto{margin-bottom:14px}
+  .hero h1{font-size:2.55rem}
+  .hero .lead{margin:14px 0 22px;font-size:1rem}
+  .hero .acciones .btn{flex:1 1 auto;padding:1em 1.1em}
+  .trio{margin-top:20px;padding-top:16px}
+  .hero-foto{justify-self:stretch;width:100%}
+  .hero-foto .feta{aspect-ratio:4/3;border-width:8px}
+  .sello{width:96px;height:96px;right:-4px;top:-26px;font-size:.7rem}
+  .sello b{font-size:.95rem}
+  .resolver .cab{display:block;margin-bottom:22px}
+  .resolver .cab .lead{margin-top:10px}
+  .cartas{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .cartas::-webkit-scrollbar{display:none}
+  .cartas li{flex:0 0 58%;scroll-snap-align:start}
+  .cartas li:last-child{margin-right:20px}
+  .hoja{left:0;right:0;top:auto;bottom:0;transform:none;width:100%;max-height:92dvh;border-radius:24px 24px 0 0;grid-template-columns:1fr;grid-template-rows:200px auto}
+  .hoja .lado{padding:14px}
+  .hoja .lado .feta{height:100%;aspect-ratio:auto}
+  .hoja .cont{padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px))}
+  .hoja h3{font-size:1.75rem}
+  .hoja .acciones .btn{flex:1 1 auto}
+  dialog[open] .hoja{animation:hoja .4s var(--ease)}
+  @keyframes hoja{from{transform:translateY(100%)}to{transform:none}}
+  .donde{padding:22px}
+  .firma{bottom:calc(78px + env(safe-area-inset-bottom,0px));right:12px}
+  .barra{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:25;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(247,238,223,.96);backdrop-filter:blur(8px);border-top:1px solid var(--linea)}
+  .barra .btn{padding:.95em .8em;font-size:.95rem}
+  .barra .btn-linea{color:var(--ber)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Toston, inicio">
+      <svg viewBox="0 0 38 34" fill="none" aria-hidden="true"><path d="M6 32V15C2 14 1 9 4 6c3-4 9-5 15-5s12 1 15 5c3 3 2 8-2 9v17Z" fill="#FFC22E"/><path d="M10 29V14.5c-2-.6-2.6-3-1-4.6C11 8 14.5 7 19 7s8 1 10 2.9c1.6 1.6 1 4-1 4.6V29Z" fill="#F7EEDF"/><circle cx="19" cy="19" r="4.5" fill="#FFC22E"/><circle cx="13.5" cy="25" r="1.4" fill="#7FA33B"/><circle cx="24.5" cy="25.5" r="1.4" fill="#E5533D"/></svg>
+      <b>TOSTON</b>
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#momentos">Qué comer</a>
+      <a href="#tostones">Qué es un tostón</a>
+      <a href="#donde">Dónde</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="btn btn-yema js-wa" href="#donde" data-msg="Hola Toston, avisame cuando abran">Avisame cuando abra</a>
+  </div>
+</header>
+
+<main id="inicio">
+
+<section class="hero" aria-labelledby="titulo">
+  <div class="wrap">
+    <div class="hero-txt">
+      <span class="pronto a-up"><i></i>Próximamente en Mar del Plata</span>
+      <h1 id="titulo" class="a-h1">Tostones uruguayos en Mar del Plata</h1>
+      <p class="lead a-up">Tostadas abundantes, ricas y más sanas. Una forma distinta de comer pan tostado, lejos de la tostada de siempre.</p>
+      <div class="acciones a-up">
+        <a class="btn btn-yema js-wa" href="#donde" data-msg="Hola Toston, avisame cuando abran">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          Avisame cuando abra
+        </a>
+        <a class="btn btn-linea js-ig" href="#donde">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          Instagram
+        </a>
+      </div>
+      <div class="trio a-up">
+        <span style="--c:#7FA33B">Saludable</span>
+        <span style="--c:#E5533D">Rico</span>
+        <span style="--c:#FFC22E">Abundante</span>
+      </div>
+    </div>
+    <div class="hero-foto">
+      <div class="feta"><img class="parallax" src="img/hero.jpg" alt="Tostón con palta, huevos poché, tomates cherry y rúcula" width="900" height="950" fetchpriority="high"></div>
+      <svg viewBox="0 0 560 120" fill="none" aria-hidden="true"><path id="miga" d="M10 100 C 120 10, 260 10, 300 60 S 470 120, 550 20" stroke="#FFC22E" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 12"/></svg>
+      <div class="sello"><span><b>Pronto</b>abrimos en<br>Mar del Plata</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="resolver" id="momentos" aria-labelledby="t-res">
+  <div class="wrap">
+    <div class="cab">
+      <h2 id="t-res">¿Para qué momento es tu tostón?</h2>
+      <p class="lead">Tocá el tuyo y te contamos cómo lo pensamos.</p>
+    </div>
+    <ul class="cartas">
+      <li><button class="carta" type="button" data-k="desayuno" aria-haspopup="dialog"><span class="feta"><img src="img/desayuno.jpg" alt="Tostón de desayuno con huevos revueltos y palta, con un café" width="900" height="1200" loading="lazy"></span><span class="pregunta">Quiero arrancar el día con algo rico</span><span class="trat"><i>+</i>Desayuno</span></button></li>
+      <li><button class="carta" type="button" data-k="almuerzo" aria-haspopup="dialog"><span class="feta"><img src="img/almuerzo.jpg" alt="Tostón de almuerzo con pollo, tomates asados y rúcula" width="900" height="1200" loading="lazy" style="object-position:center 70%"></span><span class="pregunta">Quiero almorzar algo sano y que llene</span><span class="trat"><i>+</i>Almuerzo</span></button></li>
+      <li><button class="carta" type="button" data-k="merienda" aria-haspopup="dialog"><span class="feta"><img src="img/merienda.jpg" alt="Tostón dulce con ricota, frutillas, banana y granola" width="900" height="1200" loading="lazy" style="object-position:center 75%"></span><span class="pregunta">Quiero una merienda distinta</span><span class="trat"><i>+</i>Merienda</span></button></li>
+      <li><button class="carta" type="button" data-k="compartir" aria-haspopup="dialog"><span class="feta"><img src="img/compartir.jpg" alt="Mesa compartida con varios tostones" width="900" height="1200" loading="lazy" style="object-position:center 60%"></span><span class="pregunta">Somos varios y queremos compartir</span><span class="trat"><i>+</i>Para compartir</span></button></li>
+    </ul>
+  </div>
+</section>
+
+<dialog id="popup" aria-labelledby="p-trat">
+  <div class="hoja">
+    <button class="cerrar" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="lado"><div class="feta" id="p-foto"><img alt=""></div></div>
+    <div class="cont">
+      <div class="motivo" id="p-motivo"></div>
+      <h3 id="p-trat"></h3>
+      <p class="que" id="p-que"></p>
+      <ul id="p-lista"></ul>
+      <div class="acciones">
+        <a class="btn btn-ber js-wa" id="p-wa" href="#donde" data-msg="Hola Toston, avisame cuando abran">Avisame cuando abra</a>
+        <a class="btn btn-linea js-ig" href="#donde">Ver en Instagram</a>
+      </div>
+      <a class="mas" id="p-mas" href="#">Ver la carta completa</a>
+    </div>
+  </div>
+</dialog>
+
+<section class="capas" id="tostones" aria-labelledby="t-cap">
+  <div class="wrap">
+    <div>
+      <h2 id="t-cap">Así es un tostón</h2>
+      <p class="lead">Nada que ver con la tostada de siempre.</p>
+      <ol class="pasos">
+        <li><b>Abajo, pan tostado</b><span>La base crocante que sostiene todo.</span></li>
+        <li><b>Arriba, mucho de todo</b><span>Abundante de verdad: uno alcanza para comer bien.</span></li>
+        <li><b>Rico y más sano</b><span>Pensado para comer rico sin sentirte pesado.</span></li>
+      </ol>
+    </div>
+    <div class="donde" id="donde">
+      <h3>Pronto en Mar del Plata</h3>
+      <div class="corteza" aria-hidden="true">
+        <svg viewBox="0 0 560 60" fill="none"><path id="corteza" d="M8 52 V28 C 8 8, 120 4, 280 4 S 552 8, 552 28 V52" stroke="#FFC22E" stroke-width="3" stroke-linecap="round"/></svg>
+      </div>
+      <p>Estamos terminando el local. Dejanos tu WhatsApp o seguinos en Instagram y te avisamos el día que abrimos.</p>
+      <div class="acciones">
+        <a class="btn btn-yema js-wa" href="#donde" data-msg="Hola Toston, avisame cuando abran">Avisame cuando abra</a>
+        <a class="btn btn-linea js-ig" href="#donde">Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="preguntas" aria-labelledby="t-faq">
+  <div class="wrap">
+    <div>
+      <h2 id="t-faq">Preguntas frecuentes</h2>
+      <p class="lead">¿Otra duda? Escribinos y te respondemos.</p>
+      <div class="acciones">
+        <a class="btn btn-ber js-wa" href="#donde" data-msg="Hola Toston, avisame cuando abran">Avisame cuando abra</a>
+        <a class="btn btn-linea js-ig" href="#donde">Instagram</a>
+      </div>
+    </div>
+    <div>
+      <details><summary>¿Qué es un tostón?</summary><p>Una tostada abundante al estilo uruguayo: pan tostado con mucho arriba. Nada que ver con la tostada de siempre.</p></details>
+      <details><summary>¿Dónde está Toston?</summary><p>En Mar del Plata. Estamos por abrir y vamos a anunciar la dirección muy pronto.</p></details>
+      <details><summary>¿Es una opción saludable?</summary><p>Toston está pensado para quien busca algo saludable, rico y abundante a la vez.</p></details>
+      <details><summary>¿Cómo me entero cuando abren?</summary><p>Escribinos por WhatsApp o seguinos en Instagram y te avisamos el día de la apertura.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>TOSTON</b>Tostones uruguayos en Mar del Plata. Saludable, rico y abundante.</div>
+    <div><h4>Dónde</h4>Mar del Plata<br>Dirección próximamente</div>
+    <div><h4>Contacto</h4><a class="js-wa" href="#donde" data-msg="Hola Toston">WhatsApp</a><br><a class="js-ig" href="#donde">Instagram</a></div>
+  </div>
+</footer>
+
+<a class="firma" href="https://trakadigital.com" target="_blank" rel="noopener"><i></i>Proyecto de <strong>Traka</strong></a>
+
+<div class="barra">
+  <a class="btn btn-ber js-wa" href="#donde" data-msg="Hola Toston, avisame cuando abran">Avisame</a>
+  <a class="btn btn-linea js-ig" href="#donde">Instagram</a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+  /* PENDIENTE: completar cuando estén. Vacíos = los botones llevan a la sección "Dónde". */
+  const WHATSAPP = '';   // ej. '5492235551234'
+  const INSTAGRAM = '';  // ej. 'https://instagram.com/toston.mdp'
+  document.querySelectorAll('.js-wa').forEach(a => { if (WHATSAPP) { a.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(a.dataset.msg || 'Hola Toston'); a.target = '_blank'; a.rel = 'noopener'; } });
+  document.querySelectorAll('.js-ig').forEach(a => { if (INSTAGRAM) { a.href = INSTAGRAM; a.target = '_blank'; a.rel = 'noopener'; } });
+
+  const datos = {
+    desayuno:{m:'Quiero arrancar el día con algo rico',t:'Tostón de desayuno',p:'Para empezar la mañana con algo que te llene de verdad.',l:['Pan tostado bien crocante','Abundante, para llegar sin hambre al mediodía','Ideal con un café'],w:'desayuno'},
+    almuerzo:{m:'Quiero almorzar algo sano y que llene',t:'Tostón de almuerzo',p:'Una comida completa arriba de una tostada: rica, abundante y liviana.',l:['Alcanza como almuerzo','Más sano que un menú pesado','Para comer en el local'],w:'almuerzo'},
+    merienda:{m:'Quiero una merienda distinta',t:'Tostón de merienda',p:'Salí de la tostada con manteca: la merienda también puede ser abundante.',l:['Distinto a la tostada de siempre','Para la tarde o después de entrenar','Rico y sin culpa'],w:'merienda'},
+    compartir:{m:'Somos varios y queremos compartir',t:'Para compartir',p:'Pedí varios tostones al centro y probá un poco de cada uno.',l:['Para la mesa con amigos','Probás varios sabores','Abundante para todos'],w:'compartir'}
+  };
+  const dlg = document.getElementById('popup');
+  const $ = id => document.getElementById(id);
+  let origen = null;
+  const abrir = (k, btn) => {
+    const d = datos[k]; origen = btn;
+    const src = btn.querySelector('img'); const pi = $('p-foto').querySelector('img'); pi.src = src.src; pi.style.objectPosition = src.style.objectPosition || '';
+    $('p-motivo').textContent = d.m;
+    $('p-trat').textContent = d.t;
+    $('p-que').textContent = d.p;
+    const ul = $('p-lista'); ul.innerHTML = '';
+    d.l.forEach(s => { const li = document.createElement('li'); li.textContent = s; ul.appendChild(li); });
+    if (WHATSAPP) $('p-wa').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Hola Toston, me interesa el tostón de ' + d.w);
+    $('p-mas').href = '#carta';
+    dlg.showModal(); document.body.classList.add('bloq');
+    if (window.lenis) window.lenis.stop();
+  };
+  const cerrar = () => { dlg.close(); };
+  dlg.addEventListener('close', () => { document.body.classList.remove('bloq'); if (window.lenis) window.lenis.start(); if (origen) origen.focus(); });
+  document.querySelectorAll('.carta').forEach(b => b.addEventListener('click', () => abrir(b.dataset.k, b)));
+  dlg.querySelector('.cerrar').addEventListener('click', cerrar);
+  dlg.addEventListener('click', e => { if (e.target === dlg) cerrar(); });
+  dlg.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { if (a.getAttribute('href').startsWith('#')) cerrar(); }));
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (window.gsap && !reduce) {
+    gsap.registerPlugin(ScrollTrigger);
+    if (window.Lenis && matchMedia('(pointer: fine)').matches) {
+      window.lenis = new Lenis({ lerp: .1 });
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(t => lenis.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+    }
+    gsap.timeline({defaults:{ease:'power3.out'}})
+      .from('.hero-foto .feta', {y:80, scale:.92, opacity:0, duration:1.1, ease:'back.out(1.4)'}, 0)
+      .from('.a-h1', {y:30, opacity:0, duration:.9}, .15)
+      .from('.a-up', {y:18, opacity:0, duration:.7, stagger:.1}, .3)
+      .from('#miga', {opacity:0, x:-40, duration:1.2}, .6)
+      .from('.sello', {scale:0, rotation:-40, duration:.7, ease:'back.out(2)'}, 1.1);
+    gsap.to('.parallax', {yPercent:-6, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
+    gsap.from('.cartas li', {y:40, rotation:2, opacity:0, duration:.7, stagger:.09, ease:'power3.out', scrollTrigger:{trigger:'.cartas', start:'top 85%'}});
+    const c = $('corteza'), lc = c.getTotalLength();
+    gsap.set(c, {strokeDasharray: lc, strokeDashoffset: lc});
+    gsap.to(c, {strokeDashoffset:0, ease:'none', scrollTrigger:{trigger:'.corteza', start:'top 90%', end:'top 50%', scrub:true}});
+  }
+}
+</script>
+</body>
+</html>

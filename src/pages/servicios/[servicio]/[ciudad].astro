@@ -53,8 +53,10 @@ const otrasCiudades = (await getCollection('ciudades'))
  * ninguno está atado a una ciudad, así que presentarlo como "el caso de acá"
  * sería inventar. Se muestra neutro, sin afirmar de dónde es el cliente.
  */
+// Sólo los que tienen página de caso: acá se muestran trabajos entregados, no
+// las páginas de proyecto sueltas (demos y lanzamientos) que viven en public/.
 const casosDelServicio = (await getCollection('proyectos'))
-  .filter((c) => c.data.servicio === svc.id)
+  .filter((c) => c.data.caso && c.data.servicio === svc.id)
   .sort((a, b) => a.data.orden - b.data.orden);
 
 const faqsTodas = [...d.faqs.slice(0, 3), ...loc.faqsCiudad];

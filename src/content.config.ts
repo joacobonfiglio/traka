@@ -65,28 +65,48 @@ const ciudades = defineCollection({
  */
 const proyectos = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/content/proyectos' }),
-  schema: z.object({
-    nombre: z.string(),
-    /** Qué se entregó: "Página web", "Plataforma a medida". Sale en la tarjeta. */
-    kind: z.string(),
-    /** Id del servicio en site.ts: web, seo, medida, redes. */
-    servicio: z.enum(['web', 'seo', 'medida', 'redes']),
-    /** Color de la banda de la maqueta. */
-    tone: z.enum(['fuego', 'chispa', 'arena', 'mar']),
-    orden: z.number(),
-    title: z.string().max(60, 'El title no puede pasar de 60 caracteres'),
-    metaDescription: z.string().max(158, 'La description no puede pasar de 158 caracteres'),
-    h1: z.string(),
-    /** Qué es el negocio y con qué venía. */
-    negocio: z.string(),
-    /** Qué construimos. Una línea por pieza. */
-    queHicimos: z.array(z.string()).min(2),
-    /** URL pública del sitio. Vacío = no se muestra el enlace. */
-    url: z.string().default(''),
-    /** Cita del cliente. Vacía = no se muestra el bloque. */
-    captura: z.object({ src: z.string(), alt: z.string(), width: z.number(), height: z.number(), caption: z.string() }).optional(),
-    cita: z.object({ texto: z.string(), autor: z.string() }).optional(),
-  }),
+  schema: z
+    .object({
+      nombre: z.string(),
+      /** Qué se entregó o de qué rubro es: "Plataforma a medida", "Gastronomía". Sale en la tarjeta. */
+      kind: z.string(),
+      /** Id del servicio en site.ts: web, seo, medida, redes. */
+      servicio: z.enum(['web', 'seo', 'medida', 'redes']),
+      /** Color de la banda de la maqueta. */
+      tone: z.enum(['fuego', 'chispa', 'arena', 'mar']),
+      orden: z.number(),
+      /** Una línea sobre el trabajo. Sale en la tarjeta, debajo del rubro. */
+      descripcion: z.string().default(''),
+      /**
+       * Página estática del proyecto que vive en `public/` (HTML suelto, noindex).
+       * Vacío = el proyecto no tiene una.
+       */
+      sitio: z.string().default(''),
+      /**
+       * `false` = no se genera la página de caso en /proyectos/<slug>/ y la tarjeta
+       * lleva directo a `sitio`. Para proyectos que sólo tienen su página estática.
+       */
+      caso: z.boolean().default(true),
+      /** Los cinco campos que siguen son obligatorios cuando hay página de caso. */
+      title: z.string().max(60, 'El title no puede pasar de 60 caracteres').optional(),
+      metaDescription: z.string().max(158, 'La description no puede pasar de 158 caracteres').optional(),
+      h1: z.string().optional(),
+      /** Qué es el negocio y con qué venía. */
+      negocio: z.string().optional(),
+      /** Qué construimos. Una línea por pieza. */
+      queHicimos: z.array(z.string()).min(2).optional(),
+      /** URL pública del sitio del cliente. Vacío = no se muestra el enlace. */
+      url: z.string().default(''),
+      captura: z.object({ src: z.string(), alt: z.string(), width: z.number(), height: z.number(), caption: z.string() }).optional(),
+      /** Cita del cliente. Vacía = no se muestra el bloque. */
+      cita: z.object({ texto: z.string(), autor: z.string() }).optional(),
+    })
+    .refine((p) => !p.caso || (p.title && p.metaDescription && p.h1 && p.negocio && p.queHicimos), {
+      message: 'Un proyecto con página de caso necesita title, metaDescription, h1, negocio y queHicimos',
+    })
+    .refine((p) => p.caso || p.sitio, {
+      message: 'Un proyecto sin página de caso necesita `sitio`: es el único lugar al que puede llevar la tarjeta',
+    }),
 });
 
 /** Rubros. Un archivo por rubro: agregar uno es agregar un .json. */

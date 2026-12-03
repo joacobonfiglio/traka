@@ -13,9 +13,13 @@ import SectionHead from '../../components/SectionHead.astro';
 import CaseCard from '../../components/CaseCard.astro';
 import FinalCta from '../../components/FinalCta.astro';
 import { SITE_URL, servicios } from '../../site';
+import { destinoProyecto } from '../../proyectos';
 
 export async function getStaticPaths() {
-  const proyectos = await getCollection('proyectos');
+  // Los proyectos con `caso: false` no tienen página acá: su URL la sirve el
+  // HTML suelto de public/. Generarla la pisaría (Astro saltea la página y la
+  // ruta quedaría en el sitemap apuntando a una página con noindex).
+  const proyectos = (await getCollection('proyectos')).filter((p) => p.data.caso);
   return proyectos.map((p) => ({ params: { slug: p.id }, props: { p } }));
 }
 
@@ -58,6 +62,7 @@ const jsonLd = [
           <h1 id="pr-title" class="h-xl mt-5">{d.h1}</h1>
           <p class="lede mt-7 max-w-xl text-carbon/80">{d.negocio}</p>
           {d.url && <p class="mt-7"><a class="link" href={d.url} rel="noopener">Ver el sitio publicado</a></p>}
+          {d.sitio && <p class="mt-7"><a class="link" href={d.sitio}>Ver la página del proyecto</a></p>}
         </div>
         <CaseCard name={d.nombre} kind={d.kind} tone={d.tone} servicio={d.servicio} captura={d.captura} nameAs="p" eager={true} />
       </div>
@@ -71,7 +76,7 @@ const jsonLd = [
       <div class="wrap wrap-narrow">
         <SectionHead kicker="Qué hicimos" id="qh-title" title="Lo que construimos." />
         <ul class="mt-10 space-y-5">
-          {d.queHicimos.map((linea) => (
+          {(d.queHicimos ?? []).map((linea) => (
             <li class="flex gap-4">
               <Chispa class="mt-1.5 size-6 shrink-0 text-fuego" stroke={50} />
               <p class="opacity-85">{linea}</p>
@@ -116,7 +121,7 @@ const jsonLd = [
         <div class="wrap">
           <h2 id="otros-title" class="font-display text-2xl font-extrabold">Otros proyectos</h2>
           <ul class="mt-6 flex flex-wrap gap-3">
-            {otros.map((o) => <li><a class="btn btn-ghost" href={`/proyectos/${o.id}/`}>{o.data.nombre}</a></li>)}
+            {otros.map((o) => <li><a class="btn btn-ghost" href={destinoProyecto(o)}>{o.data.nombre}</a></li>)}
           </ul>
         </div>
       </section>

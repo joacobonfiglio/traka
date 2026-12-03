@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Casas y departamentos en venta y alquiler en Mar del Plata | Brava Propiedades</title>
+<meta name="description" content="Departamentos, casas y PH en venta y alquiler en Mar del Plata: Playa Grande, Los Troncos, Güemes, Centro, La Perla y Chauvin. Buscá por barrio, ambientes y precio y coordiná tu visita por WhatsApp.">
+<!-- Demo de Traka: no indexar -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#17191A">
+<meta property="og:locale" content="es_AR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600;112,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"RealEstateAgent","@id":"#brava","name":"Brava Propiedades (demo)","areaServed":"Mar del Plata","address":{"@type":"PostalAddress","addressLocality":"Mar del Plata","addressRegion":"Buenos Aires","addressCountry":"AR"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"¿Cómo coordino una visita?","acceptedAnswer":{"@type":"Answer","text":"Desde la ficha de cada propiedad tocás Coordinar visita y nos escribís por WhatsApp con el código de la propiedad."}},
+{"@type":"Question","name":"¿Qué propiedades son aptas para crédito hipotecario?","acceptedAnswer":{"@type":"Answer","text":"En el buscador activá el filtro Apto crédito y vas a ver solo las que cumplen los requisitos."}},
+{"@type":"Question","name":"¿Qué necesito para alquilar?","acceptedAnswer":{"@type":"Answer","text":"Te contamos los requisitos de cada propiedad cuando nos escribís; varían según el propietario."}},
+{"@type":"Question","name":"¿Tasan mi propiedad?","acceptedAnswer":{"@type":"Answer","text":"Sí. Nos escribís, la visitamos y te damos un valor de publicación según el mercado de tu barrio."}}]}
+]}
+</script>
+
+<style>
+/*
+VOICE   Inmobiliaria de barrio que sabe de números: clara, directa, sin "oportunidad única". Datos primero.
+IDEA    La cota del plano: líneas finas con topes que miden fotos y títulos, como en un plano de obra.
+PICTURE Fotos de propiedades con luz natural y lente angular, sin gente; cada ficha con su galería.
+COLOUR  Carbón dominante, hormigón claro de soporte, rojo señal como único acento.
+TYPE    Archivo expandida (títulos y precios) + Hanken Grotesk (texto).
+*/
+:root{
+  --carbon:#17191A;--carbon-2:#26292A;--carbon-3:#3A3E40;
+  --hormigon:#EDEBE6;--hormigon-2:#E2DFD8;--blanco:#FFFFFF;
+  --rojo:#E8432E;--rojo-claro:#FCE3DE;
+  --tinta:#17191A;--gris:#66696B;--linea:#D9D5CC;
+  --tit:"Archivo", system-ui, sans-serif;
+  --sans:"Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;scroll-padding-top:20px}
+body{font-family:var(--sans);background:var(--hormigon);color:var(--tinta);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body.bloq{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+input,select{font-size:16px}
+:focus-visible{outline:3px solid var(--rojo);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:var(--tit);font-weight:800;font-stretch:112%;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(1.7rem,3vw,2.5rem)}
+.lead{color:var(--gris);font-size:1.05rem;max-width:56ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font-weight:700;font-size:.96rem;line-height:1;padding:1em 1.4em;border-radius:10px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:background .2s,color .2s,transform .12s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-rojo{background:var(--rojo);color:var(--blanco)}
+.btn-carbon{background:var(--carbon);color:var(--blanco)}
+.btn-linea{border-color:currentColor;background:transparent}
+@media (hover:hover) and (pointer:fine){.btn-rojo:hover{background:#D23622}.btn-carbon:hover{background:var(--carbon-3)}.btn-linea:hover{background:rgba(232,67,46,.08)}}
+
+/* Aviso demo */
+.demo{background:var(--rojo);color:var(--blanco);font-size:.82rem;font-weight:600;text-align:center;padding:7px 16px calc(7px);padding-top:calc(7px + env(safe-area-inset-top,0px))}
+
+/* Header */
+.top{background:var(--carbon);color:var(--blanco)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marca svg{width:30px;height:30px}
+.marca b{font-family:var(--tit);font-weight:800;font-stretch:112%;font-size:1.3rem;letter-spacing:-.02em}
+.marca small{display:block;font-size:.72rem;color:#A7AAAC;letter-spacing:.02em}
+.menu{display:flex;gap:28px}
+.menu a{color:#D4D6D7;text-decoration:none;font-weight:500;font-size:.95rem}
+@media (hover:hover) and (pointer:fine){.menu a:hover{color:var(--blanco)}}
+.top .btn{padding:.75em 1.15em;font-size:.9rem}
+
+/* HERO con buscador */
+.hero{background:var(--carbon);color:var(--blanco);padding:44px 0 0;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end}
+.hero-txt{padding-bottom:64px}
+.hero h1{font-size:clamp(2.2rem,4vw,3.6rem)}
+.hero .lead{color:#B9BCBE;margin:18px 0 28px}
+.buscador{background:var(--blanco);color:var(--tinta);border-radius:16px;padding:10px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.tabs{display:flex;gap:4px;padding:4px;background:var(--hormigon);border-radius:10px;margin-bottom:10px;width:max-content}
+.tabs button{border:0;background:transparent;padding:.6em 1.1em;border-radius:8px;font-weight:700;font-size:.92rem;cursor:pointer;touch-action:manipulation;color:var(--gris)}
+.tabs button[aria-pressed="true"]{background:var(--carbon);color:var(--blanco)}
+.campos{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:8px}
+.campo{display:flex;flex-direction:column;gap:2px;background:var(--hormigon);border-radius:10px;padding:8px 12px}
+.campo span{font-size:.72rem;font-weight:700;color:var(--gris)}
+.campo select{border:0;background:transparent;font-weight:600;padding:2px 0;appearance:none;-webkit-appearance:none;cursor:pointer;width:100%}
+.buscador .btn{height:100%;min-height:52px}
+.atajos{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.atajos button{border:1px solid #474B4D;background:transparent;color:#D4D6D7;border-radius:999px;padding:.45em .9em;font-size:.85rem;cursor:pointer;touch-action:manipulation}
+@media (hover:hover) and (pointer:fine){.atajos button:hover{border-color:var(--rojo);color:var(--blanco)}}
+.hero-foto{position:relative;align-self:stretch;display:flex;align-items:flex-end}
+.hero-foto .marco{position:relative;width:100%;aspect-ratio:4/3.3;border-radius:14px 14px 0 0;overflow:hidden;background:var(--carbon-2)}
+.hero-foto .marco img{width:100%;height:112%;object-fit:cover}
+.cota{position:absolute;display:flex;align-items:center;gap:8px;color:#C8CACB;font-size:.78rem;font-weight:600;pointer-events:none}
+.cota::before,.cota::after{content:"";flex:1;height:1px;background:currentColor}
+.cota i{font-style:normal;white-space:nowrap}
+.cota.h{left:0;right:0;top:-26px}
+.cota.h b,.cota.v b{position:absolute;background:currentColor}
+.cota.h b{width:1px;height:11px;top:50%;margin-top:-5px}
+.cota.h b:first-child{left:0}.cota.h b:last-child{right:0}
+.cota.v{top:0;bottom:0;left:-30px;flex-direction:column;width:12px}
+.cota.v::before,.cota.v::after{width:1px;height:auto;flex:1}
+.cota.v i{writing-mode:vertical-rl;transform:rotate(180deg)}
+.cota.v b{height:1px;width:11px;left:50%;margin-left:-5px}
+.cota.v b:first-child{top:0}.cota.v b:last-child{bottom:0}
+.hero-foto .chip{position:absolute;left:18px;bottom:18px;background:var(--blanco);color:var(--tinta);border-radius:12px;padding:10px 14px;font-size:.82rem;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+.hero-foto .chip b{display:block;font-family:var(--tit);font-stretch:112%;font-size:1.15rem}
+
+/* RESULTADOS */
+.resultados{padding:56px 0 80px}
+.res-cab{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:22px}
+.res-cab .cuenta{color:var(--gris);margin-top:6px}
+.res-cab .cuenta b{color:var(--tinta)}
+.orden{display:flex;align-items:center;gap:10px}
+.orden select{border:1px solid var(--linea);background:var(--blanco);border-radius:10px;padding:.6em .9em;font-weight:600;cursor:pointer}
+.res-grid{display:grid;grid-template-columns:270px 1fr;gap:28px;align-items:start}
+.filtros{background:var(--blanco);border-radius:16px;padding:20px;position:sticky;top:16px;border:1px solid var(--linea)}
+.filtros h3{font-size:1.05rem;display:flex;justify-content:space-between;align-items:center}
+.filtros h3 button{font:600 .82rem var(--sans);border:0;background:none;color:var(--rojo);cursor:pointer;text-decoration:underline;touch-action:manipulation}
+.grupo{padding:16px 0;border-bottom:1px solid var(--hormigon-2)}
+.grupo:last-of-type{border-bottom:0}
+.grupo>span{display:block;font-size:.8rem;font-weight:700;color:var(--gris);margin-bottom:10px}
+.segmento{display:grid;grid-template-columns:repeat(3,1fr);background:var(--hormigon);border-radius:10px;padding:3px}
+.segmento button{border:0;background:none;padding:.55em 0;border-radius:8px;font-weight:700;font-size:.85rem;cursor:pointer;touch-action:manipulation;color:var(--gris)}
+.segmento button[aria-pressed="true"]{background:var(--blanco);color:var(--tinta);box-shadow:0 2px 6px -2px rgba(0,0,0,.2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--linea);background:var(--blanco);border-radius:999px;padding:.45em .85em;font-size:.85rem;font-weight:600;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.chips button[aria-pressed="true"]{background:var(--carbon);border-color:var(--carbon);color:var(--blanco)}
+.chips.num button{min-width:42px;padding:.45em 0;text-align:center}
+.filtros select,.filtros input{width:100%;border:1px solid var(--linea);background:var(--blanco);border-radius:10px;padding:.6em .8em}
+.rango{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.moneda{font-size:.76rem;color:var(--gris);margin-top:6px}
+.filtros .cerrar-f,.ver-res{display:none}
+
+.activos{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;min-height:0}
+.activos button{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--rojo-claro);color:#9B2A1C;border-radius:999px;padding:.4em .8em;font-size:.82rem;font-weight:700;cursor:pointer;touch-action:manipulation}
+.activos button::after{content:"×";font-size:1rem;line-height:1}
+
+.lista{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;list-style:none}
+.tarjeta{background:var(--blanco);border-radius:16px;overflow:hidden;border:1px solid var(--linea);display:flex;flex-direction:column;text-decoration:none;transition:transform .35s var(--ease),box-shadow .35s;animation:entra .45s var(--ease) both}
+@keyframes entra{from{opacity:0;transform:translateY(12px)}}
+@media (hover:hover) and (pointer:fine){.tarjeta:hover{transform:translateY(-4px);box-shadow:0 24px 40px -26px rgba(23,25,26,.45)}.tarjeta:hover .foto img{transform:scale(1.04)}}
+.tarjeta:active{transform:scale(.985)}
+.tarjeta .foto{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--hormigon-2)}
+.tarjeta .foto img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.op{position:absolute;left:12px;top:12px;background:var(--blanco);color:var(--tinta);font-size:.75rem;font-weight:700;border-radius:6px;padding:.35em .6em}
+.op.alq{background:var(--carbon);color:var(--blanco)}
+.nfotos{position:absolute;right:12px;bottom:12px;background:rgba(23,25,26,.75);color:#fff;font-size:.74rem;font-weight:600;border-radius:6px;padding:.3em .55em}
+.tarjeta .info{padding:16px 16px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.precio{font-family:var(--tit);font-stretch:112%;font-weight:800;font-size:1.35rem;letter-spacing:-.02em}
+.precio small{font-family:var(--sans);font-weight:500;font-size:.8rem;color:var(--gris);letter-spacing:0}
+.tarjeta h3{font-family:var(--sans);font-stretch:100%;font-weight:600;font-size:.98rem;line-height:1.35;letter-spacing:0}
+.barrio{font-size:.86rem;color:var(--gris)}
+.datos{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;padding-top:12px;border-top:1px dashed var(--linea);font-size:.84rem;color:var(--tinta)}
+.datos span{display:inline-flex;align-items:center;gap:5px}
+.datos svg{width:16px;height:16px;color:var(--gris)}
+.vacio{grid-column:1/-1;background:var(--blanco);border-radius:16px;padding:40px;text-align:center;border:1px dashed var(--linea)}
+.vacio p{color:var(--gris);margin:8px 0 16px}
+
+/* TASACIÓN (proceso) */
+.tasar{background:var(--carbon);color:var(--blanco);padding:80px 0}
+.tasar .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:64px;align-items:center}
+.tasar .lead{color:#B9BCBE;margin-top:14px}
+.tasar .acciones{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.tasar .btn-linea{color:var(--blanco)}
+.pasos{list-style:none;counter-reset:p;display:grid;gap:0}
+.pasos li{counter-increment:p;display:grid;grid-template-columns:56px 1fr;gap:2px 18px;padding:20px 0;border-top:1px solid #34383A}
+.pasos li:last-child{border-bottom:1px solid #34383A}
+.pasos li::before{content:counter(p);grid-row:1/3;font-family:var(--tit);font-stretch:112%;font-weight:800;font-size:2rem;color:var(--rojo);line-height:1}
+.pasos b{font-size:1.05rem}
+.pasos span{color:#B9BCBE;font-size:.95rem}
+
+/* FAQ */
+.faq{background:var(--blanco);padding:80px 0}
+.faq .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px}
+.faq .lead{margin:14px 0 24px}
+.faq .acciones{display:flex;gap:12px;flex-wrap:wrap}
+.faq .btn-linea{color:var(--tinta)}
+details{border-bottom:1px solid var(--linea)}
+details:first-child{border-top:1px solid var(--linea)}
+summary{list-style:none;cursor:pointer;padding:18px 40px 18px 0;font-weight:700;position:relative;touch-action:manipulation}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:1.5rem;font-weight:400;color:var(--rojo);transition:transform .25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details p{padding:0 0 18px;color:var(--gris);max-width:60ch}
+
+/* FICHA */
+#ficha{display:none;padding:28px 0 90px}
+body.en-ficha #ficha{display:block}
+body.en-ficha #listado{display:none}
+.volver{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;font-size:.92rem;margin-bottom:18px;padding:.4em 0;touch-action:manipulation}
+.volver svg{width:18px;height:18px}
+.galeria{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:8px;height:min(62vh,520px);border-radius:16px;overflow:hidden}
+.galeria button{all:unset;cursor:zoom-in;position:relative;overflow:hidden;background:var(--hormigon-2)}
+.galeria button:first-child{grid-row:1/3}
+.galeria img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+@media (hover:hover) and (pointer:fine){.galeria button:hover img{transform:scale(1.03)}}
+.galeria .todas{position:absolute;right:12px;bottom:12px;background:var(--blanco);font-size:.82rem;font-weight:700;border-radius:8px;padding:.5em .8em}
+.ficha-grid{display:grid;grid-template-columns:1fr 360px;gap:48px;margin-top:32px;align-items:start}
+.ficha-cab .codigo{font-size:.82rem;color:var(--gris);font-weight:600}
+.ficha-cab h1{font-size:clamp(1.7rem,2.8vw,2.4rem);margin:8px 0 8px}
+.ficha-cab .barrio{font-size:.98rem}
+.claves{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:26px 0}
+.claves div{background:var(--blanco);border:1px solid var(--linea);border-radius:12px;padding:14px}
+.claves svg{width:22px;height:22px;color:var(--rojo);margin-bottom:8px}
+.claves b{display:block;font-family:var(--tit);font-stretch:112%;font-size:1.2rem}
+.claves span{font-size:.82rem;color:var(--gris)}
+.bloque{padding:26px 0;border-top:1px solid var(--linea)}
+.bloque h2{font-size:1.35rem;margin-bottom:12px}
+.bloque p{max-width:64ch}
+.carac{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 24px}
+.carac li{display:flex;gap:10px;align-items:center}
+.carac li::before{content:"";width:18px;height:18px;flex:none;border-radius:50%;background:var(--rojo-claro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E8432E' stroke-width='3'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+.ubic{display:flex;gap:16px;align-items:center;background:var(--blanco);border:1px solid var(--linea);border-radius:14px;padding:16px}
+.ubic svg{width:40px;height:40px;flex:none;color:var(--rojo)}
+.ubic small{display:block;color:var(--gris)}
+.lateral{position:sticky;top:16px;background:var(--blanco);border:1px solid var(--linea);border-radius:18px;padding:22px}
+.lateral .precio{font-size:1.9rem}
+.lateral .exp{color:var(--gris);font-size:.9rem;margin-top:2px}
+.lateral .btn{width:100%;margin-top:12px}
+.lateral .btn-linea{color:var(--tinta)}
+.lateral .nota{font-size:.8rem;color:var(--gris);margin-top:14px;text-align:center}
+.similares{margin-top:56px}
+.similares h2{margin-bottom:20px}
+
+/* Visor de fotos */
+#visor{border:0;padding:0;background:rgba(10,11,12,.96);max-width:none;max-height:none;width:100%;height:100%;inset:0}
+#visor::backdrop{background:rgba(10,11,12,.9)}
+#visor .tira{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:100%;scrollbar-width:none;overscroll-behavior:contain}
+#visor .tira::-webkit-scrollbar{display:none}
+#visor figure{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:60px 20px}
+#visor img{max-height:100%;max-width:100%;border-radius:10px;object-fit:contain}
+#visor .x{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--tinta);font-size:1.4rem;cursor:pointer;touch-action:manipulation}
+#visor .flecha{position:fixed;top:50%;width:48px;height:48px;border-radius:50%;border:0;background:#fff;font-size:1.3rem;cursor:pointer;transform:translateY(-50%)}
+#visor .ant{left:16px}#visor .sig{right:16px}
+#visor .cont{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);color:#fff;font-size:.88rem;font-weight:600}
+
+footer{background:var(--carbon);color:#A7AAAC;padding:44px 0 100px;font-size:.9rem}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}
+footer b{display:block;color:var(--blanco);font-family:var(--tit);font-stretch:112%;font-size:1.2rem;margin-bottom:8px}
+footer h4{color:var(--blanco);font-size:.9rem;margin-bottom:8px}
+footer a{color:#D4D6D7}
+.firma{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--blanco);border:1px solid var(--linea);border-radius:999px;padding:.55em .95em .55em .75em;font-size:.8rem;display:flex;align-items:center;gap:8px;box-shadow:0 10px 30px -12px rgba(23,25,26,.35);text-decoration:none;color:var(--tinta)}
+.firma i{width:8px;height:8px;border-radius:50%;background:#E4572E}
+.barra{display:none}
+
+@media (max-width:1100px){
+  .lista{grid-template-columns:repeat(2,1fr)}
+  .ficha-grid{grid-template-columns:1fr 320px;gap:32px}
+}
+@media (max-width:900px){
+  .menu{display:none}
+  .hero .wrap{grid-template-columns:1fr;gap:28px}
+  .hero-txt{padding-bottom:0}
+  .hero-foto .marco{aspect-ratio:16/9}
+  .cota.v{display:none}
+  .campos{grid-template-columns:1fr 1fr}
+  .campos .campo:first-child{grid-column:1/-1}
+  .campos .btn{grid-column:1/-1}
+  .res-grid{grid-template-columns:1fr}
+  /* Filtros como hoja inferior */
+  .filtros{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:40;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:22px 22px 0 0;padding:20px 20px calc(90px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .4s var(--ease);box-shadow:0 -30px 60px -20px rgba(0,0,0,.4)}
+  body.filtros-abiertos .filtros{transform:none}
+  .velo{position:fixed;inset:0;background:rgba(10,11,12,.5);z-index:35;opacity:0;pointer-events:none;transition:opacity .3s}
+  body.filtros-abiertos .velo{opacity:1;pointer-events:auto}
+  .filtros .cerrar-f{display:inline-block}
+  .ver-res{display:block;position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:41;opacity:0;pointer-events:none;transition:opacity .3s}
+  body.filtros-abiertos .ver-res{opacity:1;pointer-events:auto}
+  .abrir-f{display:inline-flex!important}
+  .ficha-grid{grid-template-columns:1fr}
+  .lateral{position:static}
+  .galeria{grid-template-columns:1fr;grid-template-rows:auto;height:auto;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:14px;scrollbar-width:none}
+  .galeria::-webkit-scrollbar{display:none}
+  .galeria button{flex:0 0 88%;aspect-ratio:4/3;scroll-snap-align:start}
+  .galeria .todas{display:none}
+  #visor .flecha{display:none}
+  footer .wrap,.tasar .wrap,.faq .wrap{grid-template-columns:1fr;gap:36px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .top .wrap{height:64px}
+  .top .btn{display:none}
+  .hero{padding-top:28px}
+  .hero h1{font-size:2.05rem}
+  .hero .lead{margin:12px 0 20px}
+  .atajos{display:none}
+  .lista{grid-template-columns:1fr}
+  .res-cab{flex-wrap:wrap}
+  .orden span{display:none}
+  .carac{grid-template-columns:1fr}
+  .tasar,.faq{padding:60px 0}
+  .firma{bottom:calc(78px + env(safe-area-inset-bottom,0px));right:12px}
+  .barra{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:25;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(237,235,230,.96);backdrop-filter:blur(8px);border-top:1px solid var(--linea)}
+  .barra .btn{padding:.95em .6em}
+  .barra .btn-linea{color:var(--tinta)}
+}
+.abrir-f{display:none!important;border:1px solid var(--linea);background:var(--blanco);border-radius:10px;padding:.6em .9em;font-weight:700;cursor:pointer;align-items:center;gap:8px;touch-action:manipulation}
+.abrir-f svg{width:18px;height:18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="demo">Marca de demostración creada por Traka · propiedades, precios y datos de ejemplo</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marca" href="#/" aria-label="Brava Propiedades, inicio">
+      <svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M3 27V12L15 3l12 9v15" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M3 21c4-3 8 3 12 0s8 3 12 0" stroke="#E8432E" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span><b>Brava</b><small>Propiedades · Mar del Plata</small></span>
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#/?op=venta" data-op="venta">Comprar</a>
+      <a href="#/?op=alquiler" data-op="alquiler">Alquilar</a>
+      <a href="#tasar">Tasar mi propiedad</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="btn btn-rojo" href="https://wa.me/5492236036041?text=Hola%2C%20vi%20la%20web%20de%20Brava%20Propiedades" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
+
+<main>
+<div id="listado">
+<section class="hero" aria-labelledby="titulo">
+  <div class="wrap">
+    <div class="hero-txt">
+      <h1 id="titulo" class="a-up">Casas y departamentos en venta y alquiler en Mar del Plata</h1>
+      <p class="lead a-up">Buscá por barrio, ambientes y precio. Cada ficha tiene fotos, medidas reales y la visita se coordina por WhatsApp.</p>
+      <form class="buscador a-up" id="buscador" role="search">
+        <div class="tabs" role="group" aria-label="Operación">
+          <button type="button" data-op="venta" aria-pressed="true">Comprar</button>
+          <button type="button" data-op="alquiler" aria-pressed="false">Alquilar</button>
+        </div>
+        <div class="campos">
+          <label class="campo"><span>Barrio</span><select id="b-barrio"></select></label>
+          <label class="campo"><span>Tipo</span><select id="b-tipo"><option value="">Todos</option><option>Departamento</option><option>Casa</option><option>PH</option></select></label>
+          <label class="campo"><span>Ambientes</span><select id="b-amb"><option value="">Todos</option><option value="1">1 amb.</option><option value="2">2 amb.</option><option value="3">3 amb.</option><option value="4">4 amb.</option><option value="5">5 o más</option></select></label>
+          <button class="btn btn-rojo" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Buscar</button>
+        </div>
+      </form>
+      <div class="atajos a-up" aria-label="Búsquedas rápidas">
+        <button type="button" data-atajo="vista">Con vista al mar</button>
+        <button type="button" data-atajo="credito">Apto crédito</button>
+        <button type="button" data-atajo="mascotas">Alquiler con mascotas</button>
+        <button type="button" data-atajo="jardin">Casas con jardín</button>
+      </div>
+    </div>
+    <div class="hero-foto">
+      <div class="marco"><img class="parallax" src="img/p1-3.jpg" alt="Vista al mar desde el balcón de un departamento en Playa Grande" width="927" height="695" fetchpriority="high">
+        <div class="chip"><b>US$ 165.000</b>3 amb. · Playa Grande · vista al mar</div>
+      </div>
+      <div class="cota h" aria-hidden="true"><b></b><i>78 m² cubiertos</i><b></b></div>
+      <div class="cota v" aria-hidden="true"><b></b><i>Piso 9</i><b></b></div>
+    </div>
+  </div>
+</section>
+
+<section class="resultados" id="propiedades" aria-labelledby="t-res">
+  <div class="wrap">
+    <div class="res-cab">
+      <div>
+        <h2 id="t-res">Propiedades en Mar del Plata</h2>
+        <p class="cuenta" id="cuenta" aria-live="polite"></p>
+      </div>
+      <div class="orden">
+        <button class="abrir-f" type="button" id="abrir-f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filtros <span id="nf"></span></button>
+        <label><span>Ordenar</span> <select id="orden" aria-label="Ordenar"><option value="rec">Más recientes</option><option value="pa">Menor precio</option><option value="pd">Mayor precio</option><option value="m2">Más metros</option></select></label>
+      </div>
+    </div>
+    <div class="res-grid">
+      <aside class="filtros" id="filtros" aria-label="Filtros">
+        <h3>Filtros <span><button type="button" id="limpiar">Limpiar</button> <button type="button" class="cerrar-f" id="cerrar-f">Cerrar</button></span></h3>
+        <div class="grupo"><span>Operación</span><div class="segmento" id="f-op"><button type="button" data-v="" aria-pressed="true">Todas</button><button type="button" data-v="venta" aria-pressed="false">Venta</button><button type="button" data-v="alquiler" aria-pressed="false">Alquiler</button></div></div>
+        <div class="grupo"><span>Tipo de propiedad</span><div class="chips" id="f-tipo"><button type="button" data-v="Departamento" aria-pressed="false">Departamento</button><button type="button" data-v="Casa" aria-pressed="false">Casa</button><button type="button" data-v="PH" aria-pressed="false">PH</button></div></div>
+        <div class="grupo"><span>Barrio</span><select id="f-barrio"></select></div>
+        <div class="grupo"><span>Ambientes (mínimo)</span><div class="chips num" id="f-amb"><button type="button" data-v="1" aria-pressed="false">1+</button><button type="button" data-v="2" aria-pressed="false">2+</button><button type="button" data-v="3" aria-pressed="false">3+</button><button type="button" data-v="4" aria-pressed="false">4+</button><button type="button" data-v="5" aria-pressed="false">5+</button></div></div>
+        <div class="grupo"><span>Dormitorios (mínimo)</span><div class="chips num" id="f-dorm"><button type="button" data-v="1" aria-pressed="false">1+</button><button type="button" data-v="2" aria-pressed="false">2+</button><button type="button" data-v="3" aria-pressed="false">3+</button></div></div>
+        <div class="grupo"><span>Precio</span><div class="rango"><input id="f-pmin" inputmode="numeric" placeholder="Desde" aria-label="Precio desde"><input id="f-pmax" inputmode="numeric" placeholder="Hasta" aria-label="Precio hasta"></div><p class="moneda" id="moneda">Venta en dólares (US$)</p></div>
+        <div class="grupo"><span>Superficie cubierta mínima</span><select id="f-m2"><option value="">Cualquiera</option><option value="40">40 m² o más</option><option value="60">60 m² o más</option><option value="80">80 m² o más</option><option value="120">120 m² o más</option></select></div>
+        <div class="grupo"><span>Características</span><div class="chips" id="f-car"><button type="button" data-v="cochera" aria-pressed="false">Cochera</button><button type="button" data-v="balcon" aria-pressed="false">Balcón</button><button type="button" data-v="jardin" aria-pressed="false">Patio o jardín</button><button type="button" data-v="vista" aria-pressed="false">Vista al mar</button><button type="button" data-v="credito" aria-pressed="false">Apto crédito</button><button type="button" data-v="mascotas" aria-pressed="false">Acepta mascotas</button><button type="button" data-v="parrilla" aria-pressed="false">Parrilla</button></div></div>
+      </aside>
+      <div>
+        <div class="activos" id="activos"></div>
+        <ul class="lista" id="lista"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tasar" id="tasar" aria-labelledby="t-tas">
+  <div class="wrap">
+    <div>
+      <h2 id="t-tas">¿Querés vender o alquilar tu propiedad?</h2>
+      <p class="lead">Te decimos cuánto vale en tu barrio y la publicamos con fotos y ficha completa, como las que ves acá.</p>
+      <div class="acciones">
+        <a class="btn btn-rojo" href="https://wa.me/5492236036041?text=Hola%2C%20quiero%20tasar%20mi%20propiedad" target="_blank" rel="noopener">Pedir tasación</a>
+      </div>
+    </div>
+    <ol class="pasos">
+      <li><b>Nos escribís</b><span>Contanos dirección, tipo de propiedad y si querés vender o alquilar.</span></li>
+      <li><b>Visitamos y tasamos</b><span>Vemos la propiedad y te damos un valor según el mercado del barrio.</span></li>
+      <li><b>La publicamos</b><span>Fotos, medidas y ficha completa, y coordinamos las visitas por vos.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="faq" id="preguntas" aria-labelledby="t-faq">
+  <div class="wrap">
+    <div>
+      <h2 id="t-faq">Preguntas frecuentes</h2>
+      <p class="lead">¿Otra duda? Escribinos y te respondemos por WhatsApp.</p>
+      <div class="acciones">
+        <a class="btn btn-carbon" href="#propiedades">Ver propiedades</a>
+        <a class="btn btn-linea" href="https://wa.me/5492236036041?text=Hola%2C%20tengo%20una%20consulta" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div>
+      <details><summary>¿Cómo coordino una visita?</summary><p>Desde la ficha de cada propiedad tocás Coordinar visita y nos escribís por WhatsApp con el código de la propiedad.</p></details>
+      <details><summary>¿Qué propiedades son aptas para crédito hipotecario?</summary><p>En el buscador activá el filtro Apto crédito y vas a ver solo las que cumplen los requisitos.</p></details>
+      <details><summary>¿Qué necesito para alquilar?</summary><p>Te contamos los requisitos de cada propiedad cuando nos escribís; varían según el propietario.</p></details>
+      <details><summary>¿Tasan mi propiedad?</summary><p>Sí. Nos escribís, la visitamos y te damos un valor de publicación según el mercado de tu barrio.</p></details>
+    </div>
+  </div>
+</section>
+</div>
+
+<section id="ficha" aria-live="polite"></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Brava Propiedades</b>Marca de demostración creada por Traka. Propiedades y datos de ejemplo.</div>
+    <div><h4>Barrios</h4>Playa Grande · Los Troncos · Güemes<br>Centro · La Perla · Chauvin</div>
+    <div><h4>Contacto</h4><a href="https://wa.me/5492236036041">WhatsApp</a><br><a href="https://trakadigital.com" target="_blank" rel="noopener">trakadigital.com</a></div>
+  </div>
+</footer>
+
+<a class="firma" href="https://trakadigital.com" target="_blank" rel="noopener"><i></i>Demo de <strong>Traka</strong></a>
+<div class="velo" id="velo"></div>
+<button class="btn btn-rojo ver-res" type="button" id="ver-res">Ver resultados</button>
+<div class="barra" id="barra"></div>
+
+<dialog id="visor" aria-label="Fotos de la propiedad"><button class="x" type="button" aria-label="Cerrar">×</button><button class="flecha ant" type="button" aria-label="Foto anterior">‹</button><button class="flecha sig" type="button" aria-label="Foto siguiente">›</button><div class="tira" id="tira"></div><div class="cont" id="vcont"></div></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const WA = '5492236036041';
+/* Propiedades de ejemplo (demo) */
+const P = [
+ {id:'BR-101',s:'depto-3-amb-vista-al-mar-playa-grande',op:'venta',tipo:'Departamento',barrio:'Playa Grande',t:'3 ambientes con balcón y vista al mar',precio:165000,exp:95000,amb:3,dorm:2,banos:2,m2:78,m2t:84,coch:1,anti:35,piso:'9°',car:['cochera','balcon','vista','credito'],extra:['Balcón con vista al mar','Cochera fija cubierta','Cocina renovada','Calefacción por radiadores','Edificio con portería','A 2 cuadras de la playa'],d:'Departamento luminoso en piso alto, con living al frente y balcón con vista abierta al mar. Dos dormitorios, dos baños y cocina renovada. Cochera fija en el mismo edificio.',fotos:3,f:1},
+ {id:'BR-102',s:'chalet-5-amb-jardin-los-troncos',op:'venta',tipo:'Casa',barrio:'Los Troncos',t:'Chalet de piedra con jardín y parrilla',precio:340000,exp:0,amb:5,dorm:3,banos:3,m2:220,m2t:520,coch:2,anti:50,piso:'—',car:['cochera','jardin','parrilla','credito'],extra:['Jardín con parrilla de ladrillo','Galería cubierta','Living con hogar a leña','Cochera para 2 autos','Lote de 520 m²','Calle arbolada'],d:'Chalet marplatense de piedra sobre lote de 520 m². Living con hogar, tres dormitorios, galería y jardín con parrilla. Cochera doble.',fotos:3,f:2},
+ {id:'BR-103',s:'ph-4-amb-patio-guemes',op:'venta',tipo:'PH',barrio:'Güemes',t:'PH de 4 ambientes con patio, sin expensas',precio:128000,exp:0,amb:4,dorm:3,banos:1,m2:92,m2t:110,coch:0,anti:60,piso:'PB',car:['jardin','credito','mascotas'],extra:['Patio propio','Sin expensas','Cocina-comedor integrada','Pisos de calcáreo','A metros de la calle Güemes','Apto crédito'],d:'PH en planta baja con patio propio y sin expensas. Cocina-comedor amplia con pisos calcáreos, tres dormitorios y baño completo.',fotos:3,f:3},
+ {id:'BR-201',s:'depto-2-amb-balcon-centro',op:'alquiler',tipo:'Departamento',barrio:'Centro',t:'2 ambientes con balcón, acepta mascotas',precio:480000,exp:70000,amb:2,dorm:1,banos:1,m2:45,m2t:48,coch:0,anti:15,piso:'6°',car:['balcon','mascotas'],extra:['Balcón a la calle','Acepta mascotas','Cocina separada','Edificio con ascensor','Cerca de comercios y colectivos','Contrato a 2 años'],d:'Departamento de 2 ambientes al frente, con balcón y mucha luz. Dormitorio con placard y cocina separada. Acepta mascotas.',fotos:3,f:4},
+ {id:'BR-202',s:'monoambiente-la-perla',op:'alquiler',tipo:'Departamento',barrio:'La Perla',t:'Monoambiente frente al mar',precio:350000,exp:55000,amb:1,dorm:0,banos:1,m2:32,m2t:32,coch:0,anti:40,piso:'4°',car:['vista'],extra:['Ventanal con vista al mar','Kitchenette equipada','Muy luminoso','A metros de la playa','Ideal estudiantes o una persona','Contrato a 2 años'],d:'Monoambiente luminoso con ventanal al mar y kitchenette equipada, a metros de la playa de La Perla.',fotos:3,f:5},
+ {id:'BR-203',s:'casa-4-amb-jardin-chauvin',op:'alquiler',tipo:'Casa',barrio:'Chauvin',t:'Casa de 4 ambientes con jardín y deck',precio:1200000,exp:0,amb:4,dorm:3,banos:2,m2:140,m2t:300,coch:1,anti:12,piso:'—',car:['cochera','jardin','mascotas','parrilla'],extra:['Jardín con pinos y deck','Cocina con isla','Cochera cubierta','Acepta mascotas','Parrilla','Calefacción central'],d:'Casa moderna en Chauvin con jardín, deck y pinos. Cocina con isla abierta al jardín, tres dormitorios y dos baños. Cochera cubierta.',fotos:3,f:6}
+];
+const BARRIOS = [...new Set(P.map(p=>p.barrio))].sort();
+const $ = id => document.getElementById(id);
+const usd = n => 'US$ ' + n.toLocaleString('es-AR');
+const ars = n => '$ ' + n.toLocaleString('es-AR');
+const precioTxt = p => p.op==='venta' ? usd(p.precio) : ars(p.precio) + '<small> /mes</small>';
+const foto = (p,i) => `img/p${p.f}-${i}.jpg`;
+const ico = {
+ m2:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h5V4M20 15h-5v5"/></svg>',
+ amb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V4h16v16zM4 12h9V4M13 12v8"/></svg>',
+ dorm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M3 15h18M3 18v2M21 18v2M7 9V6h10v3"/></svg>',
+ bano:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/></svg>',
+ coch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3zM7 19v1M17 19v1M5 11h14"/></svg>',
+ pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+ ant:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>'
+};
+const opcionesBarrio = sel => { sel.innerHTML = '<option value="">Todos</option>' + BARRIOS.map(b=>`<option>${b}</option>`).join(''); };
+opcionesBarrio($('b-barrio')); opcionesBarrio($('f-barrio'));
+
+/* Estado de filtros */
+const F = {op:'',tipo:[],barrio:'',amb:0,dorm:0,pmin:'',pmax:'',m2:'',car:[],orden:'rec'};
+const NOMBRE_CAR = {cochera:'Cochera',balcon:'Balcón',jardin:'Patio o jardín',vista:'Vista al mar',credito:'Apto crédito',mascotas:'Acepta mascotas',parrilla:'Parrilla'};
+
+const pasa = p => (!F.op || p.op===F.op) && (!F.tipo.length || F.tipo.includes(p.tipo)) && (!F.barrio || p.barrio===F.barrio)
+  && p.amb>=F.amb && p.dorm>=F.dorm && (!F.pmin || p.precio>=+F.pmin) && (!F.pmax || p.precio<=+F.pmax)
+  && (!F.m2 || p.m2>=+F.m2) && F.car.every(c=>p.car.includes(c));
+
+const tarjeta = (p,i=0) => `<li><a class="tarjeta" href="#/propiedad/${p.s}" style="animation-delay:${i*50}ms">
+  <span class="foto"><img src="${foto(p,1)}" alt="${p.t} en ${p.barrio}" width="927" height="695" loading="lazy"><span class="op ${p.op==='alquiler'?'alq':''}">${p.op==='venta'?'Venta':'Alquiler'}</span><span class="nfotos">${p.fotos} fotos</span></span>
+  <span class="info"><span class="precio">${precioTxt(p)}</span>${p.exp?`<span class="barrio">+ ${ars(p.exp)} expensas</span>`:''}
+  <h3>${p.t}</h3><span class="barrio">${p.tipo} · ${p.barrio}, Mar del Plata</span>
+  <span class="datos"><span>${ico.m2}${p.m2} m²</span><span>${ico.amb}${p.amb} amb.</span>${p.dorm?`<span>${ico.dorm}${p.dorm} dorm.</span>`:''}<span>${ico.bano}${p.banos} baño${p.banos>1?'s':''}</span>${p.coch?`<span>${ico.coch}Cochera</span>`:''}</span></span></a></li>`;
+
+function pintar(){
+  let r = P.filter(pasa);
+  const o = F.orden;
+  if (o==='pa') r.sort((a,b)=>a.precio-b.precio); else if (o==='pd') r.sort((a,b)=>b.precio-a.precio); else if (o==='m2') r.sort((a,b)=>b.m2-a.m2);
+  $('lista').innerHTML = r.length ? r.map(tarjeta).join('') : `<li class="vacio"><b>No hay propiedades con esos filtros</b><p>Probá sacando alguno, o escribinos y te avisamos cuando entre una.</p><button class="btn btn-carbon" type="button" id="limpiar2">Limpiar filtros</button></li>`;
+  const l2 = $('limpiar2'); if (l2) l2.onclick = limpiar;
+  $('cuenta').innerHTML = `<b>${r.length}</b> ${r.length===1?'propiedad':'propiedades'}${F.op?` en ${F.op}`:''}${F.barrio?` en ${F.barrio}`:''}`;
+  $('ver-res').textContent = `Ver ${r.length} ${r.length===1?'propiedad':'propiedades'}`;
+  // filtros activos
+  const act = [];
+  F.tipo.forEach(v=>act.push(['tipo',v,v])); if (F.barrio) act.push(['barrio',F.barrio,F.barrio]);
+  if (F.amb) act.push(['amb',F.amb,F.amb+'+ amb.']); if (F.dorm) act.push(['dorm',F.dorm,F.dorm+'+ dorm.']);
+  if (F.pmin) act.push(['pmin','', 'Desde '+(+F.pmin).toLocaleString('es-AR')]); if (F.pmax) act.push(['pmax','', 'Hasta '+(+F.pmax).toLocaleString('es-AR')]);
+  if (F.m2) act.push(['m2','',F.m2+'+ m²']); F.car.forEach(v=>act.push(['car',v,NOMBRE_CAR[v]]));
+  $('activos').innerHTML = act.map(([k,v,t])=>`<button type="button" data-k="${k}" data-v="${v}" aria-label="Quitar ${t}">${t}</button>`).join('');
+  $('nf').textContent = act.length ? `(${act.length})` : '';
+  sincronizar();
+}
+function sincronizar(){
+  document.querySelectorAll('#f-op button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===F.op));
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.op===F.op));
+  document.querySelectorAll('#f-tipo button').forEach(b=>b.setAttribute('aria-pressed', F.tipo.includes(b.dataset.v)));
+  document.querySelectorAll('#f-amb button').forEach(b=>b.setAttribute('aria-pressed', +b.dataset.v===F.amb));
+  document.querySelectorAll('#f-dorm button').forEach(b=>b.setAttribute('aria-pressed', +b.dataset.v===F.dorm));
+  document.querySelectorAll('#f-car button').forEach(b=>b.setAttribute('aria-pressed', F.car.includes(b.dataset.v)));
+  $('f-barrio').value = F.barrio; $('f-m2').value = F.m2; $('f-pmin').value = F.pmin; $('f-pmax').value = F.pmax; $('orden').value = F.orden;
+  $('moneda').textContent = F.op==='alquiler' ? 'Alquiler mensual en pesos ($)' : F.op==='venta' ? 'Venta en dólares (US$)' : 'Venta en US$ · alquiler en $';
+}
+function limpiar(){ Object.assign(F,{tipo:[],barrio:'',amb:0,dorm:0,pmin:'',pmax:'',m2:'',car:[]}); pintar(); }
+const toggle = (arr,v) => arr.includes(v) ? arr.splice(arr.indexOf(v),1) : arr.push(v);
+
+$('f-op').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; F.op=b.dataset.v; F.pmin=F.pmax=''; pintar();});
+$('f-tipo').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; toggle(F.tipo,b.dataset.v); pintar();});
+$('f-car').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; toggle(F.car,b.dataset.v); pintar();});
+$('f-amb').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; F.amb = F.amb===+b.dataset.v?0:+b.dataset.v; pintar();});
+$('f-dorm').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; F.dorm = F.dorm===+b.dataset.v?0:+b.dataset.v; pintar();});
+$('f-barrio').addEventListener('change',e=>{F.barrio=e.target.value; pintar();});
+$('f-m2').addEventListener('change',e=>{F.m2=e.target.value; pintar();});
+['pmin','pmax'].forEach(k=>$('f-'+k).addEventListener('input',e=>{F[k]=e.target.value.replace(/\D/g,''); clearTimeout(window._t); window._t=setTimeout(pintar,250);}));
+$('orden').addEventListener('change',e=>{F.orden=e.target.value; pintar();});
+$('limpiar').addEventListener('click',limpiar);
+$('activos').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; const {k,v}=b.dataset;
+  if (k==='tipo'||k==='car') toggle(F[k],v); else if (k==='amb'||k==='dorm') F[k]=0; else F[k]=''; pintar();});
+
+/* Buscador del hero */
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{F.op=b.dataset.op; sincronizar();}));
+$('buscador').addEventListener('submit',e=>{e.preventDefault();
+  F.barrio=$('b-barrio').value; F.tipo=$('b-tipo').value?[$('b-tipo').value]:[]; F.amb=+$('b-amb').value||0; pintar();
+  $('propiedades').scrollIntoView({behavior:'smooth'});});
+document.querySelectorAll('[data-atajo]').forEach(b=>b.addEventListener('click',()=>{
+  limpiar(); const a=b.dataset.atajo;
+  if (a==='vista'){F.op='';F.car=['vista'];} if (a==='credito'){F.op='venta';F.car=['credito'];}
+  if (a==='mascotas'){F.op='alquiler';F.car=['mascotas'];} if (a==='jardin'){F.op='';F.tipo=['Casa'];F.car=['jardin'];}
+  pintar(); $('propiedades').scrollIntoView({behavior:'smooth'});}));
+
+/* Filtros en celular */
+const abrirF = v => document.body.classList.toggle('filtros-abiertos', v);
+$('abrir-f').addEventListener('click',()=>abrirF(true));
+$('cerrar-f').addEventListener('click',()=>abrirF(false));
+$('velo').addEventListener('click',()=>abrirF(false));
+$('ver-res').addEventListener('click',()=>{abrirF(false); $('propiedades').scrollIntoView({behavior:'smooth'});});
+
+/* FICHA */
+const msgVisita = p => encodeURIComponent(`Hola, quiero coordinar una visita a "${p.t}" en ${p.barrio} (código ${p.id})`);
+function ficha(p){
+  const sim = P.filter(x=>x!==p && (x.op===p.op || x.barrio===p.barrio)).slice(0,3);
+  const fotos = Array.from({length:p.fotos},(_,i)=>foto(p,i+1));
+  $('ficha').innerHTML = `<div class="wrap">
+  <a class="volver" href="#/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>Volver a las propiedades</a>
+  <div class="galeria">${fotos.map((f,i)=>`<button type="button" data-i="${i}" aria-label="Ver foto ${i+1} de ${fotos.length}"><img src="${f}" alt="${p.t}, foto ${i+1}" width="927" height="695" ${i?'loading="lazy"':'fetchpriority="high"'}>${i===0?`<span class="todas">Ver las ${fotos.length} fotos</span>`:''}</button>`).join('')}</div>
+  <div class="ficha-grid">
+    <article>
+      <div class="ficha-cab"><span class="codigo">${p.op==='venta'?'Venta':'Alquiler'} · ${p.tipo} · Código ${p.id}</span><h1>${p.t}</h1><span class="barrio">${p.barrio}, Mar del Plata</span></div>
+      <div class="claves">
+        <div>${ico.m2}<b>${p.m2} m²</b><span>cubiertos (${p.m2t} m² totales)</span></div>
+        <div>${ico.amb}<b>${p.amb}</b><span>ambiente${p.amb>1?'s':''}</span></div>
+        <div>${ico.dorm}<b>${p.dorm||'—'}</b><span>dormitorio${p.dorm===1?'':'s'}</span></div>
+        <div>${ico.bano}<b>${p.banos}</b><span>baño${p.banos>1?'s':''}</span></div>
+        <div>${ico.coch}<b>${p.coch||'No'}</b><span>cochera${p.coch>1?'s':''}</span></div>
+        <div>${ico.ant}<b>${p.anti} años</b><span>antigüedad${p.piso!=='—'?` · piso ${p.piso}`:''}</span></div>
+      </div>
+      <div class="bloque"><h2>Descripción</h2><p>${p.d}</p></div>
+      <div class="bloque"><h2>Características</h2><ul class="carac">${p.extra.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+      <div class="bloque"><h2>Ubicación</h2><div class="ubic">${ico.pin}<div><b>${p.barrio}, Mar del Plata</b><small>La dirección exacta te la pasamos al coordinar la visita.</small></div></div></div>
+    </article>
+    <aside class="lateral" aria-label="Consultar por esta propiedad">
+      <div class="precio">${precioTxt(p)}</div>
+      <div class="exp">${p.exp?`+ ${ars(p.exp)} de expensas`:'Sin expensas'}</div>
+      <a class="btn btn-rojo" href="https://wa.me/${WA}?text=${msgVisita(p)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Coordinar visita</a>
+      <a class="btn btn-linea" href="https://wa.me/${WA}?text=${encodeURIComponent('Hola, tengo una consulta sobre la propiedad '+p.id)}" target="_blank" rel="noopener">Hacer una consulta</a>
+      <button class="btn btn-linea" type="button" id="compartir">Compartir</button>
+      <p class="nota">Te respondemos por WhatsApp. Código ${p.id}.</p>
+    </aside>
+  </div>
+  ${sim.length?`<div class="similares"><h2>También te puede interesar</h2><ul class="lista">${sim.map(tarjeta).join('')}</ul></div>`:''}
+  </div>`;
+  document.title = `${p.t} en ${p.barrio}, Mar del Plata | Brava Propiedades`;
+  $('ficha').querySelectorAll('.galeria button').forEach(b=>b.addEventListener('click',()=>visor(fotos,+b.dataset.i,p)));
+  $('compartir').addEventListener('click',async()=>{const u=location.href; try{ if(navigator.share) await navigator.share({title:p.t,url:u}); else {await navigator.clipboard.writeText(u); $('compartir').textContent='Link copiado';} }catch(e){}});
+  $('barra').innerHTML = `<a class="btn btn-rojo" href="https://wa.me/${WA}?text=${msgVisita(p)}" target="_blank" rel="noopener">Coordinar visita</a><a class="btn btn-linea" href="#/">Ver más</a>`;
+}
+function visor(fotos,i,p){
+  const d=$('visor'), t=$('tira');
+  t.innerHTML = fotos.map((f,k)=>`<figure><img src="${f}" alt="${p.t}, foto ${k+1}"></figure>`).join('');
+  d.showModal(); document.body.classList.add('bloq'); if (window.lenis) lenis.stop();
+  const ir = k => { k=(k+fotos.length)%fotos.length; t.scrollTo({left:k*t.clientWidth,behavior:'instant'}); $('vcont').textContent=`${k+1} / ${fotos.length}`; d.dataset.k=k; };
+  requestAnimationFrame(()=>ir(i));
+  t.onscroll = () => { const k=Math.round(t.scrollLeft/t.clientWidth); $('vcont').textContent=`${k+1} / ${fotos.length}`; d.dataset.k=k; };
+  d.querySelector('.ant').onclick=()=>ir(+d.dataset.k-1); d.querySelector('.sig').onclick=()=>ir(+d.dataset.k+1);
+  d.querySelector('.x').onclick=()=>d.close();
+  d.onkeydown = e => { if(e.key==='ArrowLeft') ir(+d.dataset.k-1); if(e.key==='ArrowRight') ir(+d.dataset.k+1); };
+  d.onclose = () => { document.body.classList.remove('bloq'); if (window.lenis) lenis.start(); };
+}
+
+/* Rutas: #/ listado · #/propiedad/slug ficha · #/?op=venta */
+function ruta(){
+  const h = location.hash || '#/';
+  const m = h.match(/^#\/propiedad\/(.+)$/);
+  const p = m && P.find(x=>x.s===m[1]);
+  if (p){ document.body.classList.add('en-ficha'); ficha(p); window.scrollTo(0,0); return; }
+  document.body.classList.remove('en-ficha');
+  document.title = 'Casas y departamentos en venta y alquiler en Mar del Plata | Brava Propiedades';
+  $('barra').innerHTML = `<button class="btn btn-carbon" type="button" id="b-filtros">Filtros</button><a class="btn btn-linea" href="https://wa.me/${WA}?text=Hola%2C%20busco%20una%20propiedad" target="_blank" rel="noopener">WhatsApp</a>`;
+  $('b-filtros').onclick = () => { $('propiedades').scrollIntoView(); abrirF(true); };
+  const q = h.match(/op=(venta|alquiler)/);
+  if (q){ F.op=q[1]; pintar(); $('propiedades').scrollIntoView({behavior:'smooth'}); }
+}
+window.addEventListener('hashchange',ruta);
+pintar(); ruta();
+
+/* Movimiento */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (window.gsap && !reduce){
+  gsap.registerPlugin(ScrollTrigger);
+  if (window.Lenis && matchMedia('(pointer: fine)').matches){ window.lenis=new Lenis({lerp:.1}); lenis.on('scroll',ScrollTrigger.update); gsap.ticker.add(t=>lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0); }
+  gsap.timeline({defaults:{ease:'power3.out'}})
+    .from('.hero-foto .marco',{clipPath:'inset(0 0 100% 0)',duration:1.1,ease:'power3.inOut'},0)
+    .from('.a-up',{y:20,opacity:0,duration:.8,stagger:.1},.15)
+    .from('.cota.h',{scaleX:0,duration:.9,ease:'power2.inOut'},.7)
+    .from('.cota.v',{scaleY:0,duration:.9,ease:'power2.inOut'},.8)
+    .from('.hero-foto .chip',{y:14,opacity:0,duration:.6},1.1);
+  gsap.to('.parallax',{yPercent:-8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.from('.pasos li',{x:-24,opacity:0,duration:.6,stagger:.1,scrollTrigger:{trigger:'.pasos',start:'top 85%'}});
+}
+}
+</script>
+</body>
+</html>

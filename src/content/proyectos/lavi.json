@@ -4,6 +4,7 @@
   "servicio": "medida",
   "tone": "mar",
   "orden": 3,
+  "descripcion": "Plataforma a medida para gestionar pedidos, clientes, finanzas, insumos y proveedores.",
   "title": "Lavi: una plataforma a medida | Traka",
   "metaDescription": "La plataforma a medida que desarrollamos para Lavi: relevamiento del proceso real, entrada por usuario y entrega en etapas.",
   "h1": "Lavi",
@@ -15,6 +16,7 @@
     "Un módulo B2B para trabajar con otros lavaderos: pedidos de acolchados, entregas y saldos pendientes."
   ],
   "url": "",
+  "sitio": "/proyectos/lavi/sitio/",
   "captura": {
     "src": "/proyectos/lavi/escritorio.webp",
     "alt": "Panel real de Lavi: lavaderos, pedidos y cobros con datos de demostración",

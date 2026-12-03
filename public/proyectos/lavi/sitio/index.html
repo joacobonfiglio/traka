@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lavi · Sistema de gestión para lavaderos y tintorerías en Argentina</title>
+<meta name="description" content="Lavi es el sistema de gestión para lavaderos valet y tintorerías: pedidos, clientes, finanzas, insumos y proveedores en un solo lugar. Hecho dentro de un lavadero de Mar del Plata. $15.000 por mes, precio de lanzamiento.">
+<!-- Propuesta privada de Traka: no indexar -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F2F7A">
+<meta property="og:title" content="Lavi · El sistema para llevar tu lavadero">
+<meta property="og:description" content="Pedidos, clientes, finanzas, insumos y proveedores de tu lavadero o tintorería, en un solo lugar.">
+<meta property="og:locale" content="es_AR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","@id":"#lavi","name":"Lavi","applicationCategory":"BusinessApplication","applicationSubCategory":"Sistema de gestión para lavaderos y tintorerías","operatingSystem":"Web","inLanguage":"es-AR","areaServed":{"@type":"Country","name":"Argentina"},"featureList":["Pedidos","Clientes","Finanzas","Insumos","Proveedores"],"offers":{"@type":"Offer","price":"15000","priceCurrency":"ARS","description":"Precio de lanzamiento por mes"},"publisher":{"@id":"#traka"}},
+{"@type":"Organization","@id":"#traka","name":"Traka","url":"https://trakadigital.com"},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"¿Cuánto cuesta Lavi?","acceptedAnswer":{"@type":"Answer","text":"$15.000 por mes. Es un precio de lanzamiento por tiempo limitado para los primeros lavaderos que se suman."}},
+{"@type":"Question","name":"¿Tengo que instalar algo?","acceptedAnswer":{"@type":"Answer","text":"No. Lavi funciona en el navegador, desde la computadora del mostrador o desde el celular."}},
+{"@type":"Question","name":"¿Sirve para tintorerías o solo para lavaderos?","acceptedAnswer":{"@type":"Answer","text":"Para los dos. Está pensado para lavaderos valet y tintorerías: valet, acolchados, zapatillas y tintorería."}},
+{"@type":"Question","name":"¿Cómo empiezo?","acceptedAnswer":{"@type":"Answer","text":"Escribinos por WhatsApp, te mostramos Lavi funcionando y lo dejás listo con tus servicios y precios."}}]}
+]}
+</script>
+
+<style>
+/*
+VOICE   Un ayudante de mostrador: cercano, práctico, sin palabras de software. Habla como el dueño de un lavadero.
+IDEA    "Te da una mano para llevar el control": la etiqueta de la prenda y el tendedero donde todo queda a la vista.
+PICTURE Pantallas reales de Lavi (módulos) dibujadas como etiquetas colgadas; nada de fotos de stock.
+COLOUR  Azul Lavi dominante, celeste agua y blanco de soporte, celeste brillante como único acento.
+TYPE    Bricolage Grotesque (títulos) + Figtree (texto).
+*/
+:root{
+  --verde:#0F2F7A;--verde-2:#1A3F96;--verde-3:#2E5BC4;
+  --menta:#CFE2FF;--menta-2:#EAF2FF;--espuma:#F5F8FC;--blanco:#FFFFFF;
+  --naranja:#5CD0FF;--naranja-claro:#D9F3FF;
+  --tinta:#0B1633;--gris:#56627A;--linea:#E0E7F2;
+  --tit:"Bricolage Grotesque", system-ui, sans-serif;
+  --sans:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --etiqueta:22px 22px 22px 22px;
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;scroll-padding-top:24px}
+body{font-family:var(--sans);background:var(--espuma);color:var(--tinta);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body.bloq{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--naranja);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1220px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:var(--tit);font-weight:700;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(1.9rem,3.4vw,2.8rem)}
+.lead{font-size:1.08rem;color:var(--gris);max-width:54ch}
+section{padding:88px 0}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;font:700 .97rem/1 var(--sans);padding:1.05em 1.5em;border-radius:14px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:background .2s,color .2s,transform .12s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-naranja{background:var(--naranja);color:var(--verde)}
+.btn-verde{background:var(--verde);color:var(--blanco)}
+.btn-linea{border-color:currentColor;background:transparent}
+@media (hover:hover) and (pointer:fine){
+  .btn-naranja:hover{background:#8ADEFF}
+  .btn-verde:hover{background:var(--verde-2)}
+  .btn-linea:hover{background:rgba(207,226,255,.14)}
+}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Header */
+.top{position:absolute;inset:0 0 auto;z-index:20;padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;gap:24px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--blanco)}
+.marca svg{width:36px;height:36px;flex:none}
+.marca b{font-family:var(--tit);font-weight:800;font-size:1.65rem;letter-spacing:-.04em;line-height:1}
+.marca small{display:block;font-size:.74rem;color:var(--menta);opacity:.8;margin-top:2px}
+.menu{display:flex;gap:30px}
+.menu a{color:#D3DFF7;text-decoration:none;font-weight:500;font-size:.95rem}
+@media (hover:hover) and (pointer:fine){.menu a:hover{color:var(--naranja)}}
+.top .btn{padding:.8em 1.25em;font-size:.92rem}
+
+/* HERO */
+.hero{background:var(--verde);color:var(--blanco);padding:132px 0 0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto 45%;height:90%;background:radial-gradient(closest-side,rgba(207,226,255,.13),transparent);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:end;position:relative}
+.hero-txt{padding-bottom:72px}
+.hero h1{font-size:clamp(2.4rem,4.5vw,4rem);max-width:15ch}
+.hero .lead{color:#C3D3F2;margin:22px 0 30px}
+.prueba{display:flex;align-items:center;gap:14px;margin-top:34px;padding-top:24px;border-top:1px solid rgba(207,226,255,.2)}
+.prueba .ojo{width:48px;height:48px;border-radius:50%;flex:none;border:2px solid var(--menta);display:grid;place-items:center}
+.prueba .ojo i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 18%,var(--menta) 19% 100%)}
+.prueba p{font-size:.93rem;color:#C3D3F2;line-height:1.4}
+.prueba strong{color:var(--blanco);font-weight:600}
+
+/* Pantalla colgada del tendedero */
+.hero-ui{position:relative;justify-self:end;width:min(100%,470px);padding-top:46px}
+.hero-ui .soga{position:absolute;left:-14%;top:0;width:128%;height:auto;pointer-events:none;overflow:visible}
+.tag{position:relative;background:var(--blanco);color:var(--tinta);border-radius:var(--etiqueta);border-bottom-left-radius:0;border-bottom-right-radius:0;padding:26px 22px 22px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.tag::before{content:"";position:absolute;top:12px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 4px var(--menta)}
+.tag .pinza{position:absolute;top:-38px;left:50%;width:14px;height:44px;margin-left:-7px;background:var(--naranja);border-radius:4px}
+.tag-cab{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 14px}
+.tag-cab b{font-family:var(--tit);font-size:1.3rem;letter-spacing:-.02em}
+.tag-cab span{font-size:.82rem;color:var(--gris)}
+.pedido{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:center;padding:11px 0;border-top:1px dashed var(--linea)}
+.pedido .n{grid-row:1/3;font:700 .78rem/1 var(--sans);background:var(--menta-2);color:var(--verde-3);padding:.55em .6em;border-radius:8px}
+.pedido b{font-size:.95rem;font-weight:600}
+.pedido small{font-size:.8rem;color:var(--gris);grid-column:2}
+.est{grid-row:1/3;grid-column:3;font-size:.74rem;font-weight:700;padding:.4em .75em;border-radius:999px;white-space:nowrap}
+.est.listo{background:var(--menta);color:var(--verde)}
+.est.lav{background:#E3EEFF;color:#244C8F}
+.est.rec{background:#FFE9D6;color:#9A4A12}
+.tag .ejemplo{font-size:.72rem;color:#8E9AB3;margin-top:10px}
+.sello{position:absolute;right:-26px;top:-6px;background:var(--naranja);color:var(--verde);border-radius:16px;padding:12px 16px;box-shadow:0 24px 50px -24px rgba(0,0,0,.6);font-size:.82rem;line-height:1.3;max-width:180px;font-weight:600;transform:rotate(4deg)}
+.sello b{display:block;font-family:var(--tit);font-weight:800;font-size:1.45rem;letter-spacing:-.02em}
+
+/* Mini pantallas de módulos */
+.ui{position:absolute;inset:0;padding:22px 16px;display:flex;flex-direction:column;justify-content:center;gap:8px;font-size:.78rem;color:var(--tinta)}
+.ui .t{font-family:var(--tit);font-weight:700;font-size:1rem;margin-bottom:4px}
+.ui .fila{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--blanco);border-radius:10px;padding:8px 10px;box-shadow:0 6px 14px -10px rgba(15,47,122,.35)}
+.ui .fila span{color:var(--gris)}
+.ui .av{width:22px;height:22px;border-radius:50%;background:var(--menta);color:var(--verde);font-weight:700;font-size:.66rem;display:grid;place-items:center;flex:none}
+.ui .nom{display:flex;align-items:center;gap:7px;font-weight:600}
+.ui .grande{font-family:var(--tit);font-weight:800;font-size:1.7rem;letter-spacing:-.03em;line-height:1}
+.ui .barras{display:flex;align-items:end;gap:6px;height:70px;margin-top:6px}
+.ui .barras i{flex:1;background:var(--verde-3);border-radius:4px 4px 0 0}
+.ui .barras i:last-child{background:var(--naranja)}
+.ui .stock{display:grid;gap:3px}
+.ui .stock div{height:8px;background:var(--linea);border-radius:99px;overflow:hidden}
+.ui .stock div i{display:block;height:100%;background:var(--verde-3);border-radius:99px}
+.ui .stock.bajo div i{background:var(--naranja)}
+.ui .stock p{display:flex;justify-content:space-between;font-weight:600}
+.ui .stock.bajo p span{color:#C8461A}.ui .stock.bajo div i{background:#F08A3C!important}
+
+/* SELECTOR = MÓDULOS */
+.resolver h2{color:var(--verde)}
+.resolver .cab{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:34px}
+.cartas{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.carta{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;border-radius:20px;position:relative}
+.carta:focus-visible{outline:3px solid var(--naranja);outline-offset:4px}
+.carta .ph{display:block;position:relative;aspect-ratio:3/4;border-radius:var(--etiqueta);border-bottom-left-radius:4px;border-bottom-right-radius:4px;overflow:hidden;background:var(--menta-2);transition:transform .5s var(--ease)}
+.carta .ph::before{content:"";position:absolute;top:10px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--espuma);box-shadow:inset 0 0 0 3px var(--menta);z-index:1}
+.carta .pregunta{display:block;font-weight:700;color:var(--verde);font-size:1rem;line-height:1.3;margin-top:14px}
+.carta .trat{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:.9rem;color:var(--gris)}
+.carta .trat i{width:22px;height:22px;border-radius:50%;background:var(--naranja-claro);display:grid;place-items:center;flex:none;font-style:normal;color:var(--verde);font-size:.9rem;line-height:1;transition:background .2s}
+.carta:active .ph{transform:scale(.98)}
+@media (hover:hover) and (pointer:fine){.carta:hover .ph{transform:rotate(-2deg) translateY(-4px)}.carta:hover .trat i{background:var(--naranja)}}
+.tambien{margin-top:28px;color:var(--gris);font-size:.98rem}
+.tambien strong{color:var(--verde);font-weight:600}
+
+/* POPUP */
+dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;inset:0;overflow:hidden}
+dialog::backdrop{background:rgba(8,16,40,.62);backdrop-filter:blur(3px)}
+.hoja{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(880px,calc(100% - 48px));max-height:calc(100dvh - 48px);background:var(--blanco);border-radius:28px;display:grid;grid-template-columns:.85fr 1.15fr;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.hoja .ph{position:relative;min-height:100%;background:var(--menta-2)}
+.hoja .ph .ui{padding:34px 30px;font-size:.88rem}
+.hoja .cont{padding:40px 40px 34px;overflow-y:auto;overscroll-behavior:contain}
+.hoja .motivo{font-size:.92rem;color:var(--gris);font-weight:600}
+.hoja h3{font-size:2.2rem;color:var(--verde);margin-top:6px}
+.hoja .quien{display:flex;align-items:center;gap:12px;margin:18px 0;padding:12px 14px;background:var(--espuma);border-radius:14px;font-size:.93rem;line-height:1.35}
+.hoja .quien .ojo{width:40px;height:40px;border-radius:50%;border:2px solid var(--verde-3);display:grid;place-items:center;flex:none}
+.hoja .quien .ojo i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 18%,var(--menta) 19% 100%)}
+.hoja p.que{color:var(--tinta)}
+.hoja ul{list-style:none;margin:16px 0 0;display:grid;gap:8px}
+.hoja li{display:flex;gap:10px;font-size:.96rem;color:var(--gris)}
+.hoja li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--naranja);margin-top:.6em;flex:none}
+.hoja .acciones{margin-top:26px}
+.hoja .btn-linea{color:var(--verde)}
+.hoja .mas{display:inline-block;margin-top:18px;font-size:.92rem;color:var(--verde-3);font-weight:600}
+.cerrar{position:absolute;top:14px;right:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:var(--verde);display:grid;place-items:center;cursor:pointer;touch-action:manipulation;box-shadow:0 6px 18px -8px rgba(0,0,0,.4)}
+.cerrar svg{width:18px;height:18px}
+dialog[open] .hoja{animation:sube .38s var(--ease)}
+@keyframes sube{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
+
+/* DETRÁS DE LAVI */
+.equipo h2{color:var(--verde)}
+.personas{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px}
+.persona{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center;background:var(--blanco);border:1px solid var(--linea);border-radius:24px;padding:16px}
+.persona .logo{width:150px;height:150px;border-radius:18px;display:grid;place-items:center;font-family:var(--tit);font-weight:800;font-size:1.5rem;letter-spacing:-.03em}
+.persona .logo.aq{background:var(--menta);color:var(--verde)}
+.persona .logo.tk{background:var(--verde);color:var(--naranja)}
+.persona h3{font-size:1.5rem;color:var(--verde)}
+.persona .mat{font-size:.86rem;color:var(--gris);margin-top:4px}
+.persona p{font-size:.96rem;margin-top:10px;max-width:40ch}
+
+/* CÓMO EMPEZAR + PARA QUIÉN */
+.consulta{background:var(--verde);color:var(--blanco)}
+.consulta .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.consulta .lead{color:#C3D3F2;margin-top:14px}
+.pasos{list-style:none;margin-top:30px;counter-reset:p;display:grid;gap:18px}
+.pasos li{counter-increment:p;display:grid;grid-template-columns:44px 1fr;gap:4px 16px}
+.pasos li::before{content:counter(p);grid-row:1/3;width:44px;height:44px;border-radius:12px;background:var(--naranja);color:var(--verde);display:grid;place-items:center;font-family:var(--tit);font-weight:800;font-size:1.15rem}
+.pasos b{font-weight:600;font-size:1.05rem}
+.pasos span{color:#C3D3F2;font-size:.95rem}
+.consulta .acciones{margin-top:32px}
+.consulta .btn-linea{color:var(--blanco)}
+.para h2{font-size:clamp(1.6rem,2.6vw,2.1rem)}
+.tendedero{margin:22px 0 8px}
+.tendedero svg{width:100%;height:auto;display:block;overflow:visible}
+.rubros{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:-6px}
+.rubros span{background:var(--blanco);color:var(--verde);border-radius:12px 12px 4px 4px;padding:14px 8px 10px;text-align:center;font-weight:700;font-size:.9rem;position:relative}
+.rubros span::before{content:"";position:absolute;top:5px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--verde)}
+.para .nota{color:#C3D3F2;font-size:.95rem;margin-top:22px}
+.para .nota strong{color:var(--blanco)}
+
+/* FAQ */
+.faq{background:var(--blanco)}
+.faq .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px}
+.faq h2{color:var(--verde)}
+.faq .lead{margin:16px 0 26px}
+.faq .btn-linea{color:var(--verde)}
+details{border-bottom:1px solid var(--linea)}
+details:first-child{border-top:1px solid var(--linea)}
+summary{list-style:none;cursor:pointer;padding:20px 44px 20px 0;font-weight:700;font-size:1.04rem;position:relative;color:var(--verde);touch-action:manipulation}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:50%;width:11px;height:11px;border-right:2px solid var(--naranja);border-bottom:2px solid var(--naranja);transform:translateY(-70%) rotate(45deg);transition:transform .25s}
+details[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+details p{padding:0 0 20px;color:var(--gris);max-width:60ch}
+
+footer{background:var(--tinta);color:#9AA8C6;padding:48px 0 100px;font-size:.92rem}
+footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:36px}
+footer b{color:var(--blanco);font-family:var(--tit);font-weight:800;font-size:1.4rem;display:block;margin-bottom:8px;letter-spacing:-.03em}
+footer h4{color:var(--blanco);font-size:.92rem;margin-bottom:8px}
+footer a{color:#DCE5F8}
+
+.firma{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--blanco);border:1px solid var(--linea);border-radius:999px;padding:.55em .95em .55em .75em;font-size:.8rem;display:flex;align-items:center;gap:8px;box-shadow:0 10px 30px -12px rgba(11,22,51,.35);text-decoration:none;color:var(--tinta)}
+.firma i{width:8px;height:8px;border-radius:50%;background:#E4572E}
+.barra{display:none}
+
+@media (max-width:1000px){
+  .menu{display:none}
+  .hero .wrap{grid-template-columns:1fr 1fr;gap:28px}
+  .cartas{grid-template-columns:repeat(3,1fr)}
+  .personas{grid-template-columns:1fr}
+  .consulta .wrap,.faq .wrap{grid-template-columns:1fr;gap:48px}
+  footer .wrap{grid-template-columns:1fr}
+}
+@media (max-width:680px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  section{padding:60px 0}
+  .top .wrap{height:72px}
+  .top .btn{display:none}
+  .hero{padding-top:92px}
+  .hero .wrap{grid-template-columns:1fr;gap:0}
+  .hero-txt{padding-bottom:20px}
+  .hero h1{font-size:2.2rem}
+  .hero .lead{margin:14px 0 22px;font-size:1rem}
+  .hero .acciones .btn{flex:1 1 auto;padding:1em 1.1em}
+  .prueba{margin-top:22px;padding-top:18px}
+  .hero-ui{justify-self:stretch;width:100%;padding-top:40px}
+  .hero-ui .soga{left:-6%;width:112%}
+  .pedido:nth-of-type(n+4){display:none}
+  .sello{right:-6px;top:6px;max-width:150px;padding:9px 12px}
+  .sello b{font-size:1.15rem}
+  .resolver .cab{display:block;margin-bottom:22px}
+  .resolver .cab .lead{margin-top:10px}
+  .cartas{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .cartas::-webkit-scrollbar{display:none}
+  .cartas li{flex:0 0 58%;scroll-snap-align:start}
+  .cartas li:last-child{margin-right:20px}
+  .hoja{left:0;right:0;top:auto;bottom:0;transform:none;width:100%;max-height:92dvh;border-radius:24px 24px 0 0;grid-template-columns:1fr;grid-template-rows:210px auto}
+  .hoja .ph .ui{padding:18px 20px;font-size:.8rem}
+  .hoja .cont{padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px))}
+  .hoja h3{font-size:1.8rem}
+  .hoja .acciones .btn{flex:1 1 auto}
+  dialog[open] .hoja{animation:hoja .4s var(--ease)}
+  @keyframes hoja{from{transform:translateY(100%)}to{transform:none}}
+  .persona{grid-template-columns:96px 1fr;gap:16px;padding:12px;align-items:start}
+  .persona .logo{width:96px;height:96px;font-size:1.05rem;border-radius:14px}
+  .persona h3{font-size:1.25rem}
+  .persona p{font-size:.92rem;margin-top:6px}
+  .rubros{grid-template-columns:1fr 1fr}
+  .firma{bottom:calc(78px + env(safe-area-inset-bottom,0px));right:12px}
+  .barra{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:25;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(245,248,252,.96);backdrop-filter:blur(8px);border-top:1px solid var(--linea)}
+  .barra .btn{padding:.95em .8em;font-size:.95rem}
+  .barra .btn-linea{color:var(--verde)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Lavi, inicio">
+      <svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="33" height="33" rx="9" stroke="#CFE2FF" stroke-width="2.2"/><circle cx="18" cy="20" r="9" stroke="#CFE2FF" stroke-width="2.2"/><path d="M11.5 21.5c2.2 1.6 4.4-1.6 6.5 0s4.3 1.6 6.5 0" stroke="#5CD0FF" stroke-width="2.2" stroke-linecap="round"/><circle cx="8" cy="7.5" r="1.6" fill="#5CD0FF"/><circle cx="13" cy="7.5" r="1.6" fill="#CFE2FF"/></svg>
+      <span><b>lavi</b><small>Te da una mano con tu lavadero</small></span>
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#modulos">Qué hace</a>
+      <a href="#quienes">Quiénes somos</a>
+      <a href="#empezar">Cómo empezar</a>
+      <a href="#preguntas">Precio</a>
+    </nav>
+    <a class="btn btn-naranja" href="https://wa.me/5492236036041?text=Hola%2C%20quiero%20ver%20una%20demo%20de%20Lavi" target="_blank" rel="noopener">Pedir una demo</a>
+  </div>
+</header>
+
+<main id="inicio">
+
+<section class="hero" aria-labelledby="titulo">
+  <div class="wrap">
+    <div class="hero-txt">
+      <h1 id="titulo" class="a-h1">Sistema de gestión para lavaderos y tintorerías de toda Argentina</h1>
+      <p class="lead a-up">Pedidos, clientes, plata, insumos y proveedores en un solo lugar. Lo hicimos dentro de un lavadero de Mar del Plata, que lo usa todos los días.</p>
+      <div class="acciones a-up">
+        <a class="btn btn-naranja" href="https://wa.me/5492236036041?text=Hola%2C%20quiero%20ver%20una%20demo%20de%20Lavi" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          Pedir una demo
+        </a>
+        <a class="btn btn-linea" href="https://wa.me/5492236036041?text=Hola%2C%20tengo%20una%20consulta%20sobre%20Lavi" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+      <div class="prueba a-up">
+        <span class="ojo" aria-hidden="true"><i></i></span>
+        <p>Nació dentro de <strong>un lavadero de Mar del Plata</strong> con <strong>más de 10 años</strong> en el rubro, que lo usa todos los días.</p>
+      </div>
+    </div>
+    <div class="hero-ui">
+      <svg class="soga" viewBox="0 0 600 60" fill="none" aria-hidden="true"><path id="soga" d="M0 10 C 160 52, 440 52, 600 10" stroke="#CFE2FF" stroke-width="2" stroke-linecap="round"/></svg>
+      <div class="tag" role="img" aria-label="Pantalla de pedidos de Lavi con datos de ejemplo">
+        <span class="pinza" aria-hidden="true"></span>
+        <div class="tag-cab"><b>Pedidos de hoy</b><span>8 valets</span></div>
+        <div class="pedido"><span class="n">#1042</span><b>Valet · 2 bolsas</b><small>María G. · retira 18 h</small><span class="est listo">Listo</span></div>
+        <div class="pedido"><span class="n">#1043</span><b>Acolchado queen</b><small>Diego R. · $22.000</small><span class="est lav">Lavando</span></div>
+        <div class="pedido"><span class="n">#1044</span><b>Zapatillas · 1 par</b><small>Sofía P. · retira mañana</small><span class="est lav">Lavando</span></div>
+        <div class="pedido"><span class="n">#1045</span><b>Tintorería · saco</b><small>Martín L. · recibido 10:20</small><span class="est rec">Recibido</span></div>
+        <p class="ejemplo">Datos de ejemplo</p>
+      </div>
+      <div class="sello"><b>$15.000/mes</b>Precio de lanzamiento</div>
+    </div>
+  </div>
+</section>
+
+<section class="resolver" id="modulos" aria-labelledby="t-res">
+  <div class="wrap">
+    <div class="cab">
+      <h2 id="t-res">¿Qué querés ordenar en tu lavadero?</h2>
+      <p class="lead">Tocá lo que hoy te complica y te mostramos cómo lo resuelve Lavi.</p>
+    </div>
+    <ul class="cartas">
+      <li><button class="carta" type="button" data-k="pedidos" aria-haspopup="dialog"><span class="ph"><span class="ui"><span class="t">Pedidos</span><span class="fila"><b>#1042 Valet</b><span class="est listo">Listo</span></span><span class="fila"><b>#1043 Acolchado</b><span class="est lav">Lavando</span></span><span class="fila"><b>#1045 Saco</b><span class="est rec">Recibido</span></span></span></span><span class="pregunta">No sé en qué está cada pedido</span><span class="trat"><i>+</i>Pedidos</span></button></li>
+      <li><button class="carta" type="button" data-k="clientes" aria-haspopup="dialog"><span class="ph"><span class="ui"><span class="t">Clientes</span><span class="fila"><span class="nom"><span class="av">MG</span>María G.</span><span>12 pedidos</span></span><span class="fila"><span class="nom"><span class="av">DR</span>Diego R.</span><span>5 pedidos</span></span><span class="fila"><span class="nom"><span class="av">SP</span>Sofía P.</span><span>3 pedidos</span></span></span></span><span class="pregunta">Mis clientes están anotados en un cuaderno</span><span class="trat"><i>+</i>Clientes</span></button></li>
+      <li><button class="carta" type="button" data-k="finanzas" aria-haspopup="dialog"><span class="ph"><span class="ui"><span class="t">Finanzas</span><span>Ingresos del mes</span><span class="grande">$1.284.000</span><span class="barras"><i style="height:45%"></i><i style="height:62%"></i><i style="height:51%"></i><i style="height:78%"></i><i style="height:92%"></i></span></span></span><span class="pregunta">No sé cuánto gano de verdad</span><span class="trat"><i>+</i>Finanzas</span></button></li>
+      <li><button class="carta" type="button" data-k="insumos" aria-haspopup="dialog"><span class="ph"><span class="ui"><span class="t">Insumos</span><span class="stock"><p>Jabón líquido<span>80%</span></p><div><i style="width:80%"></i></div></span><span class="stock"><p>Suavizante<span>55%</span></p><div><i style="width:55%"></i></div></span><span class="stock bajo"><p>Bolsas<span>12%</span></p><div><i style="width:12%"></i></div></span></span></span><span class="pregunta">Me quedo sin insumos en el peor momento</span><span class="trat"><i>+</i>Insumos</span></button></li>
+      <li><button class="carta" type="button" data-k="proveedores" aria-haspopup="dialog"><span class="ph"><span class="ui"><span class="t">Proveedores</span><span class="fila"><b>Química</b><span>$184.500</span></span><span class="fila"><b>Bolsas</b><span>$42.000</span></span><span class="fila"><b>Tintorería</b><span>$96.000</span></span></span></span><span class="pregunta">No llevo bien lo que le compro a cada proveedor</span><span class="trat"><i>+</i>Proveedores</span></button></li>
+    </ul>
+    <p class="tambien">Sirve para <strong>valet, acolchados, zapatillas y tintorería</strong>, desde la compu del mostrador o el celular.</p>
+  </div>
+</section>
+
+<dialog id="popup" aria-labelledby="p-trat">
+  <div class="hoja">
+    <button class="cerrar" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="ph" id="p-ph"></div>
+    <div class="cont">
+      <div class="motivo" id="p-motivo"></div>
+      <h3 id="p-trat"></h3>
+      <div class="quien"><span class="ojo" aria-hidden="true"><i></i></span><span>Lo usa todos los días un lavadero de Mar del Plata</span></div>
+      <p class="que" id="p-que"></p>
+      <ul id="p-lista"></ul>
+      <div class="acciones">
+        <a class="btn btn-verde" href="https://wa.me/5492236036041?text=Hola%2C%20quiero%20ver%20una%20demo%20de%20Lavi" target="_blank" rel="noopener">Pedir una demo</a>
+        <a class="btn btn-linea" id="p-wa" href="https://wa.me/5492236036041" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+      </div>
+      <a class="mas" id="p-mas" href="#">Ver todo sobre pedidos</a>
+    </div>
+  </div>
+</dialog>
+
+<section class="equipo" id="quienes" aria-labelledby="t-eq">
+  <div class="wrap">
+    <h2 id="t-eq">Hecho por gente de lavadero</h2>
+    <div class="personas">
+      <article class="persona">
+        <div class="logo aq" aria-hidden="true"><svg viewBox="0 0 36 36" width="64" height="64" fill="none"><rect x="1.5" y="1.5" width="33" height="33" rx="9" stroke="#0F2F7A" stroke-width="2.2"/><circle cx="18" cy="20" r="9" stroke="#0F2F7A" stroke-width="2.2"/><path d="M11.5 21.5c2.2 1.6 4.4-1.6 6.5 0s4.3 1.6 6.5 0" stroke="#2E5BC4" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+        <div>
+          <h3>Un lavadero real</h3>
+          <div class="mat">Mar del Plata · más de 10 años en el rubro</div>
+          <p>Valet, acolchados, zapatillas y recepción de tintorería. Lavi se armó con su día a día, y ahí se sigue usando.</p>
+        </div>
+      </article>
+      <article class="persona">
+        <div class="logo tk" aria-hidden="true">traka</div>
+        <div>
+          <h3>Traka</h3>
+          <div class="mat">Desarrollo de plataformas a medida</div>
+          <p>Desarrollamos Lavi y lo mejoramos con lo que nos cuentan los lavaderos que lo usan.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="consulta" id="empezar" aria-labelledby="t-con">
+  <div class="wrap">
+    <div>
+      <h2 id="t-con">Cómo empezar</h2>
+      <p class="lead">Sin instalar nada y sin cambiar cómo trabajás en el mostrador.</p>
+      <ol class="pasos">
+        <li><b>Nos escribís por WhatsApp</b><span>Nos contás qué servicios tenés y cómo trabajás hoy.</span></li>
+        <li><b>Te mostramos Lavi funcionando</b><span>Con pedidos reales de un lavadero, para que veas si te sirve.</span></li>
+        <li><b>Cargás tus servicios y precios</b><span>Y desde ese día cada pedido queda registrado.</span></li>
+      </ol>
+      <div class="acciones">
+        <a class="btn btn-naranja" href="https://wa.me/5492236036041?text=Hola%2C%20quiero%20ver%20una%20demo%20de%20Lavi" target="_blank" rel="noopener">Pedir una demo</a>
+      </div>
+    </div>
+    <div class="para">
+      <h2>Para lavaderos y tintorerías de todo el país</h2>
+      <div class="tendedero" aria-hidden="true">
+        <svg viewBox="0 0 560 50" fill="none"><path id="tend" d="M6 8 C 160 46, 400 46, 554 8" stroke="#CFE2FF" stroke-width="2" stroke-linecap="round"/><circle cx="6" cy="8" r="6" fill="#5CD0FF"/><circle cx="554" cy="8" r="6" fill="#5CD0FF"/></svg>
+      </div>
+      <div class="rubros"><span>Valet</span><span>Acolchados</span><span>Zapatillas</span><span>Tintorería</span></div>
+      <p class="nota">Funciona en el navegador: lo usás desde Mar del Plata, Córdoba o Salta igual. <strong>$15.000 por mes</strong> mientras dure el precio de lanzamiento.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="preguntas" aria-labelledby="t-faq">
+  <div class="wrap">
+    <div>
+      <h2 id="t-faq">Preguntas frecuentes</h2>
+      <p class="lead">¿Otra duda? Escribinos y te respondemos por WhatsApp.</p>
+      <div class="acciones">
+        <a class="btn btn-verde" href="https://wa.me/5492236036041?text=Hola%2C%20quiero%20ver%20una%20demo%20de%20Lavi" target="_blank" rel="noopener">Pedir una demo</a>
+        <a class="btn btn-linea" href="https://wa.me/5492236036041?text=Hola%2C%20tengo%20una%20consulta%20sobre%20Lavi" target="_blank" rel="noopener">WhatsApp 223 603-6041</a>
+      </div>
+    </div>
+    <div>
+      <details><summary>¿Cuánto cuesta Lavi?</summary><p>$15.000 por mes. Es un precio de lanzamiento por tiempo limitado para los primeros lavaderos que se suman.</p></details>
+      <details><summary>¿Tengo que instalar algo?</summary><p>No. Lavi funciona en el navegador, desde la computadora del mostrador o desde el celular.</p></details>
+      <details><summary>¿Sirve para tintorerías o solo para lavaderos?</summary><p>Para los dos. Está pensado para lavaderos valet y tintorerías: valet, acolchados, zapatillas y tintorería.</p></details>
+      <details><summary>¿Cómo empiezo?</summary><p>Escribinos por WhatsApp, te mostramos Lavi funcionando y lo dejás listo con tus servicios y precios.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>lavi</b>Sistema de gestión para lavaderos y tintorerías de toda Argentina.</div>
+    <div><h4>Qué hace</h4>Pedidos · Clientes · Finanzas<br>Insumos · Proveedores</div>
+    <div><h4>Contacto</h4><a href="https://wa.me/5492236036041">WhatsApp 223 603-6041</a><br><a href="https://trakadigital.com" target="_blank" rel="noopener">trakadigital.com</a></div>
+  </div>
+</footer>
+
+<a class="firma" href="https://trakadigital.com" target="_blank" rel="noopener"><i></i>Proyecto de <strong>Traka</strong></a>
+
+<div class="barra">
+  <a class="btn btn-verde" href="https://wa.me/5492236036041?text=Hola%2C%20quiero%20ver%20una%20demo%20de%20Lavi" target="_blank" rel="noopener">Pedir demo</a>
+  <a class="btn btn-linea" href="https://wa.me/5492236036041?text=Hola%2C%20tengo%20una%20consulta%20sobre%20Lavi" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+  const datos = {
+    pedidos:{m:'No sé en qué está cada pedido',t:'Pedidos',p:'Cada prenda que entra queda registrada con su cliente, el servicio y cuándo se retira.',l:['Alta del pedido en el mostrador, en segundos','El estado de cada pedido hasta que se entrega','Valet, acolchados, zapatillas y tintorería'],w:'el módulo de pedidos',u:'#pedidos'},
+    clientes:{m:'Mis clientes están anotados en un cuaderno',t:'Clientes',p:'Tus clientes en un solo lugar, con sus datos y lo que te trajeron cada vez.',l:['Ficha de cada cliente con su contacto','Historial de pedidos de cada uno','Lo encontrás al toque cuando vuelve'],w:'el módulo de clientes',u:'#clientes'},
+    finanzas:{m:'No sé cuánto gano de verdad',t:'Finanzas',p:'Lo que entra y lo que sale del lavadero, ordenado para que sepas cómo viene el mes.',l:['Ingresos del día y del mes','Gastos cargados en el mismo lugar','Precios por servicio y tipo de prenda'],w:'el módulo de finanzas',u:'#finanzas'},
+    insumos:{m:'Me quedo sin insumos en el peor momento',t:'Insumos',p:'Sabés cuánto jabón, suavizante y bolsas te quedan antes de que falten.',l:['Stock de cada insumo','Lo que entra y lo que se usa','Ves qué reponer antes de quedarte sin nada'],w:'el control de insumos',u:'#insumos'},
+    proveedores:{m:'No llevo bien lo que le compro a cada proveedor',t:'Proveedores',p:'Tus proveedores y lo que les comprás, conectado con las finanzas del lavadero.',l:['Lista de proveedores con su contacto','Compras registradas por proveedor','Todo cruzado con tus gastos del mes'],w:'el módulo de proveedores',u:'#proveedores'}
+  };
+  const dlg = document.getElementById('popup');
+  const $ = id => document.getElementById(id);
+  let origen = null;
+  const abrir = (k, btn) => {
+    const d = datos[k]; origen = btn;
+    $('p-ph').innerHTML = btn.querySelector('.ph').innerHTML;
+    $('p-motivo').textContent = d.m;
+    $('p-trat').textContent = d.t;
+    $('p-que').textContent = d.p;
+    const ul = $('p-lista'); ul.innerHTML = '';
+    d.l.forEach(s => { const li = document.createElement('li'); li.textContent = s; ul.appendChild(li); });
+    $('p-wa').href = 'https://wa.me/5492236036041?text=' + encodeURIComponent('Hola, quiero consultar por ' + d.w + ' de Lavi');
+    $('p-mas').href = d.u; $('p-mas').textContent = 'Ver todo sobre ' + d.t.toLowerCase();
+    dlg.showModal(); document.body.classList.add('bloq');
+    if (window.lenis) window.lenis.stop();
+  };
+  const cerrar = () => { dlg.close(); };
+  dlg.addEventListener('close', () => { document.body.classList.remove('bloq'); if (window.lenis) window.lenis.start(); if (origen) origen.focus(); });
+  document.querySelectorAll('.carta').forEach(b => b.addEventListener('click', () => abrir(b.dataset.k, b)));
+  dlg.querySelector('.cerrar').addEventListener('click', cerrar);
+  dlg.addEventListener('click', e => { if (e.target === dlg) cerrar(); });
+  $('p-mas').addEventListener('click', cerrar);
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (window.gsap && !reduce) {
+    gsap.registerPlugin(ScrollTrigger);
+    if (window.Lenis && matchMedia('(pointer: fine)').matches) {
+      window.lenis = new Lenis({ lerp: .1 });
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(t => lenis.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+    }
+    const soga = $('soga'), ls = soga.getTotalLength();
+    gsap.set(soga, {strokeDasharray: ls, strokeDashoffset: ls});
+    gsap.timeline({defaults:{ease:'power3.out'}})
+      .to(soga, {strokeDashoffset:0, duration:1.1, ease:'power2.inOut'}, 0)
+      .from('.hero-ui .tag', {y:-60, rotation:-5, transformOrigin:'50% 0', opacity:0, duration:1.1, ease:'elastic.out(1,.6)'}, .5)
+      .from('.a-h1', {y:26, opacity:0, duration:.9}, .15)
+      .from('.a-up', {y:18, opacity:0, duration:.7, stagger:.1}, .35)
+      .from('.pedido', {x:-14, opacity:0, duration:.45, stagger:.08}, 1.1)
+      .from('.sello', {scale:.6, opacity:0, duration:.6, ease:'back.out(2)'}, 1.4);
+    gsap.to('.hero-ui .tag', {yPercent:-5, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
+    gsap.from('.cartas li', {y:30, rotation:-2, opacity:0, duration:.7, stagger:.08, ease:'power3.out', scrollTrigger:{trigger:'.cartas', start:'top 85%'}});
+    const tend = $('tend'), lt = tend.getTotalLength();
+    gsap.set(tend, {strokeDasharray: lt, strokeDashoffset: lt});
+    gsap.to(tend, {strokeDashoffset:0, ease:'none', scrollTrigger:{trigger:'.tendedero', start:'top 90%', end:'top 50%', scrub:true}});
+    gsap.from('.rubros span', {y:-16, opacity:0, duration:.5, stagger:.08, ease:'back.out(2)', scrollTrigger:{trigger:'.rubros', start:'top 85%'}});
+  }
+}
+</script>
+</body>
+</html>

@@ -123,3 +123,45 @@ Las propuestas **no se indexan**: están bloqueadas en `public/robots.txt` y el
 `vercel.json` les manda una cabecera `X-Robots-Tag: noindex, nofollow`. No aparecen en
 Google ni en el sitemap, pero cualquiera con el link las ve, así que no pongas ahí nada
 que no puedas compartir.
+
+## Proyectos
+
+Un proyecto es un `.json` en `src/content/proyectos/`. De ahí salen las tarjetas de la
+home (`#casos`), el listado de `/proyectos/` y, cuando corresponde, su página de caso.
+
+Hay dos formas:
+
+| | Página de caso | Página suelta |
+|---|---|---|
+| `caso` | `true` (por defecto) | `false` |
+| Dónde vive la página | la genera Astro en `/proyectos/<slug>/` | HTML suelto en `public/proyectos/<slug>/` |
+| A dónde lleva la tarjeta | a la página de caso | a `sitio` |
+| Campos obligatorios | `title`, `metaDescription`, `h1`, `negocio`, `queHicimos` | `sitio` |
+| Indexación | sí: entra al sitemap y a `/llms.txt` | no: `noindex` en el HTML y `X-Robots-Tag` en `vercel.json` |
+
+Un proyecto puede tener las dos cosas: Lavi tiene su caso en `/proyectos/lavi/` y su
+landing suelta en `/proyectos/lavi/sitio/`, enlazada desde el caso con el campo `sitio`.
+
+**Importante:** si un proyecto tiene `caso: true`, su carpeta en `public/proyectos/<slug>/`
+no puede tener un `index.html`. Astro saltea la página generada cuando existe uno con el
+mismo nombre en `public/` —avisa con un `[WARN]` en el build— pero la URL igual queda en
+el sitemap, así que terminaría apuntando a una página con `noindex`. Por eso la landing de
+Lavi vive en `sitio/` y no en la raíz de su carpeta.
+
+Las páginas sueltas tampoco salen en los carruseles de las páginas de ciudad ni de rubro:
+ahí se muestran trabajos entregados, no demos ni lanzamientos.
+
+```
+public/proyectos/
+  brava/
+    index.html        → trakadigital.com/proyectos/brava/
+    img/              → fotos de la demo
+    tarjeta.webp      → imagen de la tarjeta (y tarjeta-640.webp para el srcset)
+  lavi/
+    escritorio.webp   → captura del caso
+    sitio/index.html  → trakadigital.com/proyectos/lavi/sitio/
+```
+
+Los tests (`npm test`) reconocen una página suelta porque su `index.html` existe tal cual
+en `public/`: a esas no les exigen el contrato de página (un solo H1, canonical, JSON-LD),
+pero sí que lleven `noindex` y queden fuera del sitemap.

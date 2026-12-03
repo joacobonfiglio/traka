@@ -1,0 +1,17 @@
+{
+  "nombre": "Toston",
+  "kind": "Gastronomía",
+  "servicio": "web",
+  "tone": "fuego",
+  "orden": 4,
+  "descripcion": "Marca e identidad desde cero y web de lanzamiento para una tostonería en Mar del Plata.",
+  "caso": false,
+  "sitio": "/proyectos/toston/",
+  "captura": {
+    "src": "/proyectos/toston/tarjeta.webp",
+    "alt": "Home de lanzamiento de Toston: tostones uruguayos en Mar del Plata",
+    "width": 1333,
+    "height": 833,
+    "caption": "Home de lanzamiento de Toston"
+  }
+}

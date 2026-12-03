@@ -42,8 +42,9 @@ Allow: /
 
 User-agent: *
 Allow: /
-# /legales/ y /propuestas/ no se bloquean a propósito: llevan noindex (meta, y en
-# /propuestas/ también X-Robots-Tag en vercel.json) y Google tiene que poder entrar
-# para leerlo. Si se bloquean acá, la URL puede indexarse igual.
+# /legales/, /propuestas/ y las páginas sueltas de /proyectos/ no se bloquean a
+# propósito: llevan noindex (meta, y en /propuestas/ y esas páginas de proyecto
+# también X-Robots-Tag en vercel.json) y Google tiene que poder entrar para leerlo.
+# Si se bloquean acá, la URL puede indexarse igual.
 
 Sitemap: https://trakadigital.com/sitemap-index.xml

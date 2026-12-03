@@ -26,8 +26,10 @@ const { r } = Astro.props;
 const d = r.data;
 const path = `/paginas-web-para/${r.id}/`;
 const web = servicioPorSlug('desarrollo-web')!;
+// Sólo los que tienen página de caso: acá se muestran trabajos entregados, no
+// las páginas de proyecto sueltas (demos y lanzamientos) que viven en public/.
 const proyectos = (await getCollection('proyectos'))
-  .filter((p) => p.data.servicio === 'web')
+  .filter((p) => p.data.caso && p.data.servicio === 'web')
   .sort((a, b) => a.data.orden - b.data.orden);
 const ciudades = (await getCollection('ciudades')).sort((a, b) => a.data.orden - b.data.orden);
 const otros = (await getCollection('rubros')).filter((o) => o.id !== r.id).sort((a, b) => a.data.orden - b.data.orden);

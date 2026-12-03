@@ -1,0 +1,17 @@
+{
+  "nombre": "Brava Propiedades",
+  "kind": "Inmobiliaria (demo)",
+  "servicio": "web",
+  "tone": "fuego",
+  "orden": 5,
+  "descripcion": "Buscador con filtros, listado y ficha de cada propiedad con visita por WhatsApp.",
+  "caso": false,
+  "sitio": "/proyectos/brava/",
+  "captura": {
+    "src": "/proyectos/brava/tarjeta.webp",
+    "alt": "Buscador de Brava Propiedades: filtros por barrio, tipo y ambientes",
+    "width": 1333,
+    "height": 833,
+    "caption": "Demo de inmobiliaria"
+  }
+}

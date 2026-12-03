@@ -7,7 +7,9 @@ export const GET: APIRoute = async () => {
   const guias = (await getCollection('guias')).sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime());
   const ciudades = (await getCollection('ciudades')).sort((a, b) => a.data.orden - b.data.orden);
   const rubros = (await getCollection('rubros')).sort((a, b) => a.data.orden - b.data.orden);
-  const proyectos = (await getCollection('proyectos')).sort((a, b) => a.data.orden - b.data.orden);
+  // Sólo los que tienen página de caso: las páginas de proyecto sueltas de public/
+  // llevan noindex y no se listan acá, igual que no están en el sitemap.
+  const proyectos = (await getCollection('proyectos')).filter((p) => p.data.caso).sort((a, b) => a.data.orden - b.data.orden);
   const porCiudad = ['desarrollo-web', 'posicionamiento-seo', 'plataformas-a-medida'];
   const L: string[] = [];
   L.push(`# ${site.name}`, '');
@@ -67,7 +69,7 @@ export const GET: APIRoute = async () => {
   L.push('## Proyectos');
   L.push('Trabajos entregados. No se publican métricas de resultado.');
   for (const pr of proyectos) {
-    L.push(`- ${pr.data.nombre} — ${pr.data.kind}: ${pr.data.negocio.startsWith('TODO') ? 'descripción pendiente de confirmar' : pr.data.negocio} (${site.url}/proyectos/${pr.id}/)`);
+    L.push(`- ${pr.data.nombre} — ${pr.data.kind}: ${pr.data.negocio!.startsWith('TODO') ? 'descripción pendiente de confirmar' : pr.data.negocio} (${site.url}/proyectos/${pr.id}/)`);
   }
   L.push('');
   L.push('## Páginas');

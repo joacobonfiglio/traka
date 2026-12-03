@@ -9,6 +9,7 @@ import WaButton from '../components/WaButton.astro';
 import PhoneSearch from '../components/PhoneSearch.astro';
 import Needs from '../components/Needs.astro';
 import CaseCard from '../components/CaseCard.astro';
+import { destinoProyecto } from '../proyectos';
 import Servicios from '../components/Servicios.astro';
 import Process from '../components/Process.astro';
 import Faq from '../components/Faq.astro';
@@ -160,7 +161,7 @@ const jsonLd = [
       <div class="wrap">
         <SectionHead kicker="Proyectos" id="casos-title" title="Negocios reales, vistos como los ve tu cliente." />
         <div class="snap-row snap-row--cases mt-12" data-scrollx tabindex="0" role="group" aria-label="Casos de clientes, deslizá para ver más">
-          {proyectos.map((p) => <a href={`/proyectos/${p.id}/`} class="block"><CaseCard name={p.data.nombre} kind={p.data.kind} tone={p.data.tone} servicio={p.data.servicio} captura={p.data.captura} /></a>)}
+          {proyectos.map((p) => <a href={destinoProyecto(p)} class="block"><CaseCard name={p.data.nombre} kind={p.data.kind} tone={p.data.tone} servicio={p.data.servicio} captura={p.data.captura} descripcion={p.data.descripcion} /></a>)}
         </div>
       </div>
     </section>
