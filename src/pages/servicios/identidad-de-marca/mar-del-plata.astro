@@ -1,0 +1,177 @@
+---
+/**
+ * Identidad de marca en Mar del Plata. Texto propio: no repite el de
+ * /servicios/identidad-de-marca/, habla de cómo funciona una marca en esta ciudad.
+ *
+ * No va por la plantilla /servicios/[servicio]/[ciudad].astro porque el servicio
+ * no tiene bloque de ciudad en src/content/ciudades/: la landing es sólo de acá.
+ * Como en la página general, no se muestran proyectos ni casos de branding.
+ */
+import { Icon } from 'astro-icon/components';
+import Base from '../../../layouts/Base.astro';
+import Mecha from '../../../components/Mecha.astro';
+import Burn from '../../../components/Burn.astro';
+import Chispa from '../../../components/Chispa.astro';
+import SectionHead from '../../../components/SectionHead.astro';
+import WaButton from '../../../components/WaButton.astro';
+import OtrosServiciosMdp from '../../../components/OtrosServiciosMdp.astro';
+import FinalCta from '../../../components/FinalCta.astro';
+import { SITE_URL, servicioPorSlug, notaPrecios } from '../../../site';
+
+const svc = servicioPorSlug('identidad-de-marca')!;
+const path = '/servicios/identidad-de-marca/mar-del-plata/';
+const mensaje = 'Hola, tengo un negocio en Mar del Plata y quiero trabajar la identidad de marca';
+
+const porQue = [
+  { t: 'En verano compiten todos por la misma atención', d: 'En las avenidas comerciales hay un cartel al lado del otro, y el que se recuerda es el que tiene una identidad clara.' },
+  { t: 'En invierno vivís de los que vuelven', d: 'Una marca coherente hace que te recuerden y te recomienden.' },
+  { t: 'Las cadenas tienen presupuesto; vos tenés cercanía', d: 'La identidad tiene que mostrar eso.' },
+];
+
+const faqs = [
+  { q: '¿Pueden encargarse también del cartel y de la imprenta?', a: 'Te entregamos los archivos listos para imprimir y el manual de marca, para que la imprenta o el cartelero que elijas lo aplique igual. La producción la contratás directamente con ellos.' },
+  { q: '¿Conviene hacer la marca antes de la temporada?', a: 'Sí. Lo ideal es tenerla aplicada en el local y en las redes antes de diciembre.' },
+  { q: '¿Cuánto cuesta?', a: 'Depende del alcance. Te pasamos el precio por escrito antes de empezar.' },
+];
+
+const title = 'Identidad de marca y branding en Mar del Plata | Traka';
+const description = 'Branding para negocios de Mar del Plata: nombre, logo, colores, voz y aplicaciones en fachada, redes y web. Una marca que funcione todo el año.';
+
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_URL}/` },
+    { '@type': 'ListItem', position: 2, name: 'Servicios', item: `${SITE_URL}/#servicios` },
+    { '@type': 'ListItem', position: 3, name: svc.name, item: `${SITE_URL}${svc.page}` },
+    { '@type': 'ListItem', position: 4, name: 'Mar del Plata', item: `${SITE_URL}${path}` },
+  ] },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: `${svc.name} en Mar del Plata`,
+    serviceType: svc.name,
+    description,
+    provider: { '@id': `${SITE_URL}/#business` },
+    areaServed: { '@type': 'City', name: 'Mar del Plata, Buenos Aires, Argentina' },
+    url: `${SITE_URL}${path}`,
+  },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base title={title} description={description} path={path} jsonLd={jsonLd}>
+  <Mecha>
+    <!-- 1 · HERO -->
+    <section id="hero" class="section s-papel on-light relative overflow-hidden pb-14 pt-10 md:pt-14" aria-labelledby="marca-mdp-title">
+      <span class="node" aria-hidden="true"></span>
+      <div class="glow glow--fuego left-[-16%] top-[-18%] size-[38rem]" aria-hidden="true"></div>
+
+      <div class="wrap relative">
+        <nav aria-label="Migas de pan" class="meta mb-7">
+          <a href="/" class="hover:underline">Inicio</a> / <a href="/#servicios" class="hover:underline">Servicios</a> / <a href={svc.page} class="hover:underline">Identidad de marca</a> / <span aria-current="page">Mar del Plata</span>
+        </nav>
+        <p class="label flex items-center gap-2.5"><span class="pulse-dot" aria-hidden="true"></span>Identidad de marca en Mar del Plata</p>
+        <h1 id="marca-mdp-title" class="h-xl mt-5 max-w-4xl">Identidad de marca para negocios de Mar del Plata</h1>
+        <p class="lede mt-7 max-w-3xl text-carbon/80">
+          <strong>Una marca en Mar del Plata tiene que funcionar con dos públicos:</strong>{' '}
+          el vecino que pasa todos los días por la puerta y el turista que te descubre en enero desde el celular.
+          Armamos identidades que se reconocen en la vereda y en Instagram, y que no dependen de la temporada.
+        </p>
+
+        <div class="hairline mt-9 grid max-w-xl gap-x-8 gap-y-5 pt-7 sm:grid-cols-2">
+          <div>
+            <p class="label">Precio</p>
+            <p class="svc__price mt-1" style="font-size:clamp(1.5rem,1.05rem + 1.3vw,2rem)">{svc.price}</p>
+          </div>
+          <div>
+            <p class="label">Dónde</p>
+            <p class="mt-1 font-display text-xl font-bold md:text-2xl">Mar del Plata</p>
+          </div>
+        </div>
+
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <WaButton message={mensaje} label={svc.cta} origin="hero" campaign="identidad-de-marca-mar-del-plata" servicio="identidad-de-marca" ciudad="mar-del-plata" size="lg" />
+          <a href="#incluye" class="btn btn-ghost btn-lg">Ver qué incluye</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="s-papel"><Burn to="carbon" /></div>
+
+    <!-- 2 · POR QUÉ PESA MÁS ACÁ -->
+    <section id="por-que" class="section s-carbon" aria-labelledby="pq-title">
+      <span class="node" aria-hidden="true"></span>
+      <div class="wrap">
+        <SectionHead kicker="Negocios de Mar del Plata" id="pq-title" title="Por qué la marca pesa más en una ciudad como esta." />
+        <ul class="mt-12 grid gap-6 md:grid-cols-3">
+          {porQue.map((c, n) => (
+            <li class="flex gap-4 rounded-[26px] border-2 border-arena/15 bg-arena/[.04] p-7" data-reveal style={`--d:${n * 70}ms`}>
+              <Chispa class="mt-1 size-7 shrink-0 text-fuego" stroke={50} />
+              <div>
+                <h3 class="text-xl md:text-2xl">{c.t}</h3>
+                <p class="mt-2 opacity-85">{c.d}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <div class="s-carbon"><Burn to="papel" /></div>
+
+    <!-- 3 · QUÉ INCLUYE -->
+    <section id="incluye" class="section s-papel on-light" aria-labelledby="inc-title">
+      <span class="node" aria-hidden="true"></span>
+      <div class="wrap wrap-narrow">
+        <SectionHead kicker="Qué incluye" id="inc-title" title="Qué incluye." />
+        <p class="lede mt-8 text-carbon/80">
+          Estrategia, nombre (si hace falta), voz, logo, colores, tipografías, aplicaciones
+          (fachada, cartelería, packaging, redes y web) y manual de marca.
+        </p>
+        <p class="mt-6"><a class="link font-medium" href={svc.page}>Ver el detalle del servicio</a></p>
+        <p class="mt-8 text-sm opacity-75">{notaPrecios}</p>
+      </div>
+    </section>
+
+    <!-- 4 · CÓMO TRABAJAMOS ACÁ -->
+    <section id="atencion" class="section s-arena on-light" aria-labelledby="at-title">
+      <span class="node" aria-hidden="true"></span>
+      <div class="wrap wrap-narrow">
+        <SectionHead kicker="Cómo te atendemos" id="at-title" title="Cómo trabajamos en Mar del Plata." />
+        <p class="lede mt-8 text-carbon/80">
+          Somos de acá: la primera reunión la hacemos en tu local, para ver la fachada, el mostrador
+          y cómo entra la gente. Después te mostramos la propuesta aplicada a tu negocio real,
+          no a una maqueta genérica.
+        </p>
+      </div>
+    </section>
+
+    <!-- 5 · PREGUNTAS + CTA -->
+    <section id="preguntas" class="section s-arena on-light pt-0" aria-labelledby="faq-title">
+      <span class="node" aria-hidden="true"></span>
+      <div class="wrap wrap-narrow">
+        <SectionHead kicker="Preguntas frecuentes" id="faq-title" title="Preguntas frecuentes." />
+        <div class="mt-10 divide-y divide-current/15 border-y border-current/15">
+          {faqs.map((f) => (
+            <details class="faq group py-1">
+              <summary class="flex items-center justify-between gap-6 py-5 font-display text-xl font-bold md:text-2xl">
+                <span>{f.q}</span>
+                <Icon name="ph:plus-bold" class="faq__plus size-6 shrink-0 text-fuego" aria-hidden="true" />
+              </summary>
+              <p class="max-w-2xl pb-6 opacity-80">{f.a}</p>
+            </details>
+          ))}
+        </div>
+
+        <div class="mt-12 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <WaButton message={mensaje} label={svc.cta} origin="final" campaign="identidad-de-marca-mar-del-plata" servicio="identidad-de-marca" ciudad="mar-del-plata" size="lg" />
+          <a href="/donde-trabajamos/" class="btn btn-ghost btn-lg">Dónde trabajamos</a>
+        </div>
+      </div>
+    </section>
+
+    <OtrosServiciosMdp actual="identidad-de-marca" />
+
+    <div class="s-arena"><Burn to="fuego" /></div>
+  </Mecha>
+
+  <FinalCta message={mensaje} origin="cta-final-marca-mdp" />
+</Base>

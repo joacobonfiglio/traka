@@ -35,6 +35,66 @@
       "source": "/servicios/",
       "destination": "/#servicios",
       "permanent": true
+    },
+    {
+      "source": "/agencia-digital/mar-del-plata",
+      "destination": "/servicios/desarrollo-web/mar-del-plata/",
+      "permanent": true
+    },
+    {
+      "source": "/agencia-digital/mar-del-plata/",
+      "destination": "/servicios/desarrollo-web/mar-del-plata/",
+      "permanent": true
+    },
+    {
+      "source": "/agencia-digital",
+      "destination": "/servicios/desarrollo-web/",
+      "permanent": true
+    },
+    {
+      "source": "/agencia-digital/:path*",
+      "destination": "/servicios/desarrollo-web/",
+      "permanent": true
+    },
+    {
+      "source": "/desarrollo-web",
+      "destination": "/servicios/desarrollo-web/",
+      "permanent": true
+    },
+    {
+      "source": "/desarrollo-web/",
+      "destination": "/servicios/desarrollo-web/",
+      "permanent": true
+    },
+    {
+      "source": "/posicionamiento-seo",
+      "destination": "/servicios/posicionamiento-seo/",
+      "permanent": true
+    },
+    {
+      "source": "/posicionamiento-seo/",
+      "destination": "/servicios/posicionamiento-seo/",
+      "permanent": true
+    },
+    {
+      "source": "/como-hacer-paginas-web-con-wordpress",
+      "destination": "/guias/antes-de-contratar-una-web/",
+      "permanent": true
+    },
+    {
+      "source": "/como-hacer-paginas-web-con-wordpress/",
+      "destination": "/guias/antes-de-contratar-una-web/",
+      "permanent": true
+    },
+    {
+      "source": "/category",
+      "destination": "/guias/",
+      "permanent": true
+    },
+    {
+      "source": "/category/:slug*",
+      "destination": "/guias/",
+      "permanent": true
     }
   ],
   "headers": [

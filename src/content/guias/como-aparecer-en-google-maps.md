@@ -81,7 +81,8 @@ más que cien de hace cinco: muestran un negocio activo. Una tanda grande de gol
 por años se lee como lo que es.
 
 Lo otro que importa es responderlas, todas. Las buenas con dos líneas y las malas con calma, que
-es lo que más mira alguien que te está evaluando.
+es lo que más mira alguien que te está evaluando. El sistema para pedirlas y el criterio para
+responderlas van dentro del [trabajo de posicionamiento en Google](/servicios/posicionamiento-seo/).
 
 Lo escribimos aparte, con el sistema para pedirlas sin que resulte incómodo, en
 [cómo conseguir reseñas en Google](/guias/como-conseguir-resenas-en-google/).

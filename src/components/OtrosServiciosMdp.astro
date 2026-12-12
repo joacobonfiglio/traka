@@ -1,0 +1,29 @@
+---
+/**
+ * Enlaces cruzados entre los servicios que tienen landing propia en Mar del Plata.
+ * Se muestra sólo en esas landings y deja afuera la del servicio actual.
+ */
+interface Props {
+  /** Slug del servicio de la página donde se muestra, para no enlazarse a sí misma. */
+  actual: string;
+}
+const { actual } = Astro.props;
+
+const servicios = [
+  { slug: 'desarrollo-web', label: 'Diseño web en Mar del Plata' },
+  { slug: 'posicionamiento-seo', label: 'Posicionamiento en Google en Mar del Plata' },
+  { slug: 'plataformas-a-medida', label: 'Plataformas a medida en Mar del Plata' },
+  { slug: 'identidad-de-marca', label: 'Identidad de marca en Mar del Plata' },
+];
+const otros = servicios.filter((s) => s.slug !== actual);
+---
+<section id="otros-servicios-mdp" class="section s-arena on-light pt-0" aria-labelledby="osm-title">
+  <div class="wrap">
+    <h2 id="osm-title" class="font-display text-2xl font-extrabold">Otros servicios en Mar del Plata</h2>
+    <ul class="mt-6 flex flex-wrap gap-3">
+      {otros.map((o) => (
+        <li><a class="btn btn-ghost" href={`/servicios/${o.slug}/mar-del-plata/`}>{o.label}</a></li>
+      ))}
+    </ul>
+  </div>
+</section>

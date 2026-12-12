@@ -16,7 +16,7 @@
       "faqsCiudad": [
         {
           "q": "¿Trabajan con negocios de Mar del Plata en persona?",
-          "a": "Sí. Somos de Mar del Plata, así que la reunión inicial la hacemos donde te quede cómodo, en tu local o en el centro. Después seguimos por WhatsApp y videollamada."
+          "a": "Sí. Somos de Mar del Plata: la primera reunión la hacemos en tu local. Si preferís, nos juntamos en el centro o la hacemos por videollamada; después seguimos por WhatsApp."
         },
         {
           "q": "Mi negocio es de temporada, ¿me sirve igual?",
@@ -36,6 +36,32 @@
         {
           "t": "Competís con cadenas que tienen web",
           "d": "En Mar del Plata tu competencia incluye locales de cadena con sitio propio y presupuesto. Sin web, en la comparación ni apareces."
+        }
+      ],
+      "bloquesLocales": [
+        {
+          "kicker": "Prueba local",
+          "titulo": "Negocios de Mar del Plata que ya trabajan con nosotros",
+          "parrafos": [],
+          "itemsTitulo": "",
+          "items": [
+            {
+              "nombre": "Tintorería Constitución",
+              "href": "/proyectos/tintoreria-constitucion/",
+              "texto": "tintorería de la zona norte sobre Av. Constitución: web con una página por servicio, páginas por barrio para el retiro a domicilio y guías de cuidado de prendas."
+            },
+            {
+              "nombre": "Aquabon",
+              "href": "/proyectos/aquabon/",
+              "texto": "lavandería en Gascón 2189: web con páginas para cada barrio donde retiran y un blog que responde las dudas que llegan al mostrador."
+            },
+            {
+              "nombre": "Toston",
+              "href": "/proyectos/toston/",
+              "texto": "tostones uruguayos en Mar del Plata."
+            }
+          ],
+          "cierre": "Las conocés: están en la ciudad. Por eso armamos cada web pensando en cómo busca la gente de acá, con temporada y sin temporada."
         }
       ]
     },
@@ -71,6 +97,29 @@
         {
           "t": "Tu ficha no dice que atendés en temporada",
           "d": "Horarios de verano, servicios que solo das en enero, reservas: si el perfil no lo refleja, el que llega de afuera asume que no lo hacés."
+        }
+      ],
+      "bloquesLocales": [
+        {
+          "kicker": "Búsquedas locales",
+          "titulo": "Lo que vemos en las búsquedas de Mar del Plata",
+          "parrafos": [
+            "Cuando alguien busca «tintorería», «lavandería» o «cerca de mí» en Mar del Plata, Google muestra primero el mapa con tres negocios y recién después las webs. Lo vemos todas las semanas en los negocios que acompañamos: una web puede estar en la primera página y aun así recibir pocos clics si el Perfil de Empresa no está trabajado. Por eso en Mar del Plata trabajamos las dos cosas juntas: el Perfil de Empresa para el mapa y la web para que, cuando entren, te escriban."
+          ],
+          "itemsTitulo": "Casos",
+          "items": [
+            {
+              "nombre": "Tintorería Constitución",
+              "href": "/proyectos/tintoreria-constitucion/",
+              "texto": "zona norte."
+            },
+            {
+              "nombre": "Aquabon",
+              "href": "/proyectos/aquabon/",
+              "texto": "lavandería en Gascón."
+            }
+          ],
+          "cierre": ""
         }
       ]
     },

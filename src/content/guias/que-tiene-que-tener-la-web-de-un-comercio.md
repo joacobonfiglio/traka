@@ -63,7 +63,8 @@ La dirección enlazada a Maps, y si tu zona es confusa, una referencia en crioll
 de la terminal", "sobre la avenida, pasando el puente".
 
 Si no tenés local y atendés a domicilio, decí la zona que cubrís. El que está afuera necesita
-saber si le vendés.
+saber si le vendés. En ciudades grandes conviene nombrar los barrios uno por uno: es parte de
+cómo armamos una [web para un comercio marplatense](/servicios/desarrollo-web/mar-del-plata/).
 
 ## 4. Qué ofrecés, con el detalle que se busca
 

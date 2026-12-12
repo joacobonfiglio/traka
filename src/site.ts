@@ -14,8 +14,7 @@ export const site = {
   whatsapp: '5492236769943',
   // TODO(cliente): email de contacto.
   email: '',
-  // TODO(cliente): URL del perfil de Instagram.
-  instagram: '',
+  instagram: 'https://www.instagram.com/trakadigital.agencia/',
   // TODO(cliente): URL del Perfil de Empresa en Google.
   googleBusiness: '',
 
@@ -41,6 +40,9 @@ export const site = {
 } as const;
 
 export const SITE_URL = site.url;
+
+/** Teléfono en formato internacional, para el JSON-LD. Sale del mismo número que WhatsApp. */
+export const telefonoE164 = site.whatsapp ? `+${site.whatsapp}` : '';
 
 /**
  * Link de WhatsApp con mensaje precargado. Sin número devuelve "#" (botón visible, sin conectar).
@@ -76,6 +78,8 @@ export type Servicio = {
   featured?: boolean;
   /** Página propia del servicio, cuando existe. */
   page?: string;
+  /** Texto del enlace a la página del servicio. Uno por servicio: el ancla describe a dónde lleva. */
+  anchor?: string;
   /** Todo lo que necesita la página del servicio. */
   detalle?: {
     title: string;
@@ -89,6 +93,8 @@ export type Servicio = {
     incluye: readonly { t: string; d: string; icon: string }[];
     casos: readonly { t: string; d: string }[];
     faqs: readonly { q: string; a: string }[];
+    /** Enlace a otro servicio que suele venir antes o después de este. Va debajo de las FAQs. */
+    cruce?: { texto: string; href: string; label: string };
   };
 };
 
@@ -109,6 +115,7 @@ export const servicios: readonly Servicio[] = [
     icon: 'ph:browsers-bold',
     featured: true,
     page: '/servicios/desarrollo-web/',
+    anchor: 'Ver cómo trabajamos una web',
     detalle: {
       title: 'Diseño y desarrollo web desde $200.000 | Traka',
       description: 'Diseñamos y programamos tu web desde cero, pensada para el celular y con botón de WhatsApp. Desde $200.000 y lista en 3 a 4 semanas.',
@@ -158,6 +165,7 @@ export const servicios: readonly Servicio[] = [
     message: 'Hola, quiero trabajar el posicionamiento en Google de mi negocio. Vi que arranca en $150.000.',
     icon: 'ph:magnifying-glass-bold',
     page: '/servicios/posicionamiento-seo/',
+    anchor: 'Ver cómo trabajamos el SEO',
     detalle: {
       title: 'Posicionamiento SEO desde $150.000 | Traka',
       description: 'Trabajamos tu posicionamiento en Google y en Maps: búsquedas, SEO técnico, contenido y Perfil de Empresa. Desde $150.000, con informe de lo que entra.',
@@ -207,6 +215,7 @@ export const servicios: readonly Servicio[] = [
     message: 'Hola, necesito una plataforma a medida y quiero pedir un presupuesto.',
     icon: 'ph:squares-four-bold',
     page: '/servicios/plataformas-a-medida/',
+    anchor: 'Ver cómo trabajamos las plataformas',
     detalle: {
       title: 'Plataformas a medida para tu negocio | Traka',
       description: 'Sistemas internos, paneles y plataformas propias para lo que tu negocio necesita. Relevamiento, presupuesto cerrado y soporte después de entregar.',
@@ -255,6 +264,7 @@ export const servicios: readonly Servicio[] = [
     message: 'Hola, quiero poner a punto las redes de mi negocio. Vi que arranca en $100.000.',
     icon: 'ph:instagram-logo-bold',
     page: '/servicios/redes-sociales/',
+    anchor: 'Ver cómo trabajamos las redes',
     detalle: {
       title: 'Redes sociales para tu negocio desde $100.000 | Traka',
       description: 'Ponemos a punto tus redes: bio, enlaces, destacados, identidad visual y plantillas para que sigas vos. Desde $100.000, en unos 10 días.',
@@ -286,7 +296,32 @@ export const servicios: readonly Servicio[] = [
         { q: '¿Cuánto tarda?', a: 'Unos 10 días desde que tenemos el material. Si hay que crear perfiles desde cero, puede llevar un poco más.' },
         { q: '¿Qué me queda al terminar?', a: 'El perfil puesto a punto y las plantillas editables, para que puedas seguir publicando vos.' },
       ],
+      cruce: {
+        texto: 'Si todavía no tenés una identidad clara, empezamos por la marca:',
+        href: '/servicios/identidad-de-marca/',
+        label: 'ver identidad de marca',
+      },
     },
+  },
+  {
+    id: 'marca',
+    name: 'Identidad de marca',
+    price: 'A presupuesto',
+    priceNote: 'Depende del alcance: no es lo mismo un negocio nuevo que ordenar una marca que ya existe.',
+    summary: 'Nombre, logo, colores, voz y cómo se aplica en el local, las redes y la web.',
+    items: [
+      'Estrategia, posicionamiento y naming',
+      'Logo, paleta de colores y tipografías',
+      'Aplicaciones: fachada, packaging, redes y web',
+      'Manual de marca para que todos lo apliquen igual',
+    ],
+    cta: 'Pedir presupuesto',
+    message: 'Hola, quiero trabajar la identidad de marca de mi negocio y quiero pedir un presupuesto.',
+    icon: 'ph:palette-bold',
+    // Sin `detalle`: esta página no sale de la plantilla /servicios/[slug].astro,
+    // tiene la suya en src/pages/servicios/identidad-de-marca/.
+    page: '/servicios/identidad-de-marca/',
+    anchor: 'Ver el servicio',
   },
 ];
 
@@ -381,7 +416,7 @@ export const steps = [
 export const faqs = [
   {
     q: '¿Cuánto cuesta?',
-    a: 'Las webs arrancan en $200.000 y la mejora de tu Perfil de Empresa en Google y tus redes, en $100.000. Las herramientas a medida van a presupuesto, porque dependen del tamaño y del tiempo de desarrollo. En todos los casos el precio final te llega por escrito antes de empezar.',
+    a: 'Las webs arrancan en $200.000; el posicionamiento en Google (SEO y Perfil de Empresa), en $150.000, y la gestión de redes, en $100.000. Las plataformas a medida y la identidad de marca van a presupuesto. Siempre te pasamos el precio final por escrito antes de empezar.',
   },
   {
     q: '¿Me prometen aparecer primeros en Google?',

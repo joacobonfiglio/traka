@@ -1,0 +1,48 @@
+---
+/**
+ * Bloques de texto propios de una ciudad (src/content/ciudades/<ciudad>.json,
+ * `bloquesLocales` de cada servicio). Es el contenido local que no sale de la
+ * plantilla: clientes de la ciudad, lo que se ve en sus búsquedas.
+ */
+import SectionHead from './SectionHead.astro';
+
+interface Bloque {
+  kicker: string;
+  titulo: string;
+  parrafos: readonly string[];
+  itemsTitulo: string;
+  items: readonly { nombre: string; href: string; texto: string }[];
+  cierre: string;
+}
+interface Props { bloques: readonly Bloque[] }
+const { bloques } = Astro.props;
+---
+{bloques.map((b, n) => (
+  <section id={`local-${n + 1}`} class="section s-arena on-light" aria-labelledby={`local-${n + 1}-title`}>
+    <span class="node" aria-hidden="true"></span>
+    <div class="wrap wrap-narrow">
+      <SectionHead kicker={b.kicker} id={`local-${n + 1}-title`} title={b.titulo} />
+      {b.parrafos.length > 0 && (
+        <div class="mt-8 space-y-6 text-lg leading-relaxed">
+          {b.parrafos.map((p) => <p class="opacity-85">{p}</p>)}
+        </div>
+      )}
+      {b.items.length > 0 && (
+        <>
+          {b.itemsTitulo && <p class="label mt-10">{b.itemsTitulo}</p>}
+          <ul class:list={['grid gap-4', b.itemsTitulo ? 'mt-4' : 'mt-10']}>
+            {b.items.map((i, m) => (
+              <li class="tilt rounded-[26px] border-2 border-carbon/12 bg-papel p-6 md:p-7" data-reveal style={`--d:${m * 70}ms`}>
+                <p>
+                  <a class="link font-display text-xl font-bold md:text-2xl" href={i.href}>{i.nombre}</a>
+                  {i.texto && <span class="opacity-80">, {i.texto}</span>}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {b.cierre && <p class="lede mt-10 text-carbon/80">{b.cierre}</p>}
+    </div>
+  </section>
+))}

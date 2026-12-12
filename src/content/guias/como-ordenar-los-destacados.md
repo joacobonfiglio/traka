@@ -1,6 +1,6 @@
 ---
-title: "Cómo organizar los destacados de Instagram | Traka"
-description: "Los destacados son el menú de tu negocio. Cuáles tener, en qué orden y por qué los primeros cuatro son los únicos que se ven."
+title: "Cómo ordenar las historias destacadas de Instagram | Traka"
+description: "Cómo cambiar el orden de los destacados, qué poner primero según tu negocio y cómo hacer portadas que se entiendan de un vistazo."
 h1: "Cómo ordenar los destacados de tu negocio"
 kicker: "Instagram"
 resumen: "En el celular se ven cuatro destacados sin deslizar. Esos cuatro son tu menú, y casi nadie los elige a propósito."
@@ -70,7 +70,9 @@ Que se entiendan antes que que sean lindas. **Poné la palabra escrita**: "Preci
 "Preguntas". Un ícono solo obliga a adivinar, y nadie adivina: toca otro.
 
 Si podés, que las cuatro usen los mismos colores y la misma tipografía, los de tu marca. Es lo
-que hace que un perfil se vea cuidado sin que uno sepa explicar por qué.
+que hace que un perfil se vea cuidado sin que uno sepa explicar por qué. Las portadas con la
+identidad aplicada son parte de lo que dejamos listo al
+[poner a punto las redes de un negocio](/servicios/redes-sociales/).
 
 ## Lo que no conviene
 

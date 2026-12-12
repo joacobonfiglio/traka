@@ -65,7 +65,9 @@ cómo funciona eso está en
 [cómo aparecer en Google Maps en tu ciudad](/guias/como-aparecer-en-google-maps/).
 
 **2. La web diciendo dónde trabajás.** Suena obvio y falla seguido: webs que no nombran la ciudad
-ni la zona en ningún lado. Si no lo dice, Google no lo supone.
+ni la zona en ningún lado. Si no lo dice, Google no lo supone. Donde hay mucha competencia por la
+misma búsqueda es lo primero que miramos: así arrancamos el
+[SEO local de un negocio de Mar del Plata](/servicios/posicionamiento-seo/mar-del-plata/).
 
 **3. Las reseñas.** Son uno de los tres criterios con los que Google ordena el mapa, y el único
 que depende de tus clientes. El sistema para pedirlas está en

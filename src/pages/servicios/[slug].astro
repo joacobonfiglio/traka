@@ -40,7 +40,7 @@ const jsonLd = [
     name: svc.name,
     serviceType: svc.name,
     description: svc.summary,
-    provider: { '@id': `${SITE_URL}/#org` },
+    provider: { '@id': `${SITE_URL}/#business` },
     areaServed: site.areaServed.map((name) => ({ '@type': 'Country', name })),
     url: `${SITE_URL}${svc.page}`,
     ...(precioNumero
@@ -188,6 +188,9 @@ const jsonLd = [
             </details>
           ))}
         </div>
+        {d.cruce && (
+          <p class="mt-10">{d.cruce.texto} <a class="link font-medium" href={d.cruce.href}>{d.cruce.label}</a>.</p>
+        )}
       </div>
     </section>
 

@@ -69,6 +69,8 @@ siempre hay algo más urgente.
 
 Por eso en [desarrollo de páginas web](/servicios/desarrollo-web/) los textos van incluidos y los
 escribimos con vos en una charla. No es generosidad: es la forma de que el proyecto no se pare.
+Si tu negocio está en la ciudad, esa charla la hacemos en tu local: así trabajamos el
+[diseño web en Mar del Plata](/servicios/desarrollo-web/mar-del-plata/).
 
 **2. Las fotos que no existen.** El segundo motivo. Si no hay fotos del negocio, hay que decidir
 qué hacer, y esa decisión se posterga. Lo charlamos antes de arrancar justamente para no

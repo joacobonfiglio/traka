@@ -53,6 +53,12 @@ for (const { slug: ciudad, datos } of ciudades) {
         loc.bajada,
         ...loc.problemasLocales.flatMap((p) => [p.t, p.d]),
         ...loc.faqsCiudad.flatMap((f) => [f.q, f.a]),
+        ...(loc.bloquesLocales ?? []).flatMap((b) => [
+          b.titulo,
+          ...(b.parrafos ?? []),
+          ...(b.items ?? []).flatMap((i) => [i.nombre, ...(i.texto ? [i.texto] : [])]),
+          ...(b.cierre ? [b.cierre] : []),
+        ]),
       ];
       const ausentes = propios.filter((p) => !texto.includes(p));
       assert.deepEqual(ausentes, [], `campos propios que no llegan al HTML: ${ausentes.map((a) => a.slice(0, 40))}`);

@@ -75,7 +75,9 @@ Esa pista importa: la razón más común para no dejar una reseña es no saber q
 El error típico es la tanda: un día se piden treinta, entran quince, y después nada por un año.
 
 Eso se lee mal, para las personas y para Google. **Pesa más el ritmo que el total:** veinte
-reseñas repartidas en este año dicen más que cien de hace cinco.
+reseñas repartidas en este año dicen más que cien de hace cinco. En rubros con competencia local
+fuerte ese ritmo es lo que mueve el mapa: lo vemos todas las semanas trabajando el
+[SEO de negocios de Mar del Plata](/servicios/posicionamiento-seo/mar-del-plata/).
 
 Lo que funciona es sumarlo al cierre de cada trabajo, como un paso más. No hace falta que sea
 siempre: con que lo pidas en la mitad de los trabajos ya tenés un flujo sostenido.

@@ -1,0 +1,250 @@
+---
+/**
+ * Identidad de marca. Página propia: el servicio no tiene `detalle` en src/site.ts,
+ * así que /servicios/[slug].astro no la genera. Usa los mismos componentes y las
+ * mismas clases que el resto de las páginas de servicio.
+ *
+ * Acá no se muestran proyectos ni casos de branding: todavía no hay trabajos de
+ * marca publicados y no se inventa prueba social.
+ */
+import { Icon } from 'astro-icon/components';
+import Base from '../../../layouts/Base.astro';
+import Mecha from '../../../components/Mecha.astro';
+import Burn from '../../../components/Burn.astro';
+import Chispa from '../../../components/Chispa.astro';
+import SectionHead from '../../../components/SectionHead.astro';
+import WaButton from '../../../components/WaButton.astro';
+import Process from '../../../components/Process.astro';
+import FinalCta from '../../../components/FinalCta.astro';
+import { SITE_URL, site, servicios, servicioPorSlug, notaPrecios } from '../../../site';
+
+const svc = servicioPorSlug('identidad-de-marca')!;
+const path = '/servicios/identidad-de-marca/';
+const otros = servicios.filter((s) => s.id !== svc.id);
+
+const incluye = [
+  { t: 'Estrategia', d: 'A quién le hablás, qué te diferencia y cómo querés que te recuerden.', icon: 'ph:compass-bold' },
+  { t: 'Nombre', d: 'Si todavía no lo tenés o si el actual no te representa.', icon: 'ph:text-aa-bold' },
+  { t: 'Voz y tono', d: 'Cómo escribe tu marca en redes, en WhatsApp y en la web.', icon: 'ph:chat-circle-dots-bold' },
+  { t: 'Identidad visual', d: 'Logo y sus versiones, paleta de colores y tipografías.', icon: 'ph:palette-bold' },
+  { t: 'Aplicaciones', d: 'Fachada y cartelería, packaging, papelería, redes y web.', icon: 'ph:storefront-bold' },
+  { t: 'Manual de marca', d: 'Todo en un documento para que cualquier imprenta, diseñador o empleado lo aplique igual.', icon: 'ph:book-open-bold' },
+];
+
+const paraQuien = [
+  { t: 'Un negocio nuevo', d: 'Arranca y quiere salir bien desde el primer día.' },
+  { t: 'Un negocio con años', d: 'Necesita un rebranding sin perder a los clientes que ya lo reconocen.' },
+  { t: 'Una submarca', d: 'Una línea nueva dentro de un negocio que ya existe.' },
+  { t: 'Una marca personal', d: 'Profesionales que quieren que los busquen por su nombre.' },
+];
+
+const pasosMarca = [
+  { t: 'Charla', d: 'Conocemos el negocio, el público y la competencia.' },
+  { t: 'Estrategia', d: 'Definimos posicionamiento, nombre (si hace falta) y voz.' },
+  { t: 'Identidad visual', d: 'Te mostramos la propuesta aplicada a tu local, tus redes y tu web, no un logo suelto.' },
+  { t: 'Entrega', d: 'Manual de marca y archivos listos para usar.' },
+];
+
+const faqs = [
+  { q: '¿Necesito tener el nombre definido?', a: 'No. Si hace falta, el nombre es parte del trabajo.' },
+  { q: 'Ya tengo logo, ¿me sirve igual?', a: 'Sí. Muchas veces conviene evolucionar la identidad en lugar de empezar de cero, para no perder lo que tus clientes ya reconocen.' },
+  { q: '¿Cuánto cuesta?', a: 'Depende del alcance: no es lo mismo un negocio nuevo con nombre, logo y aplicaciones que ordenar una marca que ya existe. Te pasamos el precio por escrito antes de empezar.' },
+  { q: '¿Trabajan fuera de Mar del Plata?', a: 'Sí, en todo el país. En Mar del Plata, la primera reunión la hacemos en tu local.', link: { href: '/servicios/identidad-de-marca/mar-del-plata/', label: 'Ver identidad de marca en Mar del Plata' } },
+];
+
+const title = 'Identidad de marca y branding para negocios | Traka';
+const description = 'Nombre, logo, colores, tipografías, voz y cómo se aplica en el local, las redes y la web. Una marca para que tu negocio se reconozca y se elija.';
+
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_URL}/` },
+    { '@type': 'ListItem', position: 2, name: 'Servicios', item: `${SITE_URL}/#servicios` },
+    { '@type': 'ListItem', position: 3, name: svc.name, item: `${SITE_URL}${path}` },
+  ] },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: svc.name,
+    serviceType: svc.name,
+    description: svc.summary,
+    provider: { '@id': `${SITE_URL}/#business` },
+    areaServed: site.areaServed.map((name) => ({ '@type': 'Country', name })),
+    url: `${SITE_URL}${path}`,
+  },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base title={title} description={description} path={path} jsonLd={jsonLd}>
+  <Mecha>
+    <!-- 1 · HERO -->
+    <section id="hero" class="section s-papel on-light relative overflow-hidden pb-14 pt-10 md:pt-14" aria-labelledby="marca-title">
+      <span class="node" aria-hidden="true"></span>
+      <div class="glow glow--fuego left-[-16%] top-[-18%] size-[38rem]" aria-hidden="true"></div>
+
+      <div class="wrap relative">
+        <nav aria-label="Migas de pan" class="meta mb-7">
+          <a href="/" class="hover:underline">Inicio</a> / <a href="/#servicios" class="hover:underline">Servicios</a> / <span aria-current="page">Identidad de marca</span>
+        </nav>
+        <p class="label flex items-center gap-2.5"><span class="pulse-dot" aria-hidden="true"></span>Identidad de marca</p>
+        <h1 id="marca-title" class="h-xl mt-5 max-w-4xl">Identidad de marca para negocios que quieren que los elijan</h1>
+        <p class="lede mt-7 max-w-3xl text-carbon/80">
+          <strong>La identidad de marca es todo lo que hace que tu negocio se reconozca a primera vista y se recuerde:</strong>{' '}
+          el nombre, el logo, los colores, las tipografías, la forma de hablar y cómo se aplica todo eso en el local,
+          en las redes y en la web. No es solo un logo: es una guía para que cada cartel, cada posteo y cada página digan lo mismo.
+        </p>
+
+        <div class="hairline mt-9 grid max-w-xl gap-x-8 gap-y-5 pt-7 sm:grid-cols-2">
+          <div>
+            <p class="label">Precio</p>
+            <p class="svc__price mt-1" style="font-size:clamp(1.5rem,1.05rem + 1.3vw,2rem)">{svc.price}</p>
+          </div>
+          <div>
+            <p class="label">Qué te queda</p>
+            <p class="mt-1 font-display text-xl font-bold md:text-2xl">Manual de marca y archivos</p>
+          </div>
+        </div>
+
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <WaButton message={svc.message} label={svc.cta} origin="marca-hero" size="lg" />
+          <a href="#incluye" class="btn btn-ghost btn-lg">Ver qué incluye</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · QUÉ INCLUYE -->
+    <section id="incluye" class="section s-arena on-light" aria-labelledby="inc-title">
+      <span class="node" aria-hidden="true"></span>
+      <div class="wrap">
+        <SectionHead
+          kicker="Qué incluye"
+          id="inc-title"
+          title="Qué incluye."
+          lede="Una marca no es un archivo: es un criterio que se aplica igual en todos lados."
+        />
+        <ul class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {incluye.map((i, n) => (
+            <li class="tilt rounded-[26px] border-2 border-carbon/12 bg-papel p-7" data-reveal style={`--d:${n * 70}ms`}>
+              <Icon name={i.icon} class="size-9 text-brasa" aria-hidden="true" />
+              <h3 class="mt-5 text-xl md:text-2xl">{i.t}</h3>
+              <p class="mt-2 opacity-80">{i.d}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <div class="s-arena"><Burn to="carbon" /></div>
+
+    <!-- 3 · PARA QUIÉN ES -->
+    <section id="para-quien" class="section s-carbon" aria-labelledby="pq-title">
+      <span class="node" aria-hidden="true"></span>
+      <div class="wrap">
+        <SectionHead kicker="Para quién es" id="pq-title" title="Para quién es." />
+        <ul class="mt-12 grid gap-6 md:grid-cols-2">
+          {paraQuien.map((c, n) => (
+            <li class="flex gap-4 rounded-[26px] border-2 border-arena/15 bg-arena/[.04] p-7" data-reveal style={`--d:${n * 70}ms`}>
+              <Chispa class="mt-1 size-7 shrink-0 text-fuego" stroke={50} />
+              <div>
+                <h3 class="text-xl md:text-2xl">{c.t}</h3>
+                <p class="mt-2 opacity-85">{c.d}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <div class="s-carbon"><Burn to="papel" /></div>
+
+    <!-- 4 · CÓMO TRABAJAMOS -->
+    <section id="como" class="section s-papel on-light" aria-labelledby="como-title">
+      <span class="node" aria-hidden="true"></span>
+      <div class="wrap">
+        <SectionHead kicker="Cómo trabajamos" id="como-title" title="Cómo trabajamos." />
+        <div class="mt-12"><Process steps={pasosMarca} label="Los cuatro pasos del trabajo de marca, deslizá para ver más" /></div>
+      </div>
+    </section>
+
+    <!-- 5 · PRECIO -->
+    <section id="precio" class="section s-arena on-light" aria-labelledby="precio-title">
+      <span class="node" aria-hidden="true"></span>
+      <div class="wrap grid items-center gap-10 lg:grid-cols-[1fr_.85fr]">
+        <div>
+          <SectionHead kicker="Precio" id="precio-title" title="A presupuesto, y sabés por qué." />
+          <p class="lede mt-6 max-w-xl text-carbon/80">{svc.priceNote}</p>
+          <p class="mt-5 text-sm opacity-75">{notaPrecios}</p>
+        </div>
+        <div class="svc svc--featured" data-reveal>
+          <p class="label text-chispa">{svc.name}</p>
+          <p class="svc__price mt-3">{svc.price}</p>
+          <ul class="mt-6 space-y-3">
+            {svc.items.map((it) => (
+              <li class="flex gap-3"><Icon name="ph:check-circle-bold" class="mt-1 size-5 shrink-0 text-fuego" aria-hidden="true" /><span>{it}</span></li>
+            ))}
+          </ul>
+          <WaButton message={svc.message} label={svc.cta} origin="marca-precio" class="mt-8 w-full" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · MARCA, WEB Y GOOGLE -->
+    <section id="todo-junto" class="section s-papel on-light" aria-labelledby="tj-title">
+      <span class="node" aria-hidden="true"></span>
+      <div class="wrap wrap-narrow">
+        <SectionHead kicker="Todo junto" id="tj-title" title="Marca, web y Google, todo junto." />
+        <p class="lede mt-8 text-carbon/80">
+          Una marca nueva rinde cuando se ve igual en todos lados. Por eso podemos seguir con
+          la <a class="link" href="/servicios/desarrollo-web/">web</a> y el
+          <a class="link" href="/servicios/posicionamiento-seo/">Perfil de Empresa en Google</a> con la misma identidad.
+        </p>
+      </div>
+    </section>
+
+    <!-- 7 · PREGUNTAS -->
+    <section id="preguntas" class="section s-arena on-light" aria-labelledby="faq-title">
+      <span class="node" aria-hidden="true"></span>
+      <div class="wrap wrap-narrow">
+        <SectionHead kicker="Preguntas frecuentes" id="faq-title" title="Preguntas frecuentes." />
+        <div class="mt-10 divide-y divide-current/15 border-y border-current/15">
+          {faqs.map((f) => (
+            <details class="faq group py-1">
+              <summary class="flex items-center justify-between gap-6 py-5 font-display text-xl font-bold md:text-2xl">
+                <span>{f.q}</span>
+                <Icon name="ph:plus-bold" class="faq__plus size-6 shrink-0 text-fuego" aria-hidden="true" />
+              </summary>
+              <p class="max-w-2xl pb-6 opacity-80">
+                {f.a}
+                {f.link && <> <a class="link" href={f.link.href}>{f.link.label}</a>.</>}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 · OTROS SERVICIOS -->
+    <section id="otros" class="section s-arena on-light pt-0" aria-labelledby="otros-title">
+      <span class="node" aria-hidden="true"></span>
+      <div class="wrap">
+        <SectionHead kicker="Otros servicios" id="otros-title" title="Lo demás que hacemos." />
+        <ul class="mt-10 grid gap-6 md:grid-cols-2">
+          {otros.map((o) => (
+            <li class="svc" data-reveal>
+              <Icon name={o.icon} class="svc__icon size-9" aria-hidden="true" />
+              <h3 class="mt-5 text-2xl">{o.name}</h3>
+              <p class="mt-2 opacity-80">{o.summary}</p>
+              <p class="svc__price mt-5">{o.price}</p>
+              <a href={o.page ?? `/#${o.id}`} class="mt-6 inline-flex items-center gap-1.5 font-medium underline underline-offset-4">
+                Ver más<Icon name="ph:arrow-right-bold" class="size-4" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <div class="s-arena"><Burn to="fuego" /></div>
+  </Mecha>
+
+  <FinalCta message="Hola, vengo de la página de identidad de marca y quiero avanzar. Te cuento: " origin="cta-final-marca" />
+</Base>

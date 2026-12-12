@@ -30,7 +30,7 @@ Contratar una web es raro: la mayoría de la gente lo hace una vez cada varios a
 
 Antes de pedir presupuestos, definí en una frase qué tiene que pasar cuando alguien entra. No es lo mismo "quiero que me escriban por WhatsApp" que "quiero vender online" o "quiero que me tomen en serio cuando me googlean".
 
-Esa frase cambia todo: el tamaño, el precio y hasta quién debería hacerla. Si no la tenés, cualquier presupuesto te va a parecer caro o barato sin saber respecto de qué.
+Esa frase cambia todo: el tamaño, el precio y hasta quién debería hacerla. Si no la tenés, cualquier presupuesto te va a parecer caro o barato sin saber respecto de qué. Es la primera pregunta que hacemos en cada reunión, también cuando armamos una [web para un negocio de Mar del Plata](/servicios/desarrollo-web/mar-del-plata/).
 
 
 <figure class="guide-figure">

@@ -96,7 +96,9 @@ escribir el mismo nombre de cliente llevan trabajo de limpieza.
 Lo más importante: **un presupuesto cerrado sólo se puede dar después de mirar el proceso.**
 
 Si alguien te da un número sin preguntarte cómo trabajás, ese número se va a mover, y se va a
-mover para arriba. No es mala fe necesariamente: es que no tenía con qué calcularlo.
+mover para arriba. No es mala fe necesariamente: es que no tenía con qué calcularlo. Por eso en
+[el desarrollo de una plataforma propia](/servicios/plataformas-a-medida/) el relevamiento va
+antes del precio, y no al revés.
 
 Lo que tiene que estar por escrito antes de arrancar:
 

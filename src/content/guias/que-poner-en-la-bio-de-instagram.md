@@ -47,7 +47,8 @@ eslogan. "Tortas por encargo y mesas dulces" dice más que "endulzando momentos 
 sigue buscando.
 
 **4. Algo que te distinga, si lo tenés.** Opciones sin TACC, retiro a domicilio, atención con
-turno. Una línea, concreta.
+turno. Una línea, concreta. Si no sabés cuál es, el problema no es la bio: es que falta definir
+la marca, y eso se trabaja en [identidad de marca](/servicios/identidad-de-marca/).
 
 **5. Cómo se te escribe.** Si la gente te escribe por WhatsApp, decilo. Parece innecesario y no lo
 es.

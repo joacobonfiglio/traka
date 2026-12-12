@@ -15,7 +15,7 @@ import Process from '../components/Process.astro';
 import Faq from '../components/Faq.astro';
 import FinalCta from '../components/FinalCta.astro';
 import { getCollection } from 'astro:content';
-import { faqs, pasos, servicios, notaPrecios, SITE_URL } from '../site';
+import { faqs, pasos, servicios, notaPrecios, site, SITE_URL } from '../site';
 
 const servicioDe = (id: string) => servicios.find((s) => s.id === id)!;
 
@@ -24,15 +24,16 @@ const guias = (await getCollection('guias')).sort((a, b) => b.data.fecha.getTime
 
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
-  { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Servicios de Traka', itemListElement: servicios.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: `${SITE_URL}/#${s.id}` })) },
+  { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Servicios de Traka', itemListElement: servicios.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: `${SITE_URL}${s.page ?? `/#${s.id}`}` })) },
   ...servicios.map((s) => ({
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: s.name,
+    serviceType: s.name,
     description: s.summary,
-    provider: { '@id': `${SITE_URL}/#org` },
-    areaServed: ['AR', 'ES'],
-    url: `${SITE_URL}/#${s.id}`,
+    provider: { '@id': `${SITE_URL}/#business` },
+    areaServed: site.areaServed.map((name) => ({ '@type': 'Country', name })),
+    url: `${SITE_URL}${s.page ?? `/#${s.id}`}`,
   })),
 ];
 ---
@@ -52,12 +53,13 @@ const jsonLd = [
       <div class="wrap relative grid items-center gap-12 lg:grid-cols-[1.15fr_.85fr]">
         <div>
           <p class="label flex items-center gap-2.5">
-            <span class="pulse-dot" aria-hidden="true"></span>Webs y Google para negocios reales
+            <span class="pulse-dot" aria-hidden="true"></span>Que te encuentren en Google
           </p>
-          <h1 id="hero-title" class="h-hero mt-6 font-display font-extrabold">
-            <span class="hero__line" style="--d:.05s"><span>Que te</span></span>{' '}
-            <span class="hero__line" style="--d:.16s"><span class="text-brasa">encuentren</span></span>{' '}
-            <span class="hero__line" style="--d:.27s"><span>en Google<Chispa class="hero__spark ml-3 inline-block size-[.34em] -translate-y-[.38em] text-fuego" stroke={46} /></span></span>
+          <h1 id="hero-title" class="h-xl mt-6 font-display font-extrabold leading-[.9]">
+            <span class="hero__line" style="--d:.05s"><span>Páginas web y</span></span>{' '}
+            <span class="hero__line" style="--d:.14s"><span class="text-brasa">posicionamiento</span></span>{' '}
+            <span class="hero__line" style="--d:.23s"><span>en Google</span></span>{' '}
+            <span class="hero__line" style="--d:.32s"><span>para negocios<Chispa class="hero__spark ml-3 inline-block size-[.34em] -translate-y-[.38em] text-fuego" stroke={46} /></span></span>
           </h1>
           <p class="lede mt-8 max-w-xl text-carbon/80">
             Armamos tu Perfil de Empresa en Google y una web clara para el celular. El objetivo no son las visitas: son los mensajes.
@@ -150,6 +152,20 @@ const jsonLd = [
         />
         <div class="mt-12"><Servicios /></div>
         <p class="mt-8 text-sm opacity-75">{notaPrecios}</p>
+      </div>
+    </section>
+
+    <!-- 4b · SOMOS DE MAR DEL PLATA -->
+    <section id="mar-del-plata" class="section s-papel on-light pt-0" aria-labelledby="mdp-title">
+      <div class="wrap">
+        <div class="rounded-[26px] border-2 border-carbon/12 bg-arena/40 p-7 md:p-10" data-reveal>
+          <h2 id="mdp-title" class="font-display text-2xl font-extrabold md:text-3xl">¿Tu negocio está en Mar del Plata?</h2>
+          <p class="lede mt-4 max-w-3xl text-carbon/80">
+            Somos de acá. Mirá cómo trabajamos el <a class="link" href="/servicios/desarrollo-web/mar-del-plata/">diseño web en Mar del Plata</a>{' '}
+            y el <a class="link" href="/servicios/posicionamiento-seo/mar-del-plata/">posicionamiento en Google en Mar del Plata</a>.{' '}
+            También trabajamos en <a class="link" href="/donde-trabajamos/">Tandil, Necochea, Balcarce, Miramar y Tres Arroyos</a>.
+          </p>
+        </div>
       </div>
     </section>
 

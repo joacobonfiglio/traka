@@ -77,7 +77,9 @@ Los primeros datos aparecen en uno o dos días.
 Acá está el truco, porque Search Console muestra mucho y es fácil perderse.
 
 **1. Ordená por impresiones, no por clics.** Las búsquedas donde apareces muchas veces son las
-que Google ya considera que tienen que ver con vos. Son tu material de trabajo.
+que Google ya considera que tienen que ver con vos. Son tu material de trabajo. Si tu negocio es
+de acá, casi siempre llevan el barrio o la ciudad adentro: por ahí empezamos cuando nos toca
+[posicionar en Google a un negocio de Mar del Plata](/servicios/posicionamiento-seo/mar-del-plata/).
 
 **2. Buscá las que están en posición 8 a 20.** Esta es la fila más valiosa de todo el informe:
 son búsquedas donde ya estás, pero abajo del punto donde la gente hace clic. Mejorar de la 12 a

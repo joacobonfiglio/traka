@@ -21,7 +21,9 @@ import ServiceVisual from '../../../components/ServiceVisual.astro';
 import CaseCard from '../../../components/CaseCard.astro';
 import Process from '../../../components/Process.astro';
 import FinalCta from '../../../components/FinalCta.astro';
-import { SITE_URL, site, notaPrecios, servicioPorSlug, serviciosConCiudad } from '../../../site';
+import BloquesLocales from '../../../components/BloquesLocales.astro';
+import OtrosServiciosMdp from '../../../components/OtrosServiciosMdp.astro';
+import { SITE_URL, notaPrecios, servicioPorSlug, serviciosConCiudad } from '../../../site';
 
 export async function getStaticPaths() {
   const ciudades = await getCollection('ciudades');
@@ -60,6 +62,9 @@ const casosDelServicio = (await getCollection('proyectos'))
   .sort((a, b) => a.data.orden - b.data.orden);
 
 const faqsTodas = [...d.faqs.slice(0, 3), ...loc.faqsCiudad];
+// Mar del Plata tiene su propia landing de identidad de marca, así que ahí se
+// muestran además los enlaces cruzados entre los cuatro servicios de la ciudad.
+const esMdp = ciudad.id === 'mar-del-plata';
 const precioNumero = svc.price.match(/[\d.]+/)?.[0]?.replace(/\./g, '');
 
 const jsonLd = [
@@ -71,11 +76,11 @@ const jsonLd = [
   ] },
   {
     '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    name: `${svc.name} en ${nombre} — ${site.name}`,
+    '@type': 'Service',
+    name: `${svc.name} en ${nombre}`,
     description: loc.metaDescription,
     url: `${SITE_URL}${path}`,
-    parentOrganization: { '@id': `${SITE_URL}/#org` },
+    provider: { '@id': `${SITE_URL}/#business` },
     areaServed: { '@type': 'City', name: ciudad.data.areaServed },
     serviceType: svc.name,
     ...(precioNumero
@@ -228,6 +233,8 @@ const jsonLd = [
 
     <div class="s-mar"><Burn to="arena" /></div>
 
+    <BloquesLocales bloques={loc.bloquesLocales} />
+
     <!-- 7 · CÓMO TE ATENDEMOS -->
     <section id="atencion" class="section s-arena on-light" aria-labelledby="at-title">
       <span class="node" aria-hidden="true"></span>
@@ -269,6 +276,8 @@ const jsonLd = [
         </div>
       </div>
     </section>
+
+    {esMdp && <OtrosServiciosMdp actual={slug} />}
 
     <!-- Enlaces a las otras ciudades y al servicio nacional -->
     <section id="otras-ciudades" class="section s-arena on-light pt-0" aria-labelledby="oc-title">

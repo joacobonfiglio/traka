@@ -12,7 +12,8 @@ import WaFloat from '../components/WaFloat.astro';
 import Analytics from '../components/Analytics.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 import { existsSync } from 'node:fs';
-import { site, SITE_URL } from '../site';
+import { getCollection } from 'astro:content';
+import { site, SITE_URL, telefonoE164 } from '../site';
 
 interface Props {
   title: string;
@@ -30,6 +31,16 @@ const ogRel = ogSlug && existsSync(`public/og/${ogSlug}.png`) ? `/og/${ogSlug}.p
 const og = new URL(ogRel, SITE_URL).href;
 
 const sameAs = [site.instagram, site.googleBusiness].filter(Boolean);
+
+/**
+ * areaServed del negocio: las ciudades donde trabajamos (de src/content/ciudades/)
+ * más el país. Sumar una ciudad sigue siendo sumar un .json.
+ */
+const ciudades = (await getCollection('ciudades')).sort((a, b) => a.data.orden - b.data.orden);
+const zonas = [
+  ...ciudades.map((c) => ({ '@type': 'City', name: c.data.ciudadNombre })),
+  ...site.areaServed.map((name) => ({ '@type': 'Country', name })),
+];
 
 const organization = {
   '@context': 'https://schema.org',
@@ -49,6 +60,8 @@ const business = {
   url: SITE_URL,
   description: site.description,
   image: og,
+  logo: `${SITE_URL}/brand/traka-icono-app.png`,
+  ...(telefonoE164 ? { telephone: telefonoE164 } : {}),
   address: {
     '@type': 'PostalAddress',
     ...(site.street ? { streetAddress: site.street } : {}),
@@ -56,7 +69,7 @@ const business = {
     addressRegion: site.region,
     addressCountry: site.country,
   },
-  areaServed: site.areaServed.map((name) => ({ '@type': 'Country', name })),
+  areaServed: zonas,
   parentOrganization: { '@id': `${SITE_URL}/#org` },
   ...(site.hours.length ? { openingHours: site.hours.map((h) => `${h.d} ${h.h}`) } : {}),
   ...(sameAs.length ? { sameAs } : {}),

@@ -53,6 +53,28 @@ const ciudades = defineCollection({
         problemasLocales: z.array(z.object({ t: z.string(), d: z.string() })).length(2),
         /** Bloque 9: tres preguntas propias de la ciudad. */
         faqsCiudad: z.array(z.object({ q: z.string(), a: z.string() })).length(3),
+        /**
+         * Bloques de texto propios de la ciudad, además de los fijos: prueba local
+         * con clientes de ahí, lo que se ve en sus búsquedas, lo que haga falta.
+         * Se muestran después del caso destacado, en el orden en que estén acá.
+         */
+        bloquesLocales: z
+          .array(
+            z.object({
+              kicker: z.string(),
+              titulo: z.string(),
+              parrafos: z.array(z.string()).default([]),
+              /** Encabezado de la lista, cuando hace falta presentarla ("Casos:"). */
+              itemsTitulo: z.string().default(''),
+              /** Lista con enlaces internos: negocios de la ciudad, casos, proyectos. */
+              items: z
+                .array(z.object({ nombre: z.string(), href: z.string(), texto: z.string().default('') }))
+                .default([]),
+              /** Párrafo de cierre del bloque. */
+              cierre: z.string().default(''),
+            }),
+          )
+          .default([]),
         whatsappMensaje: z.string(),
       }),
     ),

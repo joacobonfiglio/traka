@@ -71,7 +71,7 @@ Dos cosas que importan más de lo que parece: que la foto de portada muestre de 
 
 Horario equivocado es la forma más rápida de perder un cliente: llega, está cerrado, y a veces lo cuenta en una reseña.
 
-Cargá el horario normal y después los **horarios especiales** de feriados y temporada. Si trabajás en una ciudad turística, esto no es un detalle: es la diferencia entre aparecer "Abierto ahora" en enero o no.
+Cargá el horario normal y después los **horarios especiales** de feriados y temporada. Si trabajás en una ciudad turística, esto no es un detalle: es la diferencia entre aparecer "Abierto ahora" en enero o no. Es de las cosas que más mueven el mapa cuando trabajamos el [posicionamiento en Google de un negocio marplatense](/servicios/posicionamiento-seo/mar-del-plata/).
 
 ## 6. Reseñas: pedirlas siempre, responderlas todas
 

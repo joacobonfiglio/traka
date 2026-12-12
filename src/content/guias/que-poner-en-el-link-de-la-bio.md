@@ -42,7 +42,8 @@ Es la mejor si la tenés, y por tres razones que no son obvias.
 al de Instagram en vez de reemplazarlo.
 
 **La podés medir.** Sabés cuánta gente llegó, qué miró y cuántos te escribieron. Con un agregador
-ves mucho menos.
+ves mucho menos. Qué link conviene, y a dónde manda, es una de las primeras cosas que definimos
+cuando [ordenamos un perfil de Instagram](/servicios/redes-sociales/).
 
 Si no tenés web, en [desarrollo de páginas web](/servicios/desarrollo-web/) están el precio y el
 plazo; y qué secciones necesita un comercio está en
