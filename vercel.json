@@ -52,7 +52,7 @@
       "permanent": true
     },
     {
-      "source": "/agencia-digital/:path*",
+      "source": "/agencia-digital/(.*)",
       "destination": "/servicios/desarrollo-web/",
       "permanent": true
     },
@@ -92,7 +92,7 @@
       "permanent": true
     },
     {
-      "source": "/category/:slug*",
+      "source": "/category/(.*)",
       "destination": "/guias/",
       "permanent": true
     }
