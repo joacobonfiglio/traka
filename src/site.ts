@@ -424,7 +424,7 @@ export const faqs = [
   },
   {
     q: '¿Cuánto tarda?',
-    a: 'Una web, entre 3 y 4 semanas. El Perfil de Empresa en Google, unos 10 días. Las herramientas a medida dependen del alcance. Los plazos quedan por escrito antes de empezar.',
+    a: 'Una web, entre 3 y 4 semanas. El Perfil de Empresa en Google, unos 10 días. Las plataformas a medida dependen del alcance. Los plazos quedan por escrito antes de empezar.',
   },
   {
     q: '¿Qué es el Perfil de Empresa en Google?',
