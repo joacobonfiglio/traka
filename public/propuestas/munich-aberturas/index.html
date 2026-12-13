@@ -227,11 +227,86 @@ ul{padding:0}
  .stick .btn.ghost{flex:0 0 auto}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style><style>figure.ph{border:0} .hero-ph .hero-img::after{content:"Imagen ilustrativa";position:absolute;bottom:6%;left:12%;font:500 11px/1.4 system-ui;color:white;background:#111a;padding:3px 8px;border-radius:6px;pointer-events:none}</style></head>
+</style><style>figure.ph{border:0} .hero-ph .hero-img::after{content:"Imagen ilustrativa";position:absolute;bottom:6%;left:12%;font:500 11px/1.4 system-ui;color:white;background:#111a;padding:3px 8px;border-radius:6px;pointer-events:none}/* ===== Capa Traka: el argumento alrededor de la maqueta ===== */
+.tk-bar{position:relative;z-index:70;background:#11151B;color:#fff;padding:11px 0;font:500 .82rem/1.35 var(--fb)}
+.tk-bar-in{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.tk-logo{display:inline-flex;align-items:center;gap:9px;font:700 .95rem/1 var(--fd);color:#fff;text-decoration:none}
+.tk-logo i{width:9px;height:9px;border-radius:50%;background:var(--accent);font-style:normal}
+.tk-bar em{font-style:normal;color:#929DAE}
+.tk-sec{background:#11151B;color:#E9ECF1;padding:clamp(54px,7vw,86px) 0}
+.tk-kick{display:inline-flex;align-items:center;gap:9px;font:600 .76rem/1 var(--fb);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
+.tk-kick::before{content:"";width:22px;height:2px;background:var(--accent)}
+.tk-h{font:700 clamp(1.75rem,3.9vw,2.8rem)/1.12 var(--fd);margin:0 0 14px;color:#fff;max-width:20ch}
+.tk-lead{font:400 clamp(1rem,1.5vw,1.1rem)/1.62 var(--fb);color:#AEB7C5;max-width:62ch;margin:0 0 34px}
+.tk-warn{display:flex;gap:11px;align-items:flex-start;background:rgba(242,183,5,.1);border:1px solid rgba(242,183,5,.4);border-radius:13px;padding:13px 16px;margin:0 0 30px;font:400 .88rem/1.5 var(--fb);color:#F3DFA6;max-width:62ch}
+.tk-warn b{color:var(--accent);font-weight:700}
+.ej{border-bottom:2px dashed rgba(242,183,5,.75)}
+.tk-grid{display:grid;gap:15px;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));margin:0;padding:0;list-style:none}
+.tk-card{background:#191F28;border:1px solid #252E3B;border-radius:17px;padding:21px 22px}
+.tk-card .m{display:block;font:700 clamp(1.7rem,3vw,2.15rem)/1 var(--fd);color:#fff;margin:0 0 7px}
+.tk-card h3{margin:0 0 7px;font:600 1rem/1.35 var(--fb);color:#fff}
+.tk-card p{margin:0;font:400 .93rem/1.55 var(--fb);color:#9AA5B4}
+.tk-fix{margin-top:13px;padding-top:13px;border-top:1px solid #252E3B;font:400 .9rem/1.5 var(--fb);color:#8FDFBB}
+.tk-fix b{color:#fff;font-weight:600;display:block;margin-bottom:2px;font-size:.78rem;letter-spacing:.07em;text-transform:uppercase}
+.tk-ba{display:grid;gap:17px;grid-template-columns:1fr 1fr;margin-top:34px}
+.tk-ba figure{margin:0}
+.tk-ba figcaption{font:600 .78rem/1 var(--fb);letter-spacing:.09em;text-transform:uppercase;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.tk-ba .b figcaption{color:#D6836F}.tk-ba .a figcaption{color:#8FDFBB}
+.tk-shot{aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:1px solid #252E3B;background:#191F28}
+.tk-shot img{width:100%;height:100%;object-fit:cover;display:block}
+.tk-slot{width:100%;height:100%;display:grid;place-content:center;gap:7px;text-align:center;padding:20px;border:2px dashed #3A4557;border-radius:14px;color:#7E8899;font:400 .86rem/1.5 var(--fb)}
+.tk-slot strong{color:#AEB7C5;font:600 .95rem/1.3 var(--fb)}
+.tk-hand{background:#11151B;padding:0 0 clamp(40px,6vw,62px)}
+.tk-hand-in{border-top:1px solid #252E3B;padding-top:clamp(40px,6vw,62px);text-align:center}
+.tk-hand .tk-h{max-width:none;margin-inline:auto}
+.tk-hand p{color:#AEB7C5;font:400 1rem/1.6 var(--fb);max-width:54ch;margin:12px auto 0}
+.mk{position:relative;background:var(--bg);box-shadow:0 -1px 0 #252E3B}
+.tk-why li{counter-increment:w}
+.tk-why li .m::before{content:counter(w)}
+.tk-why{counter-reset:w}
+.tk-step{display:grid;grid-template-columns:auto 1fr;gap:15px;align-items:start;padding:17px 0;border-top:1px solid #252E3B}
+.tk-step:first-child{border-top:0}
+.tk-step b{width:29px;height:29px;border-radius:50%;background:var(--accent);color:#11151B;display:grid;place-items:center;font:700 .84rem/1 var(--fd)}
+.tk-step h3{margin:0 0 4px;font:600 1rem/1.35 var(--fb);color:#fff}
+.tk-step p{margin:0;font:400 .93rem/1.55 var(--fb);color:#9AA5B4}
+.tk-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.tk-btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:14px;background:var(--accent);color:#11151B;font:700 1rem/1 var(--fb);text-decoration:none;border:2px solid var(--accent)}
+.tk-btn.gh{background:transparent;color:#fff;border-color:#3A4557}
+.tk-foot{background:#0C0F14;color:#78828F;padding:26px 0;font:400 .85rem/1.6 var(--fb)}
+.tk-foot a{color:#AEB7C5}
+@media(max-width:720px){.tk-ba{grid-template-columns:1fr}}
+.stick{opacity:0;pointer-events:none;transition:opacity .22s ease}body.in-mk .stick{opacity:1;pointer-events:auto}
+.hueco{color:#4A5667!important;letter-spacing:.1em}
+.hueco-t{color:#8C97A8!important;border-bottom:2px dashed #3A4557;padding-bottom:7px;display:inline-block}
+.hueco-p{color:#6B7585!important;font-style:italic}
+</style></head>
 <body class="h-split">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="14" stroke="#2B4C6F" stroke-opacity=".12" stroke-width="5"/></pattern></defs></svg>
 <a class="skip" href="#main">Saltar al contenido</a>
-<header class="top"><div class="wrap top-in"><a class="logo" href="#"><span class="mk" aria-hidden="true"><svg class="motif" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><rect x="40" y="40" width="320" height="320" fill="none" stroke="#2B4C6F" stroke-width="6"/><line x1="200" y1="40" x2="200" y2="360" stroke="#2B4C6F" stroke-width="6"/><line x1="40" y1="200" x2="360" y2="200" stroke="#2B4C6F" stroke-width="3"/><rect x="60" y="60" width="120" height="120" fill="none" stroke="#6FA8C8" stroke-width="2"/></svg></span><span>Múnich Aberturas</span></a>
+
+<div class="tk-bar"><div class="wrap tk-bar-in">
+<a class="tk-logo" href="https://trakadigital.com" target="_blank" rel="noopener"><i></i>Traka</a>
+<em>Propuesta para Múnich Aberturas</em></div></div>
+
+<section class="tk-sec"><div class="wrap">
+<p class="tk-kick">Lo que encontramos</p>
+<h2 class="tk-h">Qu&eacute; pasa hoy en munichaberturas.com</h2>
+<p class="tk-lead">Antes de dibujar nada revisamos tu sitio como lo ve alguien que te busca desde el celular. Esto es lo que medimos, y lo que hicimos con cada cosa.</p>
+<div class="tk-warn"><span>&#9888;</span><p style="margin:0"><b>Falta cargar la auditor&iacute;a.</b> Los cuatro hallazgos est&aacute;n vac&iacute;os a prop&oacute;sito: hay que completarlos con los datos reales de munichaberturas.com antes de enviar esto. La columna &laquo;Qu&eacute; hicimos&raquo; ya es definitiva.</p></div>
+<ul class="tk-grid"><li class="tk-card"><span class="m hueco">&mdash;</span><h3 class="hueco-t">Cu&aacute;nto tarda en abrir en celular</h3><p class="hueco-p">Completar con el dato de la auditor&iacute;a.</p><div class="tk-fix"><b>Qu&eacute; hicimos</b>Home de un solo archivo, im&aacute;genes en WebP y cero plugins.</div></li><li class="tk-card"><span class="m hueco">&mdash;</span><h3 class="hueco-t">D&oacute;nde aparece en Google</h3><p class="hueco-p">Completar con el dato de la auditor&iacute;a.</p><div class="tk-fix"><b>Qu&eacute; hicimos</b>T&iacute;tulo, descripci&oacute;n y datos estructurados escritos sobre la b&uacute;squeda real, con Tandil en el H1.</div></li><li class="tk-card"><span class="m hueco">&mdash;</span><h3 class="hueco-t">Cu&aacute;nto cuesta encontrar el contacto</h3><p class="hueco-p">Completar con el dato de la auditor&iacute;a.</p><div class="tk-fix"><b>Qu&eacute; hicimos</b>Barra fija abajo con &laquo;Cotizar mis aberturas&raquo; y Llamar, visible en toda la p&aacute;gina.</div></li><li class="tk-card"><span class="m hueco">&mdash;</span><h3 class="hueco-t">Qu&eacute; datos trae una consulta hoy</h3><p class="hueco-p">Completar con el dato de la auditor&iacute;a.</p><div class="tk-fix"><b>Qu&eacute; hicimos</b>&laquo;Cotizá con una foto o un plano&raquo; pregunta lo que necesit&aacute;s y arma el mensaje ya escrito.</div></li></ul>
+<div class="tk-ba">
+<figure class="b"><figcaption>&#9679; Hoy</figcaption><div class="tk-shot"><div class="tk-slot"><strong>Captura de munichaberturas.com</strong>Sacar la captura real del sitio actual<br>y guardarla como <code>antes.webp</code></div></div></figure>
+<figure class="a"><figcaption>&#9679; La propuesta</figcaption><div class="tk-shot"><img src="../visuales/f21.webp" alt="Vista de la home propuesta para Múnich Aberturas" loading="lazy" decoding="async"></div></figure>
+</div>
+</div></section>
+
+<section class="tk-hand"><div class="wrap tk-hand-in">
+<p class="tk-kick" style="justify-content:center">Ahora s&iacute;</p>
+<h2 class="tk-h">As&iacute; quedar&iacute;a tu home</h2>
+<p>Lo de abajo no es una imagen: es la p&aacute;gina funcionando. Prob&aacute; el formulario, abr&iacute; las preguntas, mirala desde el celular.</p>
+</div></section>
+
+<div class="mk"><header class="top"><div class="wrap top-in"><a class="logo" href="#"><span class="mk" aria-hidden="true"><svg class="motif" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><rect x="40" y="40" width="320" height="320" fill="none" stroke="#2B4C6F" stroke-width="6"/><line x1="200" y1="40" x2="200" y2="360" stroke="#2B4C6F" stroke-width="6"/><line x1="40" y1="200" x2="360" y2="200" stroke="#2B4C6F" stroke-width="3"/><rect x="60" y="60" width="120" height="120" fill="none" stroke="#6FA8C8" stroke-width="2"/></svg></span><span>Múnich Aberturas</span></a>
 <nav aria-label="Principal"><a href="#cotizar">Cotizar mis aberturas</a><a href="#contacto">Contacto</a></nav></div></header>
 <main id="main">
 <section class="hero"><div class="wrap hero-in"><div class="hero-tx">
@@ -241,7 +316,23 @@ ul{padding:0}
 <section class="sec cot" id="cotizar"><div class="wrap cot-in"><div class="cot-hd"><svg class="motif" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><rect x="40" y="40" width="320" height="320" fill="none" stroke="#2B4C6F" stroke-width="6"/><line x1="200" y1="40" x2="200" y2="360" stroke="#2B4C6F" stroke-width="6"/><line x1="40" y1="200" x2="360" y2="200" stroke="#2B4C6F" stroke-width="3"/><rect x="60" y="60" width="120" height="120" fill="none" stroke="#6FA8C8" stroke-width="2"/></svg><h2>Cotizá con una foto o un plano</h2><p class="intro">Elegí el ambiente y el material. Con medidas, foto o plano alcanza para empezar.</p></div><form class="cot-form card" data-target="mail:munichaberturasonline@gmail.com" data-biz="Múnich Aberturas"><fieldset class="fld" data-lab="Ambiente"><legend>Ambiente</legend><div class="chips"><label class="chip"><input type="radio" name="f0" value="Living"><span>Living</span></label><label class="chip"><input type="radio" name="f0" value="Dormitorio"><span>Dormitorio</span></label><label class="chip"><input type="radio" name="f0" value="Cocina"><span>Cocina</span></label><label class="chip"><input type="radio" name="f0" value="Baño"><span>Baño</span></label><label class="chip"><input type="radio" name="f0" value="Frente / ingreso"><span>Frente / ingreso</span></label><label class="chip"><input type="radio" name="f0" value="Local"><span>Local</span></label></div></fieldset><fieldset class="fld" data-lab="Material"><legend>Material</legend><div class="chips"><label class="chip"><input type="radio" name="f1" value="Aluminio"><span>Aluminio</span></label><label class="chip"><input type="radio" name="f1" value="PVC"><span>PVC</span></label><label class="chip"><input type="radio" name="f1" value="No sé, asesórenme"><span>No sé, asesórenme</span></label></div></fieldset><fieldset class="fld" data-lab="¿Qué tenés?"><legend>¿Qué tenés?</legend><div class="chips"><label class="chip"><input type="radio" name="f2" value="Plano"><span>Plano</span></label><label class="chip"><input type="radio" name="f2" value="Foto del vano"><span>Foto del vano</span></label><label class="chip"><input type="radio" name="f2" value="Medidas"><span>Medidas</span></label><label class="chip"><input type="radio" name="f2" value="Nada todavía"><span>Nada todavía</span></label></div></fieldset><label class="fld" data-lab="Nombre"><span>Nombre</span><input name="f3" type="text" autocomplete="off"></label><label class="fld" data-lab="Localidad"><span>Localidad</span><input name="f4" type="text" autocomplete="off"></label><button class="btn big" type="submit" >Enviar pedido</button><p class="fine" aria-live="polite"></p></form></div></section><section class="sec"><div class="wrap"><h2>Siete líneas de producto</h2><ul class="lin-grid"><li class="card"><h3>Aberturas de aluminio</h3></li><li class="card"><h3>Aberturas de PVC</h3></li><li class="card"><h3>Persianas</h3></li><li class="card"><h3>Puertas de ingreso</h3></li><li class="card"><h3>Puertas interior</h3></li><li class="card"><h3>Portones</h3></li><li class="card"><h3>Cortinas de cristal</h3></li></ul></div></section><section class="sec obras"><div class="wrap"><h2>Proyectos destacados del año</h2><p class="intro">Obras reales de Múnich, ordenadas por ambiente.</p><div class="filters" role="group" aria-label="Filtrar"><button type="button" class="chip-f on" data-f="Todas">Todas</button><button type="button" class="chip-f" data-f="Viviendas">Viviendas</button><button type="button" class="chip-f" data-f="Frentes">Frentes</button><button type="button" class="chip-f" data-f="Interiores">Interiores</button></div><ul class="obra-grid"><li data-c="Viviendas"><figure class="ph " role="img" aria-label="Imagen ilustrativa de obra · Viviendas" style="aspect-ratio:4/4"><img alt="" loading="lazy" decoding="async" src="../visuales/f99.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></figure></li><li data-c="Frentes"><figure class="ph " role="img" aria-label="Imagen ilustrativa de obra · Frentes" style="aspect-ratio:4/3"><img alt="" loading="lazy" decoding="async" src="../visuales/f100.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></figure></li><li data-c="Interiores"><figure class="ph " role="img" aria-label="Imagen ilustrativa de obra · Interiores" style="aspect-ratio:4/3"><img alt="" loading="lazy" decoding="async" src="../visuales/f101.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></figure></li><li data-c="Viviendas"><figure class="ph " role="img" aria-label="Imagen ilustrativa de obra · Viviendas" style="aspect-ratio:4/4"><img alt="" loading="lazy" decoding="async" src="../visuales/f105.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></figure></li><li data-c="Frentes"><figure class="ph " role="img" aria-label="Imagen ilustrativa de obra · Frentes" style="aspect-ratio:4/3"><img alt="" loading="lazy" decoding="async" src="../visuales/f103.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></figure></li><li data-c="Interiores"><figure class="ph " role="img" aria-label="Imagen ilustrativa de obra · Interiores" style="aspect-ratio:4/3"><img alt="" loading="lazy" decoding="async" src="../visuales/f104.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></figure></li></ul></div></section><section class="sec proc"><div class="wrap proc-in"><div><h2>Cómo seguimos</h2><ol class="steps"><li><span class="n">1</span><h3>Mandás foto, plano o medidas</h3><p>Desde el formulario de arriba.</p></li><li><span class="n">2</span><h3>Múnich revisa el pedido</h3><p>Y te escribe con las consultas que falten.</p></li><li><span class="n">3</span><h3>Recibís la cotización</h3><p>Para la línea y el material elegidos.</p></li></ol><svg class="scrubline" viewBox="0 0 600 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10H600" pathLength="1"/></svg></div><ul class="sedes"><li class="card"><h3>Ubicación</h3><p>Colectora Pugliese esq. Gómez, Tandil</p><a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Colectora+Pugliese+esq.+Gómez,+Tandil+Tandil">Cómo llegar →</a></li></ul></div></section><section class="sec faq" id="contacto"><div class="wrap faq-in"><div><h2>Preguntas frecuentes</h2><details class="q"><summary>¿Trabajan aluminio y PVC?</summary><p>Sí, las dos líneas, además de persianas, puertas, portones y cortinas de cristal.</p></details><details class="q"><summary>¿Necesito saber el nombre de la abertura?</summary><p>No. Con una foto del vano o el plano alcanza para empezar.</p></details><details class="q"><summary>¿Dónde están?</summary><p>En Colectora Pugliese esquina Gómez, Tandil.</p></details><details class="q"><summary>¿Cómo los contacto?</summary><p>Por teléfono al 2494 20-7216 o por mail a munichaberturasonline@gmail.com.</p></details></div><aside class="close card"><h2 class="h3">¿Arrancamos?</h2><div class="acts col"><a class="btn" href="#cotizar">Cotizar mis aberturas</a><a class="btn ghost" href="tel:+5492494207216">Llamar</a></div><ul class="cinfo"><li>Colectora Pugliese esq. Gómez, Tandil</li><li><a href="tel:+5492494207216">2494 20-7216</a></li><li><a href="mailto:munichaberturasonline@gmail.com">munichaberturasonline@gmail.com</a></li><li><a href="https://instagram.com/munichaberturasok" target="_blank" rel="noopener">@munichaberturasok</a></li></ul></aside></div></section>
 </main>
 <footer class="foot"><div class="wrap foot-in"><div><strong>Múnich Aberturas</strong><ul class="cinfo"><li>Colectora Pugliese esq. Gómez, Tandil</li><li><a href="tel:+5492494207216">2494 20-7216</a></li><li><a href="mailto:munichaberturasonline@gmail.com">munichaberturasonline@gmail.com</a></li><li><a href="https://instagram.com/munichaberturasok" target="_blank" rel="noopener">@munichaberturasok</a></li></ul></div>
-<a class="sig" href="https://trakadigital.com" target="_blank" rel="noopener">Propuesta de home por Traka · Imágenes ilustrativas generadas con IA</a></div></footer>
+</div></footer>
+</div>
+
+<section class="tk-sec"><div class="wrap">
+<p class="tk-kick">Por qu&eacute; est&aacute; armada as&iacute;</p>
+<h2 class="tk-h">Cada decisi&oacute;n sale de c&oacute;mo te consultan</h2>
+<p class="tk-lead">No es una plantilla con tu logo. Estas son las cuatro decisiones de fondo y el motivo de cada una.</p>
+<div class="tk-why"><div class="tk-step"><b>1</b><div><h3>La home abre directo con &laquo;Cotizá con una foto o un plano&raquo;</h3><p>Sin rodeos: lo primero que ve el visitante es la decisi&oacute;n que vino a tomar, no un carrusel ni un &laquo;qui&eacute;nes somos&raquo;.</p></div></div><div class="tk-step"><b>2</b><div><h3>Tandil aparece en el t&iacute;tulo principal</h3><p>Es la palabra por la que te buscan. Va en el H1, en el title y en los datos estructurados, que es donde Google la lee.</p></div></div><div class="tk-step"><b>3</b><div><h3>Tipograf&iacute;a y motivo propios: Archivo + Public Sans</h3><p>ventana. Fondos claros, para que se lea bien en el celular y a plena luz.</p></div></div><div class="tk-step"><b>4</b><div><h3>Los datos del negocio van tambi&eacute;n en el c&oacute;digo</h3><p>Direcci&oacute;n, tel&eacute;fono, horarios y preguntas quedan en datos estructurados. Es lo que Google y los asistentes de IA leen para citarte.</p></div></div></div>
+<div class="tk-cta">
+<a class="tk-btn" href="https://trakadigital.com" target="_blank" rel="noopener">Hablar con Traka</a>
+<a class="tk-btn gh" href="https://trakadigital.com" target="_blank" rel="noopener">Ver otros trabajos</a>
+</div>
+</div></section>
+
+<footer class="tk-foot"><div class="wrap">
+Propuesta preparada por <a href="https://trakadigital.com" target="_blank" rel="noopener">Traka</a> para Múnich Aberturas. Las im&aacute;genes son ilustrativas, generadas con IA, y se reemplazan por fotos reales.
+</div></footer>
 <div class="stick"><a class="btn" href="#cotizar">Cotizar mis aberturas</a><a class="btn ghost" href="tel:+5492494207216">Llamar</a></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
@@ -293,4 +384,5 @@ window.addEventListener('load',function(){
 });
 })();
 </script>
+<script>(function(){var m=document.querySelector(".mk");if(!m||!window.IntersectionObserver)return;new IntersectionObserver(function(e){document.body.classList.toggle("in-mk",e[0].isIntersecting)},{rootMargin:"-45% 0px -45% 0px"}).observe(m)})();</script>
 </body></html>

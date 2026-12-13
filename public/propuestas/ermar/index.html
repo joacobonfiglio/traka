@@ -227,11 +227,86 @@ ul{padding:0}
  .stick .btn.ghost{flex:0 0 auto}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style><style>figure.ph{border:0} .hero-ph .hero-img::after{content:"Imagen ilustrativa";position:absolute;bottom:6%;left:12%;font:500 11px/1.4 system-ui;color:white;background:#111a;padding:3px 8px;border-radius:6px;pointer-events:none}</style></head>
+</style><style>figure.ph{border:0} .hero-ph .hero-img::after{content:"Imagen ilustrativa";position:absolute;bottom:6%;left:12%;font:500 11px/1.4 system-ui;color:white;background:#111a;padding:3px 8px;border-radius:6px;pointer-events:none}/* ===== Capa Traka: el argumento alrededor de la maqueta ===== */
+.tk-bar{position:relative;z-index:70;background:#11151B;color:#fff;padding:11px 0;font:500 .82rem/1.35 var(--fb)}
+.tk-bar-in{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.tk-logo{display:inline-flex;align-items:center;gap:9px;font:700 .95rem/1 var(--fd);color:#fff;text-decoration:none}
+.tk-logo i{width:9px;height:9px;border-radius:50%;background:var(--accent);font-style:normal}
+.tk-bar em{font-style:normal;color:#929DAE}
+.tk-sec{background:#11151B;color:#E9ECF1;padding:clamp(54px,7vw,86px) 0}
+.tk-kick{display:inline-flex;align-items:center;gap:9px;font:600 .76rem/1 var(--fb);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
+.tk-kick::before{content:"";width:22px;height:2px;background:var(--accent)}
+.tk-h{font:700 clamp(1.75rem,3.9vw,2.8rem)/1.12 var(--fd);margin:0 0 14px;color:#fff;max-width:20ch}
+.tk-lead{font:400 clamp(1rem,1.5vw,1.1rem)/1.62 var(--fb);color:#AEB7C5;max-width:62ch;margin:0 0 34px}
+.tk-warn{display:flex;gap:11px;align-items:flex-start;background:rgba(242,183,5,.1);border:1px solid rgba(242,183,5,.4);border-radius:13px;padding:13px 16px;margin:0 0 30px;font:400 .88rem/1.5 var(--fb);color:#F3DFA6;max-width:62ch}
+.tk-warn b{color:var(--accent);font-weight:700}
+.ej{border-bottom:2px dashed rgba(242,183,5,.75)}
+.tk-grid{display:grid;gap:15px;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));margin:0;padding:0;list-style:none}
+.tk-card{background:#191F28;border:1px solid #252E3B;border-radius:17px;padding:21px 22px}
+.tk-card .m{display:block;font:700 clamp(1.7rem,3vw,2.15rem)/1 var(--fd);color:#fff;margin:0 0 7px}
+.tk-card h3{margin:0 0 7px;font:600 1rem/1.35 var(--fb);color:#fff}
+.tk-card p{margin:0;font:400 .93rem/1.55 var(--fb);color:#9AA5B4}
+.tk-fix{margin-top:13px;padding-top:13px;border-top:1px solid #252E3B;font:400 .9rem/1.5 var(--fb);color:#8FDFBB}
+.tk-fix b{color:#fff;font-weight:600;display:block;margin-bottom:2px;font-size:.78rem;letter-spacing:.07em;text-transform:uppercase}
+.tk-ba{display:grid;gap:17px;grid-template-columns:1fr 1fr;margin-top:34px}
+.tk-ba figure{margin:0}
+.tk-ba figcaption{font:600 .78rem/1 var(--fb);letter-spacing:.09em;text-transform:uppercase;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.tk-ba .b figcaption{color:#D6836F}.tk-ba .a figcaption{color:#8FDFBB}
+.tk-shot{aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:1px solid #252E3B;background:#191F28}
+.tk-shot img{width:100%;height:100%;object-fit:cover;display:block}
+.tk-slot{width:100%;height:100%;display:grid;place-content:center;gap:7px;text-align:center;padding:20px;border:2px dashed #3A4557;border-radius:14px;color:#7E8899;font:400 .86rem/1.5 var(--fb)}
+.tk-slot strong{color:#AEB7C5;font:600 .95rem/1.3 var(--fb)}
+.tk-hand{background:#11151B;padding:0 0 clamp(40px,6vw,62px)}
+.tk-hand-in{border-top:1px solid #252E3B;padding-top:clamp(40px,6vw,62px);text-align:center}
+.tk-hand .tk-h{max-width:none;margin-inline:auto}
+.tk-hand p{color:#AEB7C5;font:400 1rem/1.6 var(--fb);max-width:54ch;margin:12px auto 0}
+.mk{position:relative;background:var(--bg);box-shadow:0 -1px 0 #252E3B}
+.tk-why li{counter-increment:w}
+.tk-why li .m::before{content:counter(w)}
+.tk-why{counter-reset:w}
+.tk-step{display:grid;grid-template-columns:auto 1fr;gap:15px;align-items:start;padding:17px 0;border-top:1px solid #252E3B}
+.tk-step:first-child{border-top:0}
+.tk-step b{width:29px;height:29px;border-radius:50%;background:var(--accent);color:#11151B;display:grid;place-items:center;font:700 .84rem/1 var(--fd)}
+.tk-step h3{margin:0 0 4px;font:600 1rem/1.35 var(--fb);color:#fff}
+.tk-step p{margin:0;font:400 .93rem/1.55 var(--fb);color:#9AA5B4}
+.tk-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.tk-btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:14px;background:var(--accent);color:#11151B;font:700 1rem/1 var(--fb);text-decoration:none;border:2px solid var(--accent)}
+.tk-btn.gh{background:transparent;color:#fff;border-color:#3A4557}
+.tk-foot{background:#0C0F14;color:#78828F;padding:26px 0;font:400 .85rem/1.6 var(--fb)}
+.tk-foot a{color:#AEB7C5}
+@media(max-width:720px){.tk-ba{grid-template-columns:1fr}}
+.stick{opacity:0;pointer-events:none;transition:opacity .22s ease}body.in-mk .stick{opacity:1;pointer-events:auto}
+.hueco{color:#4A5667!important;letter-spacing:.1em}
+.hueco-t{color:#8C97A8!important;border-bottom:2px dashed #3A4557;padding-bottom:7px;display:inline-block}
+.hueco-p{color:#6B7585!important;font-style:italic}
+</style></head>
 <body class="h-stack">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="14" stroke="#3D5A40" stroke-opacity=".12" stroke-width="5"/></pattern></defs></svg>
 <a class="skip" href="#main">Saltar al contenido</a>
-<header class="top"><div class="wrap top-in"><a class="logo" href="#"><span class="mk" aria-hidden="true"><svg class="motif" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><rect x="60" y="80" width="280" height="240" fill="none" stroke="#3D5A40" stroke-width="5"/><path d="M60 320A160 160 0 0 1 200 170" fill="none" stroke="#C77B2B" stroke-width="3" stroke-dasharray="6 6"/><path d="M340 320A160 160 0 0 0 200 170" fill="none" stroke="#C77B2B" stroke-width="3" stroke-dasharray="6 6"/><line x1="200" y1="80" x2="200" y2="320" stroke="#3D5A40" stroke-width="5"/></svg></span><span>Ermar</span></a>
+
+<div class="tk-bar"><div class="wrap tk-bar-in">
+<a class="tk-logo" href="https://trakadigital.com" target="_blank" rel="noopener"><i></i>Traka</a>
+<em>Propuesta para Ermar</em></div></div>
+
+<section class="tk-sec"><div class="wrap">
+<p class="tk-kick">Lo que encontramos</p>
+<h2 class="tk-h">Qu&eacute; pasa hoy en ermar.com.ar</h2>
+<p class="tk-lead">Antes de dibujar nada revisamos tu sitio como lo ve alguien que te busca desde el celular. Esto es lo que medimos, y lo que hicimos con cada cosa.</p>
+<div class="tk-warn"><span>&#9888;</span><p style="margin:0"><b>Falta cargar la auditor&iacute;a.</b> Los cuatro hallazgos est&aacute;n vac&iacute;os a prop&oacute;sito: hay que completarlos con los datos reales de ermar.com.ar antes de enviar esto. La columna &laquo;Qu&eacute; hicimos&raquo; ya es definitiva.</p></div>
+<ul class="tk-grid"><li class="tk-card"><span class="m hueco">&mdash;</span><h3 class="hueco-t">Cu&aacute;nto tarda en abrir en celular</h3><p class="hueco-p">Completar con el dato de la auditor&iacute;a.</p><div class="tk-fix"><b>Qu&eacute; hicimos</b>Home de un solo archivo, im&aacute;genes en WebP y cero plugins.</div></li><li class="tk-card"><span class="m hueco">&mdash;</span><h3 class="hueco-t">D&oacute;nde aparece en Google</h3><p class="hueco-p">Completar con el dato de la auditor&iacute;a.</p><div class="tk-fix"><b>Qu&eacute; hicimos</b>T&iacute;tulo, descripci&oacute;n y datos estructurados escritos sobre la b&uacute;squeda real, con Mar del Plata en el H1.</div></li><li class="tk-card"><span class="m hueco">&mdash;</span><h3 class="hueco-t">Cu&aacute;nto cuesta encontrar el contacto</h3><p class="hueco-p">Completar con el dato de la auditor&iacute;a.</p><div class="tk-fix"><b>Qu&eacute; hicimos</b>Barra fija abajo con &laquo;Cotizar abertura&raquo; y Llamar, visible en toda la p&aacute;gina.</div></li><li class="tk-card"><span class="m hueco">&mdash;</span><h3 class="hueco-t">Qu&eacute; datos trae una consulta hoy</h3><p class="hueco-p">Completar con el dato de la auditor&iacute;a.</p><div class="tk-fix"><b>Qu&eacute; hicimos</b>&laquo;Foto del vano + medidas&raquo; pregunta lo que necesit&aacute;s y arma el mensaje ya escrito.</div></li></ul>
+<div class="tk-ba">
+<figure class="b"><figcaption>&#9679; Hoy</figcaption><div class="tk-shot"><div class="tk-slot"><strong>Captura de ermar.com.ar</strong>Sacar la captura real del sitio actual<br>y guardarla como <code>antes.webp</code></div></div></figure>
+<figure class="a"><figcaption>&#9679; La propuesta</figcaption><div class="tk-shot"><img src="../visuales/f13.webp" alt="Vista de la home propuesta para Ermar" loading="lazy" decoding="async"></div></figure>
+</div>
+</div></section>
+
+<section class="tk-hand"><div class="wrap tk-hand-in">
+<p class="tk-kick" style="justify-content:center">Ahora s&iacute;</p>
+<h2 class="tk-h">As&iacute; quedar&iacute;a tu home</h2>
+<p>Lo de abajo no es una imagen: es la p&aacute;gina funcionando. Prob&aacute; el formulario, abr&iacute; las preguntas, mirala desde el celular.</p>
+</div></section>
+
+<div class="mk"><header class="top"><div class="wrap top-in"><a class="logo" href="#"><span class="mk" aria-hidden="true"><svg class="motif" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><rect x="60" y="80" width="280" height="240" fill="none" stroke="#3D5A40" stroke-width="5"/><path d="M60 320A160 160 0 0 1 200 170" fill="none" stroke="#C77B2B" stroke-width="3" stroke-dasharray="6 6"/><path d="M340 320A160 160 0 0 0 200 170" fill="none" stroke="#C77B2B" stroke-width="3" stroke-dasharray="6 6"/><line x1="200" y1="80" x2="200" y2="320" stroke="#3D5A40" stroke-width="5"/></svg></span><span>Ermar</span></a>
 <nav aria-label="Principal"><a href="#cotizar">Cotizar abertura</a><a href="#contacto">Contacto</a></nav></div></header>
 <main id="main">
 <section class="hero"><div class="wrap hero-in"><div class="hero-tx">
@@ -241,7 +316,23 @@ ul{padding:0}
 <section class="sec"><div class="wrap"><h2>¿Cómo abre?</h2><ul class="ap-grid"><li class="card ap"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="12" width="76" height="76" fill="none" stroke="#3D5A40" stroke-width="4"/><path d="M30 50H70M60 42l10 8-10 8" stroke="#C77B2B" stroke-width="4" fill="none"/></svg><span>Corrediza</span></li><li class="card ap"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="12" width="76" height="76" fill="none" stroke="#3D5A40" stroke-width="4"/><path d="M12 12L88 50 12 88" fill="none" stroke="#C77B2B" stroke-width="3" stroke-dasharray="5 4"/></svg><span>Batiente</span></li><li class="card ap"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="12" width="76" height="76" fill="none" stroke="#3D5A40" stroke-width="4"/><path d="M12 12L88 50 12 88M12 12L50 88 88 12" fill="none" stroke="#C77B2B" stroke-width="2.5" stroke-dasharray="5 4"/></svg><span>Oscilobatiente</span></li><li class="card ap"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="12" width="76" height="76" fill="none" stroke="#3D5A40" stroke-width="4"/><path d="M30 30L70 70M70 30L30 70" stroke="#C77B2B" stroke-width="3"/></svg><span>Paño fijo</span></li><li class="card ap"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="12" width="76" height="76" fill="none" stroke="#3D5A40" stroke-width="4"/><path d="M12 88L50 12 88 88" fill="none" stroke="#C77B2B" stroke-width="3" stroke-dasharray="5 4"/></svg><span>Proyectante</span></li><li class="card ap"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="12" width="76" height="76" fill="none" stroke="#3D5A40" stroke-width="4"/><path d="M12 88A76 76 0 0 1 88 12" fill="none" stroke="#C77B2B" stroke-width="3" stroke-dasharray="5 4"/></svg><span>Puerta</span></li></ul></div></section><section class="sec cot" id="cotizar"><div class="wrap cot-in"><div class="cot-hd"><svg class="motif" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><rect x="60" y="80" width="280" height="240" fill="none" stroke="#3D5A40" stroke-width="5"/><path d="M60 320A160 160 0 0 1 200 170" fill="none" stroke="#C77B2B" stroke-width="3" stroke-dasharray="6 6"/><path d="M340 320A160 160 0 0 0 200 170" fill="none" stroke="#C77B2B" stroke-width="3" stroke-dasharray="6 6"/><line x1="200" y1="80" x2="200" y2="320" stroke="#3D5A40" stroke-width="5"/></svg><h2>Foto del vano + medidas</h2><p class="intro">Ancho y alto en centímetros.</p></div><form class="cot-form card" data-target="mail:info@ermar.com.ar" data-biz="Ermar"><fieldset class="fld" data-lab="Tipo de apertura"><legend>Tipo de apertura</legend><div class="chips"><label class="chip"><input type="radio" name="f0" value="Corrediza"><span>Corrediza</span></label><label class="chip"><input type="radio" name="f0" value="Batiente"><span>Batiente</span></label><label class="chip"><input type="radio" name="f0" value="Oscilobatiente"><span>Oscilobatiente</span></label><label class="chip"><input type="radio" name="f0" value="Paño fijo"><span>Paño fijo</span></label><label class="chip"><input type="radio" name="f0" value="Proyectante"><span>Proyectante</span></label><label class="chip"><input type="radio" name="f0" value="Puerta"><span>Puerta</span></label></div></fieldset><label class="fld" data-lab="Ancho (cm)"><span>Ancho (cm)</span><input name="f1" type="text" autocomplete="off"></label><label class="fld" data-lab="Alto (cm)"><span>Alto (cm)</span><input name="f2" type="text" autocomplete="off"></label><label class="fld" data-lab="Nombre"><span>Nombre</span><input name="f3" type="text" autocomplete="off"></label><button class="btn big" type="submit" >Enviar pedido</button><p class="fine" aria-live="polite"></p></form></div></section><section class="sec faq" id="contacto"><div class="wrap faq-in"><div><h2>Preguntas frecuentes</h2><details class="q"><summary>¿Qué necesito para cotizar?</summary><p>El tipo de apertura y el ancho y alto del vano. Una foto ayuda.</p></details><details class="q"><summary>¿Trabajan en Mar del Plata?</summary><p>Sí.</p></details><details class="q"><summary>¿Cómo los contacto?</summary><p>Por mail a info@ermar.com.ar.</p></details><details class="q"><summary>¿Puedo pedir más de una abertura?</summary><p>Sí, contalo en el pedido.</p></details></div><aside class="close card"><h2 class="h3">¿Arrancamos?</h2><div class="acts col"><a class="btn" href="#cotizar">Cotizar abertura</a></div><ul class="cinfo"><li>Mar del Plata</li><li><a href="mailto:info@ermar.com.ar">info@ermar.com.ar</a></li></ul></aside></div></section>
 </main>
 <footer class="foot"><div class="wrap foot-in"><div><strong>Ermar</strong><ul class="cinfo"><li>Mar del Plata</li><li><a href="mailto:info@ermar.com.ar">info@ermar.com.ar</a></li></ul></div>
-<a class="sig" href="https://trakadigital.com" target="_blank" rel="noopener">Propuesta de home por Traka · Imágenes ilustrativas generadas con IA</a></div></footer>
+</div></footer>
+</div>
+
+<section class="tk-sec"><div class="wrap">
+<p class="tk-kick">Por qu&eacute; est&aacute; armada as&iacute;</p>
+<h2 class="tk-h">Cada decisi&oacute;n sale de c&oacute;mo te consultan</h2>
+<p class="tk-lead">No es una plantilla con tu logo. Estas son las cuatro decisiones de fondo y el motivo de cada una.</p>
+<div class="tk-why"><div class="tk-step"><b>1</b><div><h3>&laquo;Foto del vano + medidas&raquo; va arriba, no en &laquo;Contacto&raquo;</h3><p>Es la decisi&oacute;n que el visitante viene a tomar. Resolverla en la misma home evita el ida y vuelta para saber si la consulta sirve.</p></div></div><div class="tk-step"><b>2</b><div><h3>La home abre segmentando: &laquo;¿Cómo abre?&raquo;</h3><p>Separar temprano ordena las consultas que recib&iacute;s y le ahorra al visitante leer lo que no le toca.</p></div></div><div class="tk-step"><b>3</b><div><h3>Mar del Plata aparece en el t&iacute;tulo principal</h3><p>Es la palabra por la que te buscan. Va en el H1, en el title y en los datos estructurados, que es donde Google la lee.</p></div></div><div class="tk-step"><b>4</b><div><h3>Tipograf&iacute;a y motivo propios: Barlow Condensed + Barlow</h3><p>apertura. Fondos claros, para que se lea bien en el celular y a plena luz.</p></div></div></div>
+<div class="tk-cta">
+<a class="tk-btn" href="https://trakadigital.com" target="_blank" rel="noopener">Hablar con Traka</a>
+<a class="tk-btn gh" href="https://trakadigital.com" target="_blank" rel="noopener">Ver otros trabajos</a>
+</div>
+</div></section>
+
+<footer class="tk-foot"><div class="wrap">
+Propuesta preparada por <a href="https://trakadigital.com" target="_blank" rel="noopener">Traka</a> para Ermar. Las im&aacute;genes son ilustrativas, generadas con IA, y se reemplazan por fotos reales.
+</div></footer>
 <div class="stick"><a class="btn" href="#cotizar">Cotizar abertura</a></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
@@ -293,4 +384,5 @@ window.addEventListener('load',function(){
 });
 })();
 </script>
+<script>(function(){var m=document.querySelector(".mk");if(!m||!window.IntersectionObserver)return;new IntersectionObserver(function(e){document.body.classList.toggle("in-mk",e[0].isIntersecting)},{rootMargin:"-45% 0px -45% 0px"}).observe(m)})();</script>
 </body></html>
