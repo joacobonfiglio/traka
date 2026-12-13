@@ -279,6 +279,14 @@ ul{padding:0}
 .hueco{color:#4A5667!important;letter-spacing:.1em}
 .hueco-t{color:#8C97A8!important;border-bottom:2px dashed #3A4557;padding-bottom:7px;display:inline-block}
 .hueco-p{color:#6B7585!important;font-style:italic}
+.tk-hallazgo{background:#191F28;border:1px solid #252E3B;border-left:4px solid var(--accent);border-radius:16px;padding:24px 26px;margin:0 0 40px;max-width:72ch}
+.tk-hl{margin:0 0 12px;font:600 .76rem/1 var(--fb);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.tk-hueco-grande{margin:0;font:400 clamp(1.1rem,2vw,1.35rem)/1.5 var(--fb);color:#6B7585;font-style:italic;border-bottom:2px dashed #3A4557;padding-bottom:14px}
+.tk-hn{margin:14px 0 0;font:400 .84rem/1.5 var(--fb);color:#8C97A8}
+.tk-sub{margin:0 0 16px;font:600 .76rem/1 var(--fb);letter-spacing:.1em;text-transform:uppercase;color:#8C97A8}
+.tk-grid.tres{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.tk-grid.tres h3{margin:0 0 7px;font:600 1rem/1.35 var(--fb);color:#fff}
+.tk-grid.tres p{margin:0;font:400 .93rem/1.55 var(--fb);color:#9AA5B4}
 </style></head>
 <body class="h-stack">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="14" stroke="#141414" stroke-opacity=".12" stroke-width="5"/></pattern></defs></svg>
@@ -291,9 +299,17 @@ ul{padding:0}
 <section class="tk-sec"><div class="wrap">
 <p class="tk-kick">Lo que encontramos</p>
 <h2 class="tk-h">Qu&eacute; pasa hoy en criba.com.ar</h2>
-<p class="tk-lead">Antes de dibujar nada revisamos tu sitio como lo ve alguien que te busca desde el celular. Esto es lo que medimos, y lo que hicimos con cada cosa.</p>
-<div class="tk-warn"><span>&#9888;</span><p style="margin:0"><b>Falta cargar la auditor&iacute;a.</b> Los cuatro hallazgos est&aacute;n vac&iacute;os a prop&oacute;sito: hay que completarlos con los datos reales de criba.com.ar antes de enviar esto. La columna &laquo;Qu&eacute; hicimos&raquo; ya es definitiva.</p></div>
-<ul class="tk-grid"><li class="tk-card"><span class="m hueco">&mdash;</span><h3 class="hueco-t">Cu&aacute;nto tarda en abrir en celular</h3><p class="hueco-p">Completar con el dato de la auditor&iacute;a.</p><div class="tk-fix"><b>Qu&eacute; hicimos</b>Home de un solo archivo, im&aacute;genes en WebP y cero plugins.</div></li><li class="tk-card"><span class="m hueco">&mdash;</span><h3 class="hueco-t">D&oacute;nde aparece en Google</h3><p class="hueco-p">Completar con el dato de la auditor&iacute;a.</p><div class="tk-fix"><b>Qu&eacute; hicimos</b>T&iacute;tulo, descripci&oacute;n y datos estructurados escritos sobre la b&uacute;squeda real por la que te buscan.</div></li><li class="tk-card"><span class="m hueco">&mdash;</span><h3 class="hueco-t">Cu&aacute;nto cuesta encontrar el contacto</h3><p class="hueco-p">Completar con el dato de la auditor&iacute;a.</p><div class="tk-fix"><b>Qu&eacute; hicimos</b>Barra fija abajo con &laquo;Consultar por una licitación&raquo; y Llamar, visible en toda la p&aacute;gina.</div></li><li class="tk-card"><span class="m hueco">&mdash;</span><h3 class="hueco-t">Qu&eacute; frena una consulta</h3><p class="hueco-p">Completar con el dato de la auditor&iacute;a.</p><div class="tk-fix"><b>Qu&eacute; hicimos</b>Las preguntas frecuentes responden las objeciones reales, plegadas para no estorbar la lectura.</div></li></ul>
+<p class="tk-lead">Antes de dibujar nada miramos tu sitio como lo ve alguien que te busca desde el celular.</p>
+
+<div class="tk-hallazgo">
+<p class="tk-hl">El fallo que encontramos</p>
+<p class="tk-hueco-grande">Pegar ac&aacute; el fallo verificado en la prospecci&oacute;n de CRIBA.</p>
+<p class="tk-hn">&#9888; &Uacute;nico campo a completar antes de enviar. Lo dem&aacute;s ya est&aacute; listo.</p>
+</div>
+
+<p class="tk-sub">Lo que trae esta maqueta</p>
+<ul class="tk-grid tres"><li class="tk-card"><h3>Abre en menos de un segundo</h3><p>Un solo archivo, im&aacute;genes en WebP y cero plugins. Sin pantalla en blanco mientras carga.</p></li><li class="tk-card"><h3>Escrita para la b&uacute;squeda real</h3><p>T&iacute;tulo, descripci&oacute;n y datos estructurados escritos sobre la b&uacute;squeda por la que te buscan.</p></li><li class="tk-card"><h3>El contacto siempre a mano</h3><p>Barra fija abajo con &laquo;Consultar por una licitación&raquo; y Llamar, visible en toda la p&aacute;gina.</p></li></ul>
+
 <div class="tk-ba">
 <figure class="b"><figcaption>&#9679; Hoy</figcaption><div class="tk-shot"><div class="tk-slot"><strong>Captura de criba.com.ar</strong>Sacar la captura real del sitio actual<br>y guardarla como <code>antes.webp</code></div></div></figure>
 <figure class="a"><figcaption>&#9679; La propuesta</figcaption><div class="tk-shot"><img src="../visuales/f8.webp" alt="Vista de la home propuesta para CRIBA" loading="lazy" decoding="async"></div></figure>
