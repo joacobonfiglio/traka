@@ -95,6 +95,36 @@
       "source": "/category/(.*)",
       "destination": "/guias/",
       "permanent": true
+    },
+    {
+      "source": "/contacto",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/contacto/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/desarrollo-de-paginas-webs",
+      "destination": "/servicios/desarrollo-web/",
+      "permanent": true
+    },
+    {
+      "source": "/desarrollo-de-paginas-webs/",
+      "destination": "/servicios/desarrollo-web/",
+      "permanent": true
+    },
+    {
+      "source": "/redes-sociales",
+      "destination": "/servicios/redes-sociales/",
+      "permanent": true
+    },
+    {
+      "source": "/redes-sociales/",
+      "destination": "/servicios/redes-sociales/",
+      "permanent": true
     }
   ],
   "headers": [
