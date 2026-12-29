@@ -12,7 +12,7 @@ import { SITE_URL, site, servicios } from '../../site';
 const values = [
   { t: 'Precio a la vista', d: 'Los precios están publicados. Lo que te decimos al empezar es lo que pagás.', icon: 'ph:tag-bold' },
   { t: 'Plazos por escrito', d: 'Alcance y fechas antes de arrancar, para que sepas qué esperar.', icon: 'ph:calendar-check-bold' },
-  { t: 'Una persona que responde', d: 'Hablás siempre con la misma persona, por WhatsApp.', icon: 'ph:chat-circle-dots-bold' },
+  { t: 'Un contacto directo', d: 'Tenés una persona de referencia durante todo el proyecto, por WhatsApp.', icon: 'ph:chat-circle-dots-bold' },
   { t: 'Consultas, no likes', d: 'Medimos llamadas, mensajes y consultas. Y te mostramos los números.', icon: 'ph:chart-line-up-bold' },
 ];
 const chain = [
@@ -20,7 +20,20 @@ const chain = [
   { t: 'Te elige', d: 'Por tu web, clara y rápida.' },
   { t: 'Te escribe', d: 'Por WhatsApp o llamada.' },
 ];
-// TODO(cliente): foto real del equipo o de la ciudad, y nombre de quien atiende.
+/**
+ * El equipo, sólo con nombre de pila. Sin biografías, años de experiencia ni
+ * títulos: no hay dato confirmado para eso.
+ * TODO(cliente): falta la foto de Joaquín. Hasta que llegue, su tarjeta muestra
+ * la inicial; cargar el .webp en public/equipo/ y poner `foto` acá.
+ */
+const equipo = [
+  { nombre: 'Joaquín', rol: 'Director de proyectos', foto: '', alt: 'Joaquín, director de proyectos de Traka' },
+  { nombre: 'Ana', rol: 'Diseño', foto: '/equipo/ana.webp', alt: 'Ana, diseño en Traka' },
+  { nombre: 'Martina', rol: 'SEO y marketing', foto: '/equipo/martina.webp', alt: 'Martina, SEO y marketing en Traka' },
+  { nombre: 'Matías', rol: 'Ventas', foto: '/equipo/matias.webp', alt: 'Matías, ventas en Traka' },
+  { nombre: 'Juan', rol: 'Ventas', foto: '/equipo/juan.webp', alt: 'Juan, ventas en Traka' },
+];
+
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_URL}/` },
@@ -124,20 +137,29 @@ const jsonLd = [
 
     <div class="s-carbon"><Burn to="papel" /></div>
 
-    <section class="section s-papel on-light" aria-labelledby="quien-title">
+    <section id="equipo" class="section s-papel on-light" aria-labelledby="equipo-title">
       <span class="node" aria-hidden="true"></span>
-      <div class="wrap grid items-center gap-10 lg:grid-cols-[.85fr_1.15fr]">
-        <div class="relative grid aspect-square max-w-sm place-items-center overflow-hidden rounded-[32px] border-2 border-carbon/12 bg-arena" data-reveal>
-          <div class="glow glow--fuego left-1/2 top-1/2 size-[18rem] -translate-x-1/2 -translate-y-1/2" aria-hidden="true"></div>
-          <Icon name="ph:chat-circle-dots-bold" class="relative size-24 text-brasa" aria-hidden="true" />
-        </div>
-        <div>
-          <SectionHead kicker="Quién te atiende" id="quien-title" title="Una persona, por WhatsApp." />
-          <p class="lede mt-6 max-w-xl text-carbon/80">
-            La misma persona te escucha, arma el plan y responde cada mensaje. No hay call center, ni tickets, ni un equipo distinto cada vez.
-          </p>
-          <WaButton message="Hola, vengo de la página Sobre nosotros de Traka y quiero hacer una consulta." label="Hablemos" origin="sobre-nosotros" class="mt-8" />
-        </div>
+      <div class="wrap">
+        <SectionHead
+          kicker="Quién te atiende"
+          id="equipo-title"
+          title="El equipo."
+          lede="Tenés una persona de referencia durante todo el proyecto y un equipo de diseño, SEO y gestión de proyectos detrás. No hay call center ni tickets."
+        />
+        <ul class="equipo mt-12">
+          {equipo.map((m, n) => (
+            <li data-reveal style={`--d:${n * 70}ms`}>
+              {m.foto ? (
+                <img class="equipo__foto" src={m.foto} alt={m.alt} width="480" height="480" sizes="(min-width: 1024px) 200px, 40vw" loading="lazy" decoding="async" />
+              ) : (
+                <p class="equipo__foto equipo__inicial" aria-hidden="true">{m.nombre.charAt(0)}</p>
+              )}
+              <h3 class="mt-4 font-display text-xl font-extrabold">{m.nombre}</h3>
+              <p class="meta mt-1 opacity-75">{m.rol}</p>
+            </li>
+          ))}
+        </ul>
+        <WaButton message="Hola, vengo de la página Sobre nosotros de Traka y quiero hacer una consulta." label="Hablemos" origin="sobre-nosotros" class="mt-12" />
       </div>
     </section>
 
@@ -164,3 +186,12 @@ const jsonLd = [
   </Mecha>
   <FinalCta message="Hola, conocí Traka y quiero empezar." origin="cta-final-sobre-nosotros" />
 </Base>
+
+<style>
+/* Dos por fila en celular, como pide el brief; de ahí para arriba, hasta cinco. */
+.equipo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1.25rem; list-style: none; padding: 0; }
+@media (min-width: 640px) { .equipo { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .equipo { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2rem 1.5rem; } }
+.equipo__foto { display: block; width: 100%; aspect-ratio: 1; height: auto; border-radius: 24px; object-fit: cover; border: 2px solid rgb(27 23 20 / .12); background: var(--color-arena, #ece5d8); }
+.equipo__inicial { display: grid; place-items: center; font-family: var(--font-display, inherit); font-weight: 800; font-size: clamp(2.5rem, 7vw, 4rem); color: rgb(27 23 20 / .35); }
+</style>

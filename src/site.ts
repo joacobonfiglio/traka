@@ -8,7 +8,7 @@ export const site = {
   name: 'Traka',
   tagline: 'Que te encuentren.',
   url: 'https://trakadigital.com',
-  description: 'Webs simples y Perfil de Empresa en Google para comercios y pymes. Precio cerrado, plazos por escrito y una persona que responde por WhatsApp.',
+  description: 'Webs simples y Perfil de Empresa en Google para comercios y pymes. Precio cerrado, plazos por escrito y un contacto directo por WhatsApp.',
 
   // Formato internacional sin "+": 54 9 223 6769943 (Mar del Plata).
   whatsapp: '5492236769943',
@@ -436,6 +436,6 @@ export const faqs = [
   },
   {
     q: '¿Con quién hablo?',
-    a: 'Con una sola persona, por WhatsApp. No hay call centers ni tickets.',
+    a: 'Tenés una persona de referencia durante todo el proyecto, por WhatsApp, y un equipo de diseño, SEO y gestión de proyectos detrás. No hay call centers ni tickets.',
   },
 ] as const;

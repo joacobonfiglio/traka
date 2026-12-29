@@ -2,7 +2,7 @@
   "ciudadNombre": "Necochea",
   "areaServed": "Necochea, Buenos Aires, Argentina",
   "orden": 3,
-  "atencion": "Arrancamos con una videollamada para ver juntos cómo estás hoy, y si hace falta viajamos a Necochea para la reunión inicial. Después todo por WhatsApp, con la misma persona haciendo seguimiento durante todo el proyecto. En horario comercial te contestamos el mismo día, y sabemos que en temporada los tiempos corren distinto.",
+  "atencion": "Arrancamos con una videollamada para ver juntos cómo estás hoy, y si hace falta viajamos a Necochea para la reunión inicial. Después todo por WhatsApp, con una persona de referencia haciendo seguimiento durante todo el proyecto y el equipo detrás. En horario comercial te contestamos el mismo día, y sabemos que en temporada los tiempos corren distinto.",
   "servicios": {
     "desarrollo-web": {
       "title": "Diseño web en Necochea desde $200.000 | Traka",
@@ -24,7 +24,7 @@
         },
         {
           "q": "¿Vienen a Necochea?",
-          "a": "Si el proyecto lo amerita, sí, para la reunión inicial. El resto se trabaja por videollamada y WhatsApp, con una sola persona a cargo del proyecto."
+          "a": "Si el proyecto lo amerita, sí, para la reunión inicial. El resto se trabaja por videollamada y WhatsApp, con una persona de referencia a cargo del proyecto y el equipo detrás."
         }
       ],
       "whatsappMensaje": "Hola, tengo un negocio en Necochea y quiero una página web",
