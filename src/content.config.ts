@@ -47,12 +47,37 @@ const ciudades = defineCollection({
         metaDescription: z.string().max(158, 'La description no puede pasar de 158 caracteres'),
         h1: z.string(),
         bajada: z.string(),
+        /**
+         * Respuesta directa, debajo de la portada: de 40 a 60 palabras con el
+         * servicio, la ciudad, el precio y la forma de trabajo. Distinta en
+         * cada página: es lo primero que lee alguien que llega de una búsqueda.
+         */
+        respuestaDirecta: z.string().default(''),
         /** Bloque 3: dos párrafos propios de la ciudad. */
         contextoLocal: z.array(z.string()).length(2),
+        /** Qué hace cambiar el precio en esta ciudad. Vacío = no se muestra. */
+        precioLocal: z
+          .object({
+            titulo: z.string(),
+            intro: z.string(),
+            factores: z.array(z.object({ t: z.string(), d: z.string() })).min(2),
+            cierre: z.string().default(''),
+            enlace: z.object({ href: z.string(), label: z.string() }).optional(),
+          })
+          .optional(),
         /** Bloque 4: dos de las cuatro situaciones son propias de la ciudad. */
         problemasLocales: z.array(z.object({ t: z.string(), d: z.string() })).length(2),
-        /** Bloque 9: tres preguntas propias de la ciudad. */
-        faqsCiudad: z.array(z.object({ q: z.string(), a: z.string() })).length(3),
+        /** Bloque 9: las preguntas propias de la ciudad. Tres como mínimo. */
+        faqsCiudad: z
+          .array(
+            z.object({
+              q: z.string(),
+              a: z.string(),
+              /** Enlaces que van debajo de la respuesta, cuando la respuesta nombra páginas. */
+              enlaces: z.array(z.object({ href: z.string(), label: z.string() })).default([]),
+            }),
+          )
+          .min(3),
         /**
          * Bloques de texto propios de la ciudad, además de los fijos: prueba local
          * con clientes de ahí, lo que se ve en sus búsquedas, lo que haga falta.
@@ -68,10 +93,25 @@ const ciudades = defineCollection({
               itemsTitulo: z.string().default(''),
               /** Lista con enlaces internos: negocios de la ciudad, casos, proyectos. */
               items: z
-                .array(z.object({ nombre: z.string(), href: z.string(), texto: z.string().default('') }))
+                .array(
+                  z.object({
+                    nombre: z.string(),
+                    href: z.string(),
+                    texto: z.string().default(''),
+                    /** Fuente y fecha, obligatoria cuando el texto trae un número. */
+                    fuente: z.string().default(''),
+                    /** Texto del enlace al caso. Vacío = el enlace va en el nombre. */
+                    enlace: z.string().default(''),
+                  }),
+                )
                 .default([]),
               /** Párrafo de cierre del bloque. */
               cierre: z.string().default(''),
+              /**
+               * Dónde va el bloque. `antes-del-contexto` lo sube justo debajo de
+               * la portada, para la prueba local que conviene ver primero.
+               */
+              posicion: z.enum(['antes-del-contexto', 'despues-del-caso']).default('despues-del-caso'),
             }),
           )
           .default([]),

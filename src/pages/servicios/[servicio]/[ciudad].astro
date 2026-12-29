@@ -62,6 +62,9 @@ const casosDelServicio = (await getCollection('proyectos'))
   .sort((a, b) => a.data.orden - b.data.orden);
 
 const faqsTodas = faqsSinRepetir(d.faqs.slice(0, 3), loc.faqsCiudad);
+// La prueba local va arriba, antes del contexto; el resto, después del caso.
+const bloquesArriba = loc.bloquesLocales.filter((b) => b.posicion === 'antes-del-contexto');
+const bloquesAbajo = loc.bloquesLocales.filter((b) => b.posicion !== 'antes-del-contexto');
 // Mar del Plata tiene su propia landing de identidad de marca, así que ahí se
 // muestran además los enlaces cruzados entre los cuatro servicios de la ciudad.
 const esMdp = ciudad.id === 'mar-del-plata';
@@ -137,6 +140,16 @@ const jsonLd = [
       </div>
     </section>
 
+    {loc.respuestaDirecta && (
+      <section id="respuesta" class="section s-papel on-light pt-0" aria-label={`Qué hacemos en ${nombre}`}>
+        <div class="wrap wrap-narrow">
+          <p class="lede hairline pt-9 text-carbon/85">{loc.respuestaDirecta}</p>
+        </div>
+      </section>
+    )}
+
+    <BloquesLocales bloques={bloquesArriba} prefijo="prueba" />
+
     <!--
       2 · PRUEBA — reseñas de Google y logos de clientes.
       TODO(Traka): todavía no hay reseñas publicadas ni logos cargados. El bloque
@@ -154,6 +167,29 @@ const jsonLd = [
         </div>
       </div>
     </section>
+
+    {loc.precioLocal && (
+      <section id="precio-local" class="section s-arena on-light pt-0" aria-labelledby="pl-title">
+        <span class="node" aria-hidden="true"></span>
+        <div class="wrap wrap-narrow">
+          <SectionHead kicker="Precio" id="pl-title" title={loc.precioLocal.titulo} />
+          <p class="lede mt-8 text-carbon/80">{loc.precioLocal.intro}</p>
+          <ul class="mt-10 grid gap-4">
+            {loc.precioLocal.factores.map((f, n) => (
+              <li class="tilt rounded-[26px] border-2 border-carbon/12 bg-papel p-6 md:p-7" data-reveal style={`--d:${n * 70}ms`}>
+                <h3 class="font-display text-xl font-bold md:text-2xl">{f.t}</h3>
+                <p class="mt-2 opacity-80">{f.d}</p>
+              </li>
+            ))}
+          </ul>
+          {loc.precioLocal.cierre && <p class="lede mt-10 text-carbon/80">{loc.precioLocal.cierre}</p>}
+          {loc.precioLocal.enlace && (
+            <p class="mt-6"><a class="link font-medium" href={loc.precioLocal.enlace.href}>{loc.precioLocal.enlace.label}</a></p>
+          )}
+          <p class="mt-8 text-sm opacity-75">{notaPrecios}</p>
+        </div>
+      </section>
+    )}
 
     <div class="s-arena"><Burn to="carbon" /></div>
 
@@ -234,7 +270,7 @@ const jsonLd = [
 
     <div class="s-mar"><Burn to="arena" /></div>
 
-    <BloquesLocales bloques={loc.bloquesLocales} />
+    <BloquesLocales bloques={bloquesAbajo} />
 
     <!-- 7 · CÓMO TE ATENDEMOS -->
     <section id="atencion" class="section s-arena on-light" aria-labelledby="at-title">
@@ -266,7 +302,14 @@ const jsonLd = [
                 <span>{f.q}</span>
                 <Icon name="ph:plus-bold" class="faq__plus size-6 shrink-0 text-fuego" aria-hidden="true" />
               </summary>
-              <p class="max-w-2xl pb-6 opacity-80">{f.a}</p>
+              <div class="max-w-2xl pb-6">
+                <p class="opacity-80">{f.a}</p>
+                {'enlaces' in f && f.enlaces.length > 0 && (
+                  <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                    {f.enlaces.map((e) => <li><a class="link text-sm" href={e.href}>{e.label}</a></li>)}
+                  </ul>
+                )}
+              </div>
             </details>
           ))}
         </div>
