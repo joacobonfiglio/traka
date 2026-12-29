@@ -67,9 +67,11 @@ export const GET: APIRoute = async () => {
   }
   L.push('');
   L.push('## Proyectos');
-  L.push('Trabajos entregados. No se publican métricas de resultado.');
+  L.push('Trabajos entregados. Los casos con números llevan la fuente y la fecha en su página.');
   for (const pr of proyectos) {
-    L.push(`- ${pr.data.nombre} — ${pr.data.kind}: ${pr.data.negocio!.startsWith('TODO') ? 'descripción pendiente de confirmar' : pr.data.negocio} (${site.url}/proyectos/${pr.id}/)`);
+    // Los casos largos no tienen `negocio`: su primera línea es el arranque del caso.
+    const resumen = pr.data.negocio ?? pr.data.secciones[0]?.parrafos[0] ?? pr.data.descripcion;
+    L.push(`- ${pr.data.nombre} — ${pr.data.kind}: ${resumen?.startsWith('TODO') ? 'descripción pendiente de confirmar' : resumen} (${site.url}/proyectos/${pr.id}/)`);
   }
   L.push('');
   L.push('## Páginas');

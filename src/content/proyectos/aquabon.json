@@ -1,19 +1,100 @@
 {
   "nombre": "Aquabon",
-  "kind": "Página web",
+  "kind": "Caso de éxito",
   "servicio": "web",
   "tone": "chispa",
   "orden": 2,
-  "title": "Aquabon: su página web | Traka",
-  "metaDescription": "La página web que hicimos para Aquabon: pensada para el celular, con los servicios claros y botón de WhatsApp en cada sección.",
-  "h1": "Aquabon",
-  "negocio": "Un lavadero que necesitaba un lugar propio para presentarse. Tenía movimiento por redes y por recomendación, pero nada que mostrara el detalle de los servicios ni que sirviera como referencia cuando alguien lo buscaba por primera vez.",
-  "queHicimos": [
-    "Una web propia, pensada primero para el celular, con los servicios y lo que incluye cada uno.",
-    "Botón de WhatsApp en cada sección, con el mensaje precargado según la parte de la página.",
-    "Estructura y textos escritos con el cliente, sin plantillas ni secciones de relleno.",
-    "Medición de las consultas que entran, para ver qué parte de la página las trae."
+  "descripcion": "Web, Perfil de Empresa en Google, redes y plataforma propia para una lavandería de Mar del Plata.",
+  "title": "Caso Aquabon: web, Google y redes de una lavandería | Traka",
+  "metaDescription": "Cómo ayudamos a Aquabon, lavandería de Mar del Plata, a sumar pedidos de retiro a domicilio con web, Google, redes y una plataforma propia.",
+  "h1": "Aquabon: de lavandería de barrio a recibir pedidos a domicilio todos los días",
+  "resumen": [
+    "Lavandería y tintorería",
+    "Gascón 2189, Mar del Plata",
+    "Web, Perfil de Empresa en Google, redes sociales y plataforma a medida"
   ],
+  "destacados": [
+    {
+      "valor": "Más de 5 consultas, retiros y entregas a domicilio por día",
+      "fuente": "Aquabon, diciembre de 2026."
+    }
+  ],
+  "portada": {
+    "src": "/proyectos/aquabon/home-escritorio.webp",
+    "alt": "Página de inicio de Aquabon, lavandería en Mar del Plata",
+    "width": 1333,
+    "height": 842
+  },
+  "secciones": [
+    {
+      "titulo": "La oportunidad: un rubro que casi no estaba en internet",
+      "parrafos": [
+        "Aquabon tenía más de 10 años de oficio y clientes de siempre. Pero la mayoría de las lavanderías de la zona no trabajaba su presencia digital, y ahí vimos la oportunidad: ser fáciles de encontrar y hacer simple el retiro a domicilio."
+      ]
+    },
+    {
+      "titulo": "Qué hicimos",
+      "items": [
+        {
+          "t": "Una web que explica y convierte",
+          "d": "11 servicios con página propia, páginas por zona, 38 guías y WhatsApp en cada sección. El retiro a domicilio tiene su propia página, con los 11 barrios que cubre."
+        },
+        {
+          "t": "El Perfil de Empresa en Google",
+          "d": "Para aparecer en el mapa cuando alguien busca una lavandería cerca."
+        },
+        {
+          "t": "Las redes sociales",
+          "d": "Contenido propio para mostrar el servicio y recordar que no hace falta moverse de casa."
+        },
+        {
+          "t": "Una plataforma a medida",
+          "d": "Reúne pedidos, clientes, cobros y gastos en un solo panel, para que el crecimiento no se desordene."
+        }
+      ],
+      "imagenes": [
+        {
+          "src": "/proyectos/aquabon/retiro-escritorio.webp",
+          "alt": "Página de retiro y entrega a domicilio de Aquabon",
+          "width": 1333,
+          "height": 842
+        },
+        {
+          "src": "/proyectos/aquabon/retiro-celular.webp",
+          "alt": "Página de retiro a domicilio de Aquabon en el celular",
+          "width": 484,
+          "height": 900
+        }
+      ]
+    },
+    {
+      "titulo": "Qué cambió",
+      "parrafos": [
+        "Hoy Aquabon recibe todos los días más de 5 consultas, retiros y entregas a domicilio, y la demanda sigue creciendo. En 28 días, su web apareció 10.150 veces en los resultados de Google."
+      ],
+      "fuentes": [
+        "Aquabon, diciembre de 2026",
+        "Google Search Console, 12/11 al 9/12/2026"
+      ]
+    },
+    {
+      "titulo": "Lo que sigue",
+      "parrafos": [
+        "El objetivo es que Aquabon sea la lavandería de referencia en Mar del Plata y la zona, también en internet."
+      ]
+    }
+  ],
+  "ctaCaso": {
+    "label": "Quiero algo así para mi negocio",
+    "mensaje": "Hola, vi el caso de Aquabon y quiero hacer algo así en mi negocio."
+  },
+  "relacionados": [
+    { "href": "/servicios/desarrollo-web/mar-del-plata/", "label": "Diseño web en Mar del Plata" },
+    { "href": "/servicios/posicionamiento-seo/mar-del-plata/", "label": "Posicionamiento SEO en Mar del Plata" },
+    { "href": "/servicios/redes-sociales/", "label": "Redes sociales" },
+    { "href": "/servicios/plataformas-a-medida/", "label": "Plataformas a medida" }
+  ],
+  "ocultarEnOtros": ["lavi"],
   "url": "https://www.aquabonlavanderia.com/",
   "captura": {
     "src": "/proyectos/aquabon/escritorio.webp",

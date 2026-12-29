@@ -81,9 +81,12 @@ const ciudades = defineCollection({
   }),
 });
 
+/** Una imagen del sitio: siempre con alt y con medidas, para no mover el layout. */
+const imagen = z.object({ src: z.string(), alt: z.string(), width: z.number(), height: z.number() });
+
 /**
- * Proyectos. Un archivo por trabajo. Sin métricas: la página muestra qué es el
- * negocio y qué se construyó, no resultados con números.
+ * Proyectos. Un archivo por trabajo. Los casos largos pueden llevar números,
+ * y cada uno va con su fuente y su fecha: el schema no deja publicar uno sin ella.
  */
 const proyectos = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/content/proyectos' }),
@@ -122,9 +125,47 @@ const proyectos = defineCollection({
       captura: z.object({ src: z.string(), alt: z.string(), width: z.number(), height: z.number(), caption: z.string() }).optional(),
       /** Cita del cliente. Vacía = no se muestra el bloque. */
       cita: z.object({ texto: z.string(), autor: z.string() }).optional(),
+
+      /* ---- Caso largo. Un proyecto sin estos campos muestra la página corta. ---- */
+
+      /** Resumen destacado: rubro, dirección y qué se hizo, uno por dato. */
+      resumen: z.array(z.string()).default([]),
+      /**
+       * Los números del caso, en grande. `fuente` es obligatoria: un dato sin
+       * fuente y sin fecha no se publica.
+       */
+      destacados: z.array(z.object({ valor: z.string(), fuente: z.string() })).default([]),
+      /** Portada del caso. Cuando está, reemplaza a la tarjeta en la cabecera. */
+      portada: imagen.optional(),
+      /** Las secciones del caso, en orden. Cada una es un H2 de la página. */
+      secciones: z
+        .array(
+          z.object({
+            titulo: z.string(),
+            parrafos: z.array(z.string()).default([]),
+            /** Sub-bloques con H3. */
+            items: z.array(z.object({ t: z.string(), d: z.string() })).default([]),
+            /** Fuente y fecha de los números del bloque. */
+            fuentes: z.array(z.string()).default([]),
+            imagenes: z.array(imagen).default([]),
+          }),
+        )
+        .default([]),
+      /** CTA propio del caso, con su mensaje de WhatsApp. */
+      ctaCaso: z.object({ label: z.string(), mensaje: z.string() }).optional(),
+      /** Servicios relacionados, al pie del caso. */
+      relacionados: z.array(z.object({ href: z.string(), label: z.string() })).default([]),
+      /**
+       * Proyectos que no se listan en "Otros proyectos" de este caso. Sirve
+       * cuando nombrar otro trabajo en esta página confundiría al lector.
+       */
+      ocultarEnOtros: z.array(z.string()).default([]),
     })
-    .refine((p) => !p.caso || (p.title && p.metaDescription && p.h1 && p.negocio && p.queHicimos), {
-      message: 'Un proyecto con página de caso necesita title, metaDescription, h1, negocio y queHicimos',
+    .refine((p) => !p.caso || (p.title && p.metaDescription && p.h1 && (p.secciones.length > 0 || (p.negocio && p.queHicimos))), {
+      message: 'Un proyecto con página de caso necesita title, metaDescription, h1 y, o bien secciones, o bien negocio y queHicimos',
+    })
+    .refine((p) => p.destacados.every((d) => d.fuente.trim().length > 0), {
+      message: 'Cada dato destacado tiene que llevar su fuente',
     })
     .refine((p) => p.caso || p.sitio, {
       message: 'Un proyecto sin página de caso necesita `sitio`: es el único lugar al que puede llevar la tarjeta',

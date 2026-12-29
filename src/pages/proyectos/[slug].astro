@@ -1,7 +1,13 @@
 ---
 /**
- * Página de un proyecto. Sin métricas: muestra qué es el negocio y qué se
- * construyó. El bloque de cita sólo aparece si hay una cargada.
+ * Página de un proyecto. Hay dos formas, según lo que traiga el .json:
+ *
+ * - Caso largo (`secciones`): resumen destacado, los números con su fuente y
+ *   un H2 por sección, con sus H3 y sus imágenes.
+ * - Caso corto (`negocio` + `queHicimos`): la ficha de siempre.
+ *
+ * Ningún número se escribe en la plantilla: salen de `destacados` y de las
+ * `fuentes` de cada sección, que el schema obliga a completar.
  */
 import { Icon } from 'astro-icon/components';
 import { getCollection } from 'astro:content';
@@ -12,6 +18,7 @@ import Chispa from '../../components/Chispa.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import CaseCard from '../../components/CaseCard.astro';
 import FinalCta from '../../components/FinalCta.astro';
+import WaButton from '../../components/WaButton.astro';
 import { SITE_URL, servicios } from '../../site';
 import { destinoProyecto } from '../../proyectos';
 
@@ -27,7 +34,19 @@ const { p } = Astro.props;
 const d = p.data;
 const svc = servicios.find((s) => s.id === d.servicio);
 const path = `/proyectos/${p.id}/`;
-const otros = (await getCollection('proyectos')).filter((o) => o.id !== p.id).sort((a, b) => a.data.orden - b.data.orden);
+const otros = (await getCollection('proyectos'))
+  .filter((o) => o.id !== p.id && !d.ocultarEnOtros.includes(o.id))
+  .sort((a, b) => a.data.orden - b.data.orden);
+
+/** Caso largo: el que trae secciones propias. */
+const esCasoLargo = d.secciones.length > 0;
+
+/**
+ * srcset de una captura. Las imágenes de 640 px o menos se publican en un solo
+ * tamaño y no tienen variante `-640`: ofrecerla sería un 404.
+ */
+const srcsetDe = (img: { src: string; width: number }) =>
+  img.width > 640 ? `${img.src.replace('.webp', '-640.webp')} 640w, ${img.src} ${img.width}w` : undefined;
 
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -60,31 +79,110 @@ const jsonLd = [
           </nav>
           <p class="label flex items-center gap-2.5"><span class="pulse-dot" aria-hidden="true"></span>{d.kind}</p>
           <h1 id="pr-title" class="h-xl mt-5">{d.h1}</h1>
-          <p class="lede mt-7 max-w-xl text-carbon/80">{d.negocio}</p>
+          {d.negocio && <p class="lede mt-7 max-w-xl text-carbon/80">{d.negocio}</p>}
+
+          {d.resumen.length > 0 && (
+            <ul class="meta mt-7 flex flex-wrap items-center gap-x-3 gap-y-2">
+              {d.resumen.map((r, i) => (
+                <>
+                  {i > 0 && <li aria-hidden="true" class="opacity-40">·</li>}
+                  <li>{r}</li>
+                </>
+              ))}
+            </ul>
+          )}
+
+          {d.destacados.length > 0 && (
+            <div class="hairline mt-9 space-y-7 pt-7">
+              {d.destacados.map((dato) => (
+                <figure>
+                  <p class="font-display text-3xl font-extrabold leading-tight text-brasa md:text-4xl">{dato.valor}</p>
+                  <figcaption class="meta mt-2 opacity-75">Fuente: {dato.fuente}</figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
+
           {d.url && <p class="mt-7"><a class="link" href={d.url} rel="noopener">Ver el sitio publicado</a></p>}
           {d.sitio && <p class="mt-7"><a class="link" href={d.sitio}>Ver la página del proyecto</a></p>}
         </div>
-        <CaseCard name={d.nombre} kind={d.kind} tone={d.tone} servicio={d.servicio} captura={d.captura} nameAs="p" eager={true} />
+
+        {d.portada ? (
+          <figure class="caso-shot">
+            <img src={d.portada.src} srcset={srcsetDe(d.portada)} sizes="(min-width: 1024px) 520px, 90vw" alt={d.portada.alt} width={d.portada.width} height={d.portada.height} loading="eager" decoding="async" />
+          </figure>
+        ) : (
+          <CaseCard name={d.nombre} kind={d.kind} tone={d.tone} servicio={d.servicio} captura={d.captura} nameAs="p" eager={true} />
+        )}
       </div>
     </section>
 
     <div class="s-papel"><Burn to="carbon" /></div>
 
-    <!-- Qué hicimos -->
-    <section class="section s-carbon" aria-labelledby="qh-title">
-      <span class="node" aria-hidden="true"></span>
-      <div class="wrap wrap-narrow">
-        <SectionHead kicker="Qué hicimos" id="qh-title" title="Lo que construimos." />
-        <ul class="mt-10 space-y-5">
-          {(d.queHicimos ?? []).map((linea) => (
-            <li class="flex gap-4">
-              <Chispa class="mt-1.5 size-6 shrink-0 text-fuego" stroke={50} />
-              <p class="opacity-85">{linea}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+    {esCasoLargo ? (
+      <section class="section s-carbon" aria-label="El caso, paso por paso">
+        <span class="node" aria-hidden="true"></span>
+        <div class="wrap wrap-narrow">
+          <div class="space-y-16">
+            {d.secciones.map((sec, n) => (
+              <section aria-labelledby={`sec-${n}`}>
+                <h2 id={`sec-${n}`} class="h-lg">{sec.titulo}</h2>
+                {sec.parrafos.map((t) => <p class="lede mt-6 opacity-85">{t}</p>)}
+
+                {sec.items.length > 0 && (
+                  <ul class="mt-10 space-y-7">
+                    {sec.items.map((i) => (
+                      <li class="flex gap-4">
+                        <Chispa class="mt-1.5 size-6 shrink-0 text-fuego" stroke={50} />
+                        <div>
+                          <h3 class="font-display text-xl font-bold md:text-2xl">{i.t}</h3>
+                          <p class="mt-2 opacity-85">{i.d}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {sec.imagenes.length > 0 && (
+                  <div class:list={['mt-10 grid gap-6', sec.imagenes.length > 1 && 'sm:grid-cols-[1.6fr_.8fr] sm:items-start']}>
+                    {sec.imagenes.map((img) => (
+                      <figure class="caso-shot">
+                        <img src={img.src} srcset={srcsetDe(img)} sizes="(min-width: 640px) 45vw, 90vw" alt={img.alt} width={img.width} height={img.height} loading="lazy" decoding="async" />
+                      </figure>
+                    ))}
+                  </div>
+                )}
+
+                {sec.fuentes.length > 0 && (
+                  <p class="meta mt-6 opacity-75">Fuentes: {sec.fuentes.join('; ')}</p>
+                )}
+              </section>
+            ))}
+          </div>
+
+          {d.ctaCaso && (
+            <div class="hairline mt-16 pt-10">
+              <WaButton message={d.ctaCaso.mensaje} label={d.ctaCaso.label} origin="caso" campaign={`caso-${p.id}`} variant="fuego" size="lg" />
+            </div>
+          )}
+        </div>
+      </section>
+    ) : (
+      <section class="section s-carbon" aria-labelledby="qh-title">
+        <span class="node" aria-hidden="true"></span>
+        <div class="wrap wrap-narrow">
+          <SectionHead kicker="Qué hicimos" id="qh-title" title="Lo que construimos." />
+          <ul class="mt-10 space-y-5">
+            {(d.queHicimos ?? []).map((linea) => (
+              <li class="flex gap-4">
+                <Chispa class="mt-1.5 size-6 shrink-0 text-fuego" stroke={50} />
+                <p class="opacity-85">{linea}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
 
     <div class="s-carbon"><Burn to="arena" /></div>
 
@@ -101,8 +199,20 @@ const jsonLd = [
       </section>
     )}
 
+    {d.relacionados.length > 0 && (
+      <section class="section s-arena on-light" aria-labelledby="rel-title">
+        <span class="node" aria-hidden="true"></span>
+        <div class="wrap">
+          <h2 id="rel-title" class="font-display text-2xl font-extrabold">Servicios relacionados</h2>
+          <ul class="mt-6 flex flex-wrap gap-3">
+            {d.relacionados.map((r) => <li><a class="btn btn-ghost" href={r.href}>{r.label}</a></li>)}
+          </ul>
+        </div>
+      </section>
+    )}
+
     <!-- Servicio usado -->
-    {svc?.page && (
+    {!esCasoLargo && svc?.page && (
       <section class="section s-arena on-light" aria-labelledby="svc-title">
         <span class="node" aria-hidden="true"></span>
         <div class="wrap">
@@ -130,5 +240,10 @@ const jsonLd = [
     <div class="s-arena"><Burn to="fuego" /></div>
   </Mecha>
 
-  <FinalCta message={`Hola, vi el proyecto de ${d.nombre} en la web y quiero una consulta.`} origin="cta-final" />
+  <FinalCta message={d.ctaCaso?.mensaje ?? `Hola, vi el proyecto de ${d.nombre} en la web y quiero una consulta.`} origin="cta-final" />
 </Base>
+
+<style>
+.caso-shot { overflow: hidden; border: 1px solid rgb(27 23 20 / .18); border-radius: 14px; background: #faf8f4; box-shadow: 0 12px 32px rgb(27 23 20 / .08); }
+.caso-shot img { display: block; width: 100%; height: auto; }
+</style>
