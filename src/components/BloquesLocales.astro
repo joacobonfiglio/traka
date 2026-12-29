@@ -12,6 +12,8 @@ interface Bloque {
   parrafos: readonly string[];
   itemsTitulo: string;
   items: readonly { nombre: string; href: string; texto: string; fuente: string; enlace: string }[];
+  fuentes: readonly string[];
+  enlace?: { href: string; label: string };
   cierre: string;
 }
 interface Props {
@@ -55,7 +57,9 @@ const { bloques, prefijo = 'local' } = Astro.props;
           </ul>
         </>
       )}
+      {b.fuentes.length > 0 && <p class="meta mt-6 opacity-70">Fuente: {b.fuentes.join('; ')}</p>}
       {b.cierre && <p class="lede mt-10 text-carbon/80">{b.cierre}</p>}
+      {b.enlace && <p class="mt-6"><a class="link font-medium" href={b.enlace.href}>{b.enlace.label}</a></p>}
     </div>
   </section>
 ))}

@@ -148,6 +148,28 @@ const jsonLd = [
       </section>
     )}
 
+    {loc.etapas && (
+      <section id="etapas" class="section s-papel on-light pt-0" aria-labelledby="et-title">
+        <span class="node" aria-hidden="true"></span>
+        <div class="wrap wrap-narrow">
+          <SectionHead kicker="Cómo funciona" id="et-title" title={loc.etapas.titulo} />
+          <div class="tabla-etapas mt-10">
+            <table>
+              <thead>
+                <tr><th scope="col">Etapa</th><th scope="col">Qué hacemos</th></tr>
+              </thead>
+              <tbody>
+                {loc.etapas.filas.map((f) => (
+                  <tr><th scope="row">{f.cuando}</th><td>{f.que}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {loc.etapas.nota && <p class="lede mt-8 text-carbon/80">{loc.etapas.nota}</p>}
+        </div>
+      </section>
+    )}
+
     <BloquesLocales bloques={bloquesArriba} prefijo="prueba" />
 
     <!--
@@ -346,3 +368,18 @@ const jsonLd = [
 
   <FinalCta message={loc.whatsappMensaje} origin="cta-final" />
 </Base>
+
+<style>
+/* La tabla de etapas: en celular las celdas se apilan y la fila queda como una tarjeta. */
+.tabla-etapas table { width: 100%; border-collapse: collapse; text-align: left; }
+.tabla-etapas th, .tabla-etapas td { padding: 1rem 0; vertical-align: top; border-bottom: 1px solid rgb(27 23 20 / .15); }
+.tabla-etapas thead th { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+.tabla-etapas tbody th { font-weight: 700; padding-right: 1.5rem; width: 34%; }
+@media (max-width: 639px) {
+  .tabla-etapas thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tabla-etapas tr { display: block; border-bottom: 1px solid rgb(27 23 20 / .15); padding: 1rem 0; }
+  .tabla-etapas th, .tabla-etapas td { display: block; width: auto; padding: 0; border: 0; }
+  .tabla-etapas tbody th { width: auto; padding-right: 0; }
+  .tabla-etapas tbody td { margin-top: .4rem; opacity: .85; }
+}
+</style>

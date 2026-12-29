@@ -149,6 +149,14 @@
         {
           "q": "¿Conviene arrancar antes de la temporada?",
           "a": "Sí. Si querés que el trabajo esté funcionando para enero, lo ideal es arrancar con varios meses de anticipación: Google tarda en acomodar los cambios y la temporada no espera."
+        },
+        {
+          "q": "¿Conviene SEO o publicidad en Google?",
+          "a": "La publicidad te muestra mientras pagás. El SEO tarda más, pero construye una presencia que no depende de cada clic. Si necesitás consultas ya, conviene tenerlo en cuenta al planificar."
+        },
+        {
+          "q": "¿También sirve para aparecer en las respuestas de la IA?",
+          "a": "Ayuda: datos claros, páginas que responden preguntas y un perfil coherente son la base para que te mencionen. Tampoco ahí se puede garantizar."
         }
       ],
       "whatsappMensaje": "Hola, tengo un negocio en Mar del Plata y quiero trabajar el posicionamiento en Google",
@@ -163,6 +171,24 @@
         }
       ],
       "bloquesLocales": [
+        {
+          "kicker": "Un ejemplo",
+          "titulo": "Un ejemplo de Mar del Plata",
+          "parrafos": [
+            "Aquabon, una lavandería de la ciudad, apareció 10.150 veces en Google en 28 días. En «lavandería mar del plata» tuvo una posición media de 7,6."
+          ],
+          "itemsTitulo": "",
+          "items": [],
+          "fuentes": [
+            "Google Search Console, 12/11 al 9/12/2026"
+          ],
+          "enlace": {
+            "href": "/proyectos/aquabon/",
+            "label": "Ver el caso de Aquabon"
+          },
+          "cierre": "",
+          "posicion": "antes-del-contexto"
+        },
         {
           "kicker": "Búsquedas locales",
           "titulo": "Lo que vemos en las búsquedas de Mar del Plata",
@@ -184,7 +210,26 @@
           ],
           "cierre": ""
         }
-      ]
+      ],
+      "respuestaDirecta": "El SEO en Mar del Plata se juega en dos lugares: el mapa y los resultados web. En Traka trabajamos los dos, desde $150.000: ordenamos tu Perfil de Empresa en Google, mejoramos tu web y creamos el contenido que responde lo que busca tu cliente.",
+      "etapas": {
+        "titulo": "Qué hacemos y cuándo.",
+        "filas": [
+          {
+            "cuando": "Primer mes",
+            "que": "Revisamos cómo aparecés hoy, corregimos la web y completamos el Perfil de Empresa"
+          },
+          {
+            "cuando": "Segundo y tercer mes",
+            "que": "Páginas por servicio y zona, contenido y plan de reseñas"
+          },
+          {
+            "cuando": "Desde el cuarto mes",
+            "que": "Reforzamos lo que empieza a aparecer y ajustamos con datos"
+          }
+        ],
+        "nota": "No prometemos un puesto. Te mostramos cada mes qué se movió."
+      }
     },
     "plataformas-a-medida": {
       "title": "Plataformas a medida en Mar del Plata | Traka",

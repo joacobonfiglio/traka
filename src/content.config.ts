@@ -55,6 +55,15 @@ const ciudades = defineCollection({
         respuestaDirecta: z.string().default(''),
         /** Bloque 3: dos párrafos propios de la ciudad. */
         contextoLocal: z.array(z.string()).length(2),
+        /** Qué hacemos y cuándo, por etapas. Vacío = no se muestra. */
+        etapas: z
+          .object({
+            titulo: z.string(),
+            filas: z.array(z.object({ cuando: z.string(), que: z.string() })).min(2),
+            /** Línea debajo de la tabla, para lo que la tabla no puede prometer. */
+            nota: z.string().default(''),
+          })
+          .optional(),
         /** Qué hace cambiar el precio en esta ciudad. Vacío = no se muestra. */
         precioLocal: z
           .object({
@@ -105,6 +114,10 @@ const ciudades = defineCollection({
                   }),
                 )
                 .default([]),
+              /** Fuente y fecha de los números del bloque. */
+              fuentes: z.array(z.string()).default([]),
+              /** Enlace al pie del bloque. */
+              enlace: z.object({ href: z.string(), label: z.string() }).optional(),
               /** Párrafo de cierre del bloque. */
               cierre: z.string().default(''),
               /**
