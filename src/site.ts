@@ -470,6 +470,19 @@ export const pasos = [
 
 /* ----------------------------------------------------------------- proceso */
 
+/**
+ * El trabajo que mostramos en las ciudades donde todavía no tenemos un caso
+ * propio. Se nombra de dónde es el cliente para no dar a entender que el caso
+ * es de la ciudad que se está viendo. Los números llevan su fuente y su fecha.
+ */
+export const casoMdp = {
+  texto:
+    'Lo hicimos para un negocio de Mar del Plata: Aquabon, una lavandería de barrio. ' +
+    'Después de ordenar su web y su Perfil de Empresa, apareció 10.150 veces en Google en 28 días.',
+  fuente: 'Google Search Console, 12/11 al 9/12/2026.',
+  enlace: { href: '/proyectos/aquabon/', label: 'Ver el caso de Aquabon' },
+} as const;
+
 export const steps = [
   { t: 'Escuchamos', d: 'Nos contás cómo funciona tu negocio y qué querés que pase.' },
   { t: 'Plan a medida', d: 'Te pasamos alcance, plazo y precio cerrado, por escrito.' },

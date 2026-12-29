@@ -23,7 +23,7 @@ import Process from '../../../components/Process.astro';
 import FinalCta from '../../../components/FinalCta.astro';
 import BloquesLocales from '../../../components/BloquesLocales.astro';
 import OtrosServiciosMdp from '../../../components/OtrosServiciosMdp.astro';
-import { SITE_URL, notaPrecios, mensajeAnalisisGratis, servicioPorSlug, serviciosConCiudad, faqsSinRepetir } from '../../../site';
+import { SITE_URL, notaPrecios, mensajeAnalisisGratis, servicioPorSlug, serviciosConCiudad, faqsSinRepetir, casoMdp, steps } from '../../../site';
 
 export async function getStaticPaths() {
   const ciudades = await getCollection('ciudades');
@@ -68,6 +68,17 @@ const bloquesAbajo = loc.bloquesLocales.filter((b) => b.posicion !== 'antes-del-
 // Mar del Plata tiene su propia landing de identidad de marca, así que ahí se
 // muestran además los enlaces cruzados entre los cuatro servicios de la ciudad.
 const esMdp = ciudad.id === 'mar-del-plata';
+/**
+ * En las ciudades sin landing propia de cada servicio, lo que se repite entre
+ * páginas (qué incluye, el proceso) va resumido y con enlace a la página
+ * general: así pesa más el texto propio de la ciudad que el compartido.
+ * Sólo en web y SEO, que son las dos páginas por ciudad que se trabajaron.
+ */
+const resumida = !esMdp && (slug === 'desarrollo-web' || slug === 'posicionamiento-seo');
+const incluyeVisible = resumida ? d.incluye.slice(0, 3) : d.incluye;
+// Las páginas por rubro que le sirven a esta ciudad, menos la del servicio que
+// se está viendo, para que la página no se enlace a sí misma.
+const enlacesRubro = resumida ? ciudad.data.enlacesRubro.filter((e) => e.href !== svc.page) : [];
 const precioNumero = svc.price.match(/[\d.]+/)?.[0]?.replace(/\./g, '');
 
 const jsonLd = [
@@ -190,6 +201,22 @@ const jsonLd = [
       </div>
     </section>
 
+    {enlacesRubro.length > 0 && (
+      <section id="rubros" class="section s-arena on-light pt-0" aria-labelledby="ru-title">
+        <div class="wrap wrap-narrow">
+          <h2 id="ru-title" class="text-2xl md:text-3xl">Negocios como los de acá</h2>
+          <ul class="mt-6 grid gap-4">
+            {enlacesRubro.map((e) => (
+              <li>
+                <a class="link" href={e.href}>{e.label}</a>
+                {e.texto && <span class="opacity-80"> — {e.texto}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
     {loc.precioLocal && (
       <section id="precio-local" class="section s-arena on-light pt-0" aria-labelledby="pl-title">
         <span class="node" aria-hidden="true"></span>
@@ -247,7 +274,7 @@ const jsonLd = [
           lede={`Es lo mismo que en el resto del país: no cobramos ni entregamos distinto por estar en ${nombre}.`}
         />
         <ul class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {d.incluye.map((i, n) => (
+          {incluyeVisible.map((i, n) => (
             <li class="tilt rounded-[26px] border-2 border-carbon/12 bg-papel p-7" data-reveal style={`--d:${n * 70}ms`}>
               <Icon name={i.icon} class="size-9 text-brasa" aria-hidden="true" />
               <h3 class="mt-5 text-xl md:text-2xl">{i.t}</h3>
@@ -255,6 +282,9 @@ const jsonLd = [
             </li>
           ))}
         </ul>
+        {resumida && (
+          <p class="mt-10"><a class="link" href={svc.page}>Ver todo lo que incluye {svc.name.toLowerCase()}</a></p>
+        )}
         <p class="mt-10 text-sm opacity-75">{notaPrecios}</p>
       </div>
     </section>
@@ -269,12 +299,16 @@ const jsonLd = [
               kicker="Un trabajo nuestro"
               id="caso-title"
               title="Así se ve lo que entregamos."
-              lede="Lo que construimos para otros negocios, visto como lo ve su cliente."
+              lede={resumida ? casoMdp.texto : 'Lo que construimos para otros negocios, visto como lo ve su cliente.'}
             />
             <div class="snap-row snap-row--cases mt-12" data-scrollx tabindex="0" role="group" aria-label="Trabajos nuestros, deslizá para ver más">
               {casosDelServicio.map((c) => <a href={`/proyectos/${c.id}/`} class="block"><CaseCard name={c.data.nombre} kind={c.data.kind} tone={c.data.tone} servicio={c.data.servicio} captura={c.data.captura} /></a>)}
             </div>
-            <p class="mt-10"><a class="link" href="/proyectos/">Ver todos los proyectos</a></p>
+            {resumida && <p class="mt-8 text-sm opacity-75">Fuente: {casoMdp.fuente}</p>}
+            <p class="mt-10 flex flex-wrap gap-x-8 gap-y-3">
+              {resumida && <a class="link" href={casoMdp.enlace.href}>{casoMdp.enlace.label}</a>}
+              <a class="link" href="/proyectos/">Ver todos los proyectos</a>
+            </p>
           </>
         ) : (
           <>
@@ -282,9 +316,13 @@ const jsonLd = [
               kicker="Nuestros trabajos"
               id="caso-title"
               title="Mirá lo que venimos construyendo."
-              lede="Páginas y plataformas que hicimos para otros negocios."
+              lede={resumida ? casoMdp.texto : 'Páginas y plataformas que hicimos para otros negocios.'}
             />
-            <p class="mt-8"><a class="link" href="/proyectos/">Ver todos los proyectos</a></p>
+            {resumida && <p class="mt-8 text-sm opacity-75">Fuente: {casoMdp.fuente}</p>}
+            <p class="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+              {resumida && <a class="link" href={casoMdp.enlace.href}>{casoMdp.enlace.label}</a>}
+              <a class="link" href="/proyectos/">Ver todos los proyectos</a>
+            </p>
           </>
         )}
       </div>
@@ -308,7 +346,21 @@ const jsonLd = [
       <span class="node" aria-hidden="true"></span>
       <div class="wrap">
         <SectionHead kicker="Cómo funciona" id="proc-title" title="De la charla a la entrega, en cuatro pasos." />
-        <div class="mt-12"><Process /></div>
+        {resumida ? (
+          <>
+            <ol class="mt-10 flex flex-wrap gap-x-8 gap-y-3">
+              {steps.map((paso, n) => (
+                <li class="flex items-baseline gap-2">
+                  <span class="text-sm font-bold text-brasa">0{n + 1}</span>
+                  <strong class="text-lg">{paso.t}</strong>
+                </li>
+              ))}
+            </ol>
+            <p class="mt-10"><a class="link" href={svc.page}>Ver el proceso completo</a></p>
+          </>
+        ) : (
+          <div class="mt-12"><Process /></div>
+        )}
       </div>
     </section>
 

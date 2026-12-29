@@ -39,6 +39,14 @@ const ciudades = defineCollection({
     orden: z.number(),
     /** Bloque 7, "Cómo te atendemos". Propio de la ciudad. */
     atencion: z.string(),
+    /**
+     * Enlaces a las páginas por rubro que le sirven a esta ciudad. Van debajo
+     * del contexto local, porque dependen de qué negocios hay acá. La página
+     * del servicio que se está viendo se saca sola, para no enlazarse a sí misma.
+     */
+    enlacesRubro: z
+      .array(z.object({ href: z.string(), label: z.string(), texto: z.string().default('') }))
+      .default([]),
     /** Bloque local de cada servicio, por slug de servicio. */
     servicios: z.record(
       z.enum(['desarrollo-web', 'posicionamiento-seo', 'plataformas-a-medida']),
@@ -53,8 +61,8 @@ const ciudades = defineCollection({
          * cada página: es lo primero que lee alguien que llega de una búsqueda.
          */
         respuestaDirecta: z.string().default(''),
-        /** Bloque 3: dos párrafos propios de la ciudad. */
-        contextoLocal: z.array(z.string()).length(2),
+        /** Bloque 3: dos o tres párrafos propios de la ciudad. */
+        contextoLocal: z.array(z.string()).min(2).max(3),
         /** Qué hacemos y cuándo, por etapas. Vacío = no se muestra. */
         etapas: z
           .object({

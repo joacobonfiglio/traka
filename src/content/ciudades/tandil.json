@@ -3,15 +3,29 @@
   "areaServed": "Tandil, Buenos Aires, Argentina",
   "orden": 2,
   "atencion": "La primera reunión la hacemos por videollamada, con pantalla compartida, así vemos juntos tu web o tu perfil mientras hablamos. Si el proyecto lo amerita viajamos a Tandil para el arranque. Después todo sigue por WhatsApp, con una persona de referencia haciendo seguimiento de punta a punta y el equipo detrás, y respuesta el mismo día en horario comercial.",
+  "enlacesRubro": [
+    {
+      "href": "/paginas-web-para/cafeterias/",
+      "label": "Páginas web para cafeterías",
+      "texto": "el rubro que más busca el que llega el viernes a la tarde"
+    },
+    {
+      "href": "/paginas-web-para/alojamientos-temporarios/",
+      "label": "Páginas web para alojamientos temporarios",
+      "texto": "cabañas, casas y departamentos de fin de semana"
+    }
+  ],
   "servicios": {
     "desarrollo-web": {
       "title": "Diseño web en Tandil desde $200.000 | Traka",
       "metaDescription": "Diseño web en Tandil pensado para el celular, con botón de WhatsApp. Desde $200.000 y lista en 3 a 4 semanas. Seguimiento personal del proyecto.",
       "h1": "Diseño web en Tandil que trae consultas",
       "bajada": "Tu web propia, armada primero para el celular y con un botón para que te escriban. Precio cerrado por escrito y publicada en 3 o 4 semanas.",
+      "respuestaDirecta": "Hacemos páginas web para negocios de Tandil desde $200.000, con alcance, plazo y precio cerrados por escrito antes de empezar. La armamos para el que llega el viernes y decide todo desde el celular: rápida, clara y con el WhatsApp a un toque. Arrancamos por videollamada con pantalla compartida.",
       "contextoLocal": [
         "Tandil tiene un visitante muy particular: el que llega el viernes a la tarde y se va el domingo. Ese fin de semana decide todo con el celular, casi siempre desde el auto o desde el alojamiento, y busca cosas concretas: dónde comer, qué visitar en las sierras, dónde comprar quesos o salames para llevar. No tiene tiempo de investigar y elige lo primero que le resuelve la duda.",
-        "Al mismo tiempo hay una ciudad que funciona todo el año, con universidad y un comercio estable que no depende del turismo. Una web tandilense tiene que hablarles a los dos: al que viene por dos días y necesita datos rápidos, y al vecino que ya te conoce y entra para confirmar un horario o un precio."
+        "Al mismo tiempo hay una ciudad que funciona todo el año, con universidad y un comercio estable que no depende del turismo. Una web tandilense tiene que hablarles a los dos: al que viene por dos días y necesita datos rápidos, y al vecino que ya te conoce y entra para confirmar un horario o un precio.",
+        "Y después están los fines de semana largos, que en Tandil se sienten como una temporada entera. La web tiene que estar lista antes, no durante: precios al día, horarios del feriado y la forma de reservar o encargar bien a la vista, para que nadie tenga que escribir sólo para preguntar si abrís."
       ],
       "faqsCiudad": [
         {
@@ -44,9 +58,11 @@
       "metaDescription": "Posicionamiento SEO en Tandil: búsquedas de visitantes y de vecinos, Perfil de Empresa y Maps. Desde $150.000, con informe de lo que entra.",
       "h1": "Posicionamiento SEO en Tandil",
       "bajada": "Que aparezcas cuando alguien busca tu rubro en Tandil, sea un vecino o alguien que llega el fin de semana. Arranca en $150.000 y se presupuesta según tu competencia.",
+      "respuestaDirecta": "Posicionamos negocios de Tandil en Google desde $150.000 por mes. Ordenamos tu Perfil de Empresa, corregimos la web y escribimos las páginas que responden lo que busca el visitante del fin de semana y lo que busca el vecino. Arrancamos por videollamada y seguimos por WhatsApp.",
       "contextoLocal": [
         "En Tandil el SEO se juega en dos frentes que casi no se parecen. Uno es la búsqueda del visitante, que escribe cosas como el rubro más la ciudad y decide en el momento: ahí lo que manda es aparecer en el mapa con buenas reseñas y fotos. El otro es la búsqueda del vecino, que ya sabe de vos y busca tu nombre o un servicio puntual.",
-        "La competencia es bastante menor que en las ciudades grandes, y eso es una ventaja concreta: con un Perfil de Empresa bien cargado y contenido que responda las dudas típicas de tu rubro se puede llegar arriba en búsquedas que en Mar del Plata o Buenos Aires serían muy caras de pelear."
+        "La competencia es bastante menor que en las ciudades grandes, y eso es una ventaja concreta: con un Perfil de Empresa bien cargado y contenido que responda las dudas típicas de tu rubro se puede llegar arriba en búsquedas que en Mar del Plata o Buenos Aires serían muy caras de pelear.",
+        "Hay una búsqueda tandilense que conviene no dejar pasar: la del producto regional. Mucha gente busca quesos, salames o dulces con la ciudad al lado, desde otra provincia y a veces semanas antes de viajar. Una página que explique qué vendés, si se puede encargar y cómo se retira capta una intención que no se parece en nada a la del que ya está acá."
       ],
       "faqsCiudad": [
         {

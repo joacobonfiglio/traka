@@ -3,15 +3,24 @@
   "areaServed": "Tres Arroyos, Buenos Aires, Argentina",
   "orden": 6,
   "atencion": "Trabajamos a distancia: arrancamos con una videollamada con pantalla compartida, así vemos juntos cómo está tu web o tu perfil, y seguimos por WhatsApp. Tenés una persona de referencia que hace el seguimiento de punta a punta del proyecto, con el equipo detrás, y en horario comercial te contestamos el mismo día. Si el proyecto lo amerita, coordinamos un viaje para el arranque.",
+  "enlacesRubro": [
+    {
+      "href": "/guias/que-tiene-que-tener-la-web-de-un-comercio/",
+      "label": "Qué tiene que tener la web de un comercio",
+      "texto": "la guía para el negocio que atiende a toda la región"
+    }
+  ],
   "servicios": {
     "desarrollo-web": {
       "title": "Diseño web en Tres Arroyos desde $200.000 | Traka",
       "metaDescription": "Diseño web en Tres Arroyos pensada para el celular, con botón de WhatsApp. Desde $200.000 y lista en 3 a 4 semanas. Seguimiento personal.",
       "h1": "Diseño web en Tres Arroyos que trae consultas",
       "bajada": "Tu web propia, armada primero para el celular y con un botón para que te escriban. Precio cerrado por escrito y publicada en 3 o 4 semanas.",
+      "respuestaDirecta": "Hacemos páginas web para negocios de Tres Arroyos desde $200.000, con el precio cerrado por escrito. La pensamos para el cliente que está a treinta kilómetros y nunca te vio la vidriera: qué vendés, hasta dónde llegás y cómo escribirte. Trabajamos a distancia, por videollamada y WhatsApp.",
       "contextoLocal": [
         "Tres Arroyos funciona como cabecera de una región grande: mucho negocio de acá no atiende solo a la ciudad, atiende a todo el partido y a los pueblos alrededor. Eso significa que tu cliente potencial muchas veces está a treinta o cincuenta kilómetros, no te vio nunca la vidriera y te va a conocer por lo que encuentre en el celular.",
-        "El otro componente es Claromecó, que en verano le cambia el pulso a la zona y suma un visitante que no conoce nada y busca todo desde el teléfono. Son dos públicos: el cliente de la región, que compra todo el año y por confianza, y el de temporada, que decide en el momento."
+        "El otro componente es Claromecó, que en verano le cambia el pulso a la zona y suma un visitante que no conoce nada y busca todo desde el teléfono. Son dos públicos: el cliente de la región, que compra todo el año y por confianza, y el de temporada, que decide en el momento.",
+        "Hay un dato que conviene poner en la web y casi nunca está: hasta dónde llegás. El cliente de Orense o de Claromecó no quiere averiguar si le entregás, quiere verlo escrito. Nombrar las localidades que cubrís, los días de reparto y el mínimo de pedido saca del medio la consulta que más tiempo come."
       ],
       "faqsCiudad": [
         {
@@ -44,9 +53,11 @@
       "metaDescription": "Posicionamiento SEO en Tres Arroyos: búsquedas de la región, Perfil de Empresa y Maps. Desde $150.000, con informe de lo que entra.",
       "h1": "Posicionamiento SEO en Tres Arroyos",
       "bajada": "Que aparezcas cuando alguien busca tu rubro en Tres Arroyos y en la región. Arranca en $150.000 y se presupuesta según la competencia que tengas.",
+      "respuestaDirecta": "Posicionamos negocios de Tres Arroyos en Google desde $150.000 por mes. Además de las búsquedas de la ciudad trabajamos las del partido y los pueblos de alrededor, que es donde está buena parte de tus clientes. Arrancamos con una videollamada con pantalla compartida y seguimos por WhatsApp.",
       "contextoLocal": [
         "Acá el SEO tiene una ventaja clara y una trampa. La ventaja es que la competencia por búsqueda local es baja: muchas búsquedas de rubro más ciudad tienen pocos negocios peleándolas, y con el trabajo bien hecho se llega arriba en bastante menos tiempo que en una ciudad grande.",
-        "La trampa es quedarse en la ciudad. Si tu negocio atiende el partido y los pueblos de alrededor, el Perfil de Empresa tiene que declarar esa área de cobertura, y la web tiene que nombrar la zona que cubrís. Si no, apareces solo para el que busca parado en Tres Arroyos y te perdés al cliente que está a cuarenta kilómetros."
+        "La trampa es quedarse en la ciudad. Si tu negocio atiende el partido y los pueblos de alrededor, el Perfil de Empresa tiene que declarar esa área de cobertura, y la web tiene que nombrar la zona que cubrís. Si no, apareces solo para el que busca parado en Tres Arroyos y te perdés al cliente que está a cuarenta kilómetros.",
+        "Hay una tercera pata que acá rinde mucho: las búsquedas sin nombre de ciudad. El que está en un pueblo del partido muchas veces escribe el rubro solo, y Google le muestra lo que tiene cerca. Para entrar en esa lista no alcanza con la web: hace falta un Perfil de Empresa con la categoría correcta, horarios reales y reseñas que no tengan dos años. Es trabajo de perfil más que de contenido, y es el que primero mueve la aguja."
       ],
       "faqsCiudad": [
         {
