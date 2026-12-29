@@ -12,10 +12,11 @@ import CaseCard from '../components/CaseCard.astro';
 import { destinoProyecto } from '../proyectos';
 import Servicios from '../components/Servicios.astro';
 import Process from '../components/Process.astro';
+import Opiniones from '../components/Opiniones.astro';
 import Faq from '../components/Faq.astro';
 import FinalCta from '../components/FinalCta.astro';
 import { getCollection } from 'astro:content';
-import { faqs, pasos, servicios, notaPrecios, mensajeAnalisisGratis, site, SITE_URL } from '../site';
+import { faqs, pasos, servicios, notaPrecios, mensajeAnalisisGratis, opiniones, MINIMO_OPINIONES_HOME, site, SITE_URL } from '../site';
 
 const servicioDe = (id: string) => servicios.find((s) => s.id === id)!;
 
@@ -24,6 +25,9 @@ const todosLosProyectos = (await getCollection('proyectos')).sort((a, b) => a.da
 // reales. Las demos por rubro se muestran aparte, con su propio título.
 const proyectos = todosLosProyectos.filter((p) => !p.data.demo);
 const demos = todosLosProyectos.filter((p) => p.data.demo);
+// En la home la sección aparece recién con tres opiniones: con una o dos,
+// un bloque entero para tan poco queda peor que no tenerlo.
+const opinionesHome = opiniones.length >= MINIMO_OPINIONES_HOME ? opiniones : [];
 const guias = (await getCollection('guias')).sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime()).slice(0, 2);
 
 const jsonLd = [
@@ -201,6 +205,8 @@ const jsonLd = [
     </section>
 
     <div class="s-mar"><Burn to="arena" /></div>
+
+    <Opiniones opiniones={opinionesHome} />
 
     <!-- 6 · PROCESO -->
     <section id="proceso" class="section s-arena on-light" aria-labelledby="proc-title">

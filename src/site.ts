@@ -342,6 +342,40 @@ export const mensajeAnalisisGratis = 'Hola, quiero el análisis gratis de mi neg
 
 export const notaPrecios = 'Precios en pesos argentinos. El precio final te llega por escrito antes de empezar.';
 
+/* -------------------------------------------------------------- opiniones */
+
+export type Opinion = {
+  /** La cita, tal como la dio el cliente. No se reescribe ni se resume. */
+  texto: string;
+  /** Quién firma. */
+  firma: string;
+  /**
+   * Etiqueta del servicio. Las palabras clave van acá y no dentro de la cita:
+   * la cita es de la persona, la etiqueta es nuestra.
+   */
+  etiqueta: string;
+  /** Id del servicio en el que se muestra. */
+  servicio: string;
+  /** Enlace al caso, cuando el cliente tiene uno publicado. */
+  caso?: { href: string; label: string };
+};
+
+/**
+ * Las opiniones publicadas. Sumar una es agregar un objeto acá.
+ * Sin estrellas y sin AggregateRating: no hay un sistema de puntuación detrás.
+ */
+export const opiniones: readonly Opinion[] = [
+  {
+    texto: 'Contratamos el SEO por tres meses y nos ayudaron con la configuración y la estructura de la web. Estamos muy contentos con los resultados.',
+    firma: 'Canella en Rama',
+    etiqueta: 'Posicionamiento SEO',
+    servicio: 'seo',
+  },
+];
+
+/** La home muestra la sección recién cuando hay tres opiniones publicadas. */
+export const MINIMO_OPINIONES_HOME = 3;
+
 /* ------------------------------------------------- selector ¿Qué necesitás? */
 
 export const needs = [

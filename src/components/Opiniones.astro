@@ -1,0 +1,40 @@
+---
+/**
+ * "Lo que dicen nuestros clientes". Preparada para varias opiniones: con una
+ * sola ocupa el ancho de una tarjeta y no deja huecos; con más, va en grilla.
+ *
+ * Las citas van tal cual las dio la persona. Las palabras clave están en la
+ * etiqueta del servicio, no dentro de la cita. Sin estrellas ni AggregateRating.
+ */
+import SectionHead from './SectionHead.astro';
+import type { Opinion } from '../site';
+
+interface Props {
+  opiniones: readonly Opinion[];
+  /** Id de la sección, para el aria-labelledby. */
+  id?: string;
+}
+const { opiniones, id = 'opiniones-title' } = Astro.props;
+---
+{opiniones.length > 0 && (
+  <section id="opiniones" class="section s-arena on-light" aria-labelledby={id}>
+    <span class="node" aria-hidden="true"></span>
+    <div class="wrap">
+      <SectionHead kicker="Clientes" id={id} title="Lo que dicen nuestros clientes." />
+      <ul class:list={['mt-12 grid gap-6', opiniones.length > 1 ? 'md:grid-cols-2 lg:grid-cols-3' : 'max-w-2xl']}>
+        {opiniones.map((o, n) => (
+          <li class="flex h-full flex-col rounded-[26px] border-2 border-carbon/12 bg-papel p-7" data-reveal style={`--d:${n * 70}ms`}>
+            <p class="meta text-brasa">{o.etiqueta}</p>
+            <blockquote class="mt-5">
+              <p class="font-display text-xl font-bold leading-snug md:text-2xl">{o.texto}</p>
+              <footer class="mt-6 not-italic">
+                <p class="font-medium">{o.firma}</p>
+                {o.caso && <p class="mt-2"><a class="link text-sm" href={o.caso.href}>{o.caso.label}</a></p>}
+              </footer>
+            </blockquote>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
