@@ -103,6 +103,11 @@ const proyectos = defineCollection({
       /** Una línea sobre el trabajo. Sale en la tarjeta, debajo del rubro. */
       descripcion: z.string().default(''),
       /**
+       * `true` = es una demo por rubro, no un trabajo para un cliente. Se muestra
+       * aparte: debajo de "Negocios reales" van sólo clientes y productos reales.
+       */
+      demo: z.boolean().default(false),
+      /**
        * Página estática del proyecto que vive en `public/` (HTML suelto, noindex).
        * Vacío = el proyecto no tiene una.
        */

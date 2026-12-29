@@ -19,7 +19,11 @@ import { faqs, pasos, servicios, notaPrecios, site, SITE_URL } from '../site';
 
 const servicioDe = (id: string) => servicios.find((s) => s.id === id)!;
 
-const proyectos = (await getCollection('proyectos')).sort((a, b) => a.data.orden - b.data.orden);
+const todosLosProyectos = (await getCollection('proyectos')).sort((a, b) => a.data.orden - b.data.orden);
+// "Negocios reales" es una afirmación: debajo van sólo clientes y productos
+// reales. Las demos por rubro se muestran aparte, con su propio título.
+const proyectos = todosLosProyectos.filter((p) => !p.data.demo);
+const demos = todosLosProyectos.filter((p) => p.data.demo);
 const guias = (await getCollection('guias')).sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime()).slice(0, 2);
 
 const jsonLd = [
@@ -180,6 +184,18 @@ const jsonLd = [
         <div class="snap-row snap-row--cases mt-12" data-scrollx tabindex="0" role="group" aria-label="Casos de clientes, deslizá para ver más">
           {proyectos.map((p) => <a href={destinoProyecto(p)} class="block"><CaseCard name={p.data.nombre} kind={p.data.kind} tone={p.data.tone} servicio={p.data.servicio} captura={p.data.captura} descripcion={p.data.descripcion} /></a>)}
         </div>
+
+        {demos.length > 0 && (
+          <div class="mt-20">
+            <h2 class="font-display text-2xl font-extrabold md:text-3xl">Demos por rubro</h2>
+            <p class="lede mt-4 max-w-2xl opacity-85">
+              No son clientes: son páginas que armamos para mostrar cómo se resuelve un rubro.
+            </p>
+            <div class="snap-row snap-row--cases mt-10" data-scrollx tabindex="0" role="group" aria-label="Demos por rubro, deslizá para ver más">
+              {demos.map((p) => <a href={destinoProyecto(p)} class="block"><CaseCard name={p.data.nombre} kind={p.data.kind} tone={p.data.tone} servicio={p.data.servicio} captura={p.data.captura} descripcion={p.data.descripcion} /></a>)}
+            </div>
+          </div>
+        )}
       </div>
     </section>
 
