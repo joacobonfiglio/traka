@@ -13,11 +13,16 @@ interface Props {
   /** Servicio y ciudad de la página, cuando corresponde. Van a GA4. */
   servicio?: string;
   ciudad?: string;
+  /**
+   * Evento de GA4 además de `whatsapp_click`, para los botones que miden algo
+   * propio. Por ejemplo `analisis_whatsapp` en "Pedir análisis gratis".
+   */
+  evento?: string;
   class?: string;
 }
 const {
   message, label = 'Quiero más información', variant = 'fuego', size = 'md',
-  origin, campaign, servicio, ciudad, class: cls = '',
+  origin, campaign, servicio, ciudad, evento, class: cls = '',
 } = Astro.props;
 ---
 <a
@@ -27,6 +32,7 @@ const {
   data-campaign={campaign}
   data-servicio={servicio}
   data-ciudad={ciudad}
+  data-evento={evento}
   rel="noopener"
 >
   <Icon name="ph:whatsapp-logo-bold" class="size-5 shrink-0" aria-hidden="true" />

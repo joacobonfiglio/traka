@@ -15,7 +15,7 @@ import Process from '../components/Process.astro';
 import Faq from '../components/Faq.astro';
 import FinalCta from '../components/FinalCta.astro';
 import { getCollection } from 'astro:content';
-import { faqs, pasos, servicios, notaPrecios, site, SITE_URL } from '../site';
+import { faqs, pasos, servicios, notaPrecios, mensajeAnalisisGratis, site, SITE_URL } from '../site';
 
 const servicioDe = (id: string) => servicios.find((s) => s.id === id)!;
 
@@ -69,8 +69,9 @@ const jsonLd = [
             Armamos tu Perfil de Empresa en Google y una web clara para el celular. El objetivo no son las visitas: son los mensajes.
           </p>
 
-          <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <WaButton message="Hola, quiero una web para mi negocio. Vi que arrancan en $200.000." label="Quiero mi web" origin="hero" size="lg" />
+            <WaButton message={mensajeAnalisisGratis} label="Pedir análisis gratis" origin="hero-analisis" campaign="analisis-gratis" variant="arena" size="lg" evento="analisis_whatsapp" />
             <a href="#servicios" class="btn btn-ghost btn-lg">Ver precios</a>
           </div>
 

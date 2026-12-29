@@ -20,7 +20,7 @@ import SectionHead from '../../../components/SectionHead.astro';
 import WaButton from '../../../components/WaButton.astro';
 import OtrosServiciosMdp from '../../../components/OtrosServiciosMdp.astro';
 import FinalCta from '../../../components/FinalCta.astro';
-import { SITE_URL, servicioPorSlug, notaPrecios } from '../../../site';
+import { SITE_URL, servicioPorSlug, notaPrecios, mensajeAnalisisGratis } from '../../../site';
 
 const svc = servicioPorSlug('identidad-de-marca')!;
 const path = '/servicios/identidad-de-marca/mar-del-plata/';
@@ -129,8 +129,9 @@ const jsonLd = [
           </div>
         </div>
 
-        <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
           <WaButton message={mensaje} label="Pedir presupuesto" origin="hero" campaign="identidad-de-marca-mar-del-plata" servicio="identidad-de-marca" ciudad="mar-del-plata" size="lg" />
+          <WaButton message={mensajeAnalisisGratis} label="Pedir análisis gratis" origin="hero-analisis" campaign="analisis-gratis" servicio="identidad-de-marca" ciudad="mar-del-plata" variant="arena" size="lg" evento="analisis_whatsapp" />
           <a href="#incluye" class="btn btn-ghost btn-lg">Ver qué incluye</a>
         </div>
       </div>

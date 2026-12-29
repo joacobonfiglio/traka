@@ -119,6 +119,7 @@ const jsonLd = [
               origin="medio"
               campaign="analisis-web-gratis"
               variant="arena"
+              evento="analisis_whatsapp"
             />
           </div>
         </div>
@@ -174,7 +175,8 @@ const jsonLd = [
       var href = base.replace('__MSG__', encodeURIComponent(lineas.join('\n')));
 
       var gtag = window.gtag;
-      if (gtag) gtag('event', 'analisis_gratis_submit', { page: location.pathname, ubicacion_cta: 'medio' });
+      // Sin nombre, negocio, teléfono ni URL: sólo de dónde salió el pedido.
+      if (gtag) gtag('event', 'analisis_whatsapp', { page: location.pathname, ubicacion_cta: 'formulario', campaign: 'analisis-web-gratis' });
 
       window.open(href, '_blank', 'noopener');
     });

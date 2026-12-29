@@ -333,6 +333,13 @@ export function servicioPorSlug(slug: string): Servicio | undefined {
 /** Los tres servicios que tienen páginas por ciudad, en orden. */
 export const serviciosConCiudad = ['desarrollo-web', 'posicionamiento-seo', 'plataformas-a-medida'] as const;
 
+/**
+ * Mensaje del botón "Pedir análisis gratis". Abre WhatsApp con el pedido ya
+ * escrito y termina en dos puntos, para que la persona complete su web o su
+ * Instagram antes de enviarlo.
+ */
+export const mensajeAnalisisGratis = 'Hola, quiero el análisis gratis de mi negocio. Mi web o Instagram es: ';
+
 export const notaPrecios = 'Precios en pesos argentinos. El precio final te llega por escrito antes de empezar.';
 
 /* ------------------------------------------------- selector ¿Qué necesitás? */

@@ -23,7 +23,7 @@ import Process from '../../../components/Process.astro';
 import FinalCta from '../../../components/FinalCta.astro';
 import BloquesLocales from '../../../components/BloquesLocales.astro';
 import OtrosServiciosMdp from '../../../components/OtrosServiciosMdp.astro';
-import { SITE_URL, notaPrecios, servicioPorSlug, serviciosConCiudad } from '../../../site';
+import { SITE_URL, notaPrecios, mensajeAnalisisGratis, servicioPorSlug, serviciosConCiudad } from '../../../site';
 
 export async function getStaticPaths() {
   const ciudades = await getCollection('ciudades');
@@ -126,8 +126,9 @@ const jsonLd = [
             </div>
           </div>
 
-          <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <WaButton message={loc.whatsappMensaje} label={svc.cta} origin="hero" campaign={campaign} servicio={slug} ciudad={ciudad.id} size="lg" />
+            {esMdp && <WaButton message={mensajeAnalisisGratis} label="Pedir análisis gratis" origin="hero-analisis" campaign="analisis-gratis" servicio={slug} ciudad={ciudad.id} variant="arena" size="lg" evento="analisis_whatsapp" />}
             <a href="#incluye" class="btn btn-ghost btn-lg">Ver qué incluye</a>
           </div>
         </div>
