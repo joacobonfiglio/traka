@@ -144,9 +144,9 @@ const jsonLd = [
                 )}
 
                 {sec.imagenes.length > 0 && (
-                  <div class:list={['mt-10 grid gap-6', sec.imagenes.length > 1 && 'sm:grid-cols-[1.6fr_.8fr] sm:items-start']}>
+                  <div class:list={['mt-10 grid gap-6', sec.imagenes.length > 1 && 'sm:grid-cols-[1.6fr_.8fr] sm:items-start sm:justify-items-start']}>
                     {sec.imagenes.map((img) => (
-                      <figure class="caso-shot">
+                      <figure class="caso-shot" style={`max-width:${img.width}px`}>
                         <img src={img.src} srcset={srcsetDe(img)} sizes="(min-width: 640px) 45vw, 90vw" alt={img.alt} width={img.width} height={img.height} loading="lazy" decoding="async" />
                       </figure>
                     ))}
