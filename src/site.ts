@@ -340,6 +340,31 @@ export const serviciosConCiudad = ['desarrollo-web', 'posicionamiento-seo', 'pla
  */
 export const mensajeAnalisisGratis = 'Hola, quiero el análisis gratis de mi negocio. Mi web o Instagram es: ';
 
+/**
+ * Junta las preguntas fijas del servicio con las propias de la ciudad y
+ * descarta las del servicio que la ciudad ya responde, mejor y con su contexto.
+ *
+ * Dos preguntas son la misma cuando, sin tildes ni signos, una empieza igual
+ * que la otra: "¿Cuánto tarda en verse?" y "¿Cuánto tarda en verse acá?", o
+ * "¿Cuánto sale?" y "¿Cuánto sale una plataforma?". Gana siempre la de la
+ * ciudad. Como de acá salen la FAQ visible y el FAQPage del schema, no pueden
+ * quedar distintos.
+ */
+export function faqsSinRepetir<T extends { q: string }>(delServicio: readonly T[], deLaCiudad: readonly T[]): T[] {
+  const limpiar = (q: string) =>
+    q.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+      .replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+  const esLaMisma = (a: string, b: string) => {
+    const [corta, larga] = a.length <= b.length ? [a, b] : [b, a];
+    return larga === corta || larga.startsWith(`${corta} `);
+  };
+  const locales = deLaCiudad.map((f) => limpiar(f.q));
+  return [
+    ...delServicio.filter((g) => !locales.some((l) => esLaMisma(limpiar(g.q), l))),
+    ...deLaCiudad,
+  ];
+}
+
 export const notaPrecios = 'Precios en pesos argentinos. El precio final te llega por escrito antes de empezar.';
 
 /* -------------------------------------------------------------- opiniones */

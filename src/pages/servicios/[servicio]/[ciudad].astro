@@ -23,7 +23,7 @@ import Process from '../../../components/Process.astro';
 import FinalCta from '../../../components/FinalCta.astro';
 import BloquesLocales from '../../../components/BloquesLocales.astro';
 import OtrosServiciosMdp from '../../../components/OtrosServiciosMdp.astro';
-import { SITE_URL, notaPrecios, mensajeAnalisisGratis, servicioPorSlug, serviciosConCiudad } from '../../../site';
+import { SITE_URL, notaPrecios, mensajeAnalisisGratis, servicioPorSlug, serviciosConCiudad, faqsSinRepetir } from '../../../site';
 
 export async function getStaticPaths() {
   const ciudades = await getCollection('ciudades');
@@ -61,7 +61,7 @@ const casosDelServicio = (await getCollection('proyectos'))
   .filter((c) => c.data.caso && c.data.servicio === svc.id)
   .sort((a, b) => a.data.orden - b.data.orden);
 
-const faqsTodas = [...d.faqs.slice(0, 3), ...loc.faqsCiudad];
+const faqsTodas = faqsSinRepetir(d.faqs.slice(0, 3), loc.faqsCiudad);
 // Mar del Plata tiene su propia landing de identidad de marca, así que ahí se
 // muestran además los enlaces cruzados entre los cuatro servicios de la ciudad.
 const esMdp = ciudad.id === 'mar-del-plata';
