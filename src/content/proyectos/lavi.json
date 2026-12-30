@@ -19,9 +19,9 @@
   "sitio": "/proyectos/lavi/sitio/",
   "captura": {
     "src": "/proyectos/lavi/escritorio.webp",
-    "alt": "Panel real de Lavi: lavaderos, pedidos y cobros con datos de demostración",
+    "alt": "Panel de Lavi: lavaderos, pedidos y cobros con datos de demostración",
     "width": 1333,
-    "height": 926,
+    "height": 774,
     "caption": "Interfaz real de Lavi · Datos de demostración"
   }
 }

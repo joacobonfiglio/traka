@@ -1,11 +1,15 @@
 ---
 /**
- * Identidad de marca en Mar del Plata. Texto propio: no repite el de
+ * Agencia de branding en Mar del Plata. Texto propio: no repite el de
  * /servicios/identidad-de-marca/, habla de cómo funciona una marca en esta ciudad.
  *
  * No va por la plantilla /servicios/[servicio]/[ciudad].astro porque el servicio
  * no tiene bloque de ciudad en src/content/ciudades/: la landing es sólo de acá.
  * Como en la página general, no se muestran proyectos ni casos de branding.
+ *
+ * Falta una pregunta de la FAQ ("¿Hacen solo el logo?"): la responde Joaco y no
+ * se publica sin respuesta. Cuando esté, va al final de `faqs` y entra sola al
+ * schema, que sale de la misma lista que la FAQ visible.
  */
 import { Icon } from 'astro-icon/components';
 import Base from '../../../layouts/Base.astro';
@@ -16,26 +20,63 @@ import SectionHead from '../../../components/SectionHead.astro';
 import WaButton from '../../../components/WaButton.astro';
 import OtrosServiciosMdp from '../../../components/OtrosServiciosMdp.astro';
 import FinalCta from '../../../components/FinalCta.astro';
-import { SITE_URL, servicioPorSlug, notaPrecios } from '../../../site';
+import { SITE_URL, servicioPorSlug, notaPrecios, mensajeAnalisisGratis } from '../../../site';
 
 const svc = servicioPorSlug('identidad-de-marca')!;
 const path = '/servicios/identidad-de-marca/mar-del-plata/';
 const mensaje = 'Hola, tengo un negocio en Mar del Plata y quiero trabajar la identidad de marca';
 
-const porQue = [
+/** Marca nueva o rebranding: las tres situaciones con las que suelen llegar. */
+const situaciones = [
+  {
+    t: 'Estás por abrir',
+    d: 'Necesitás un nombre, un logo y una forma de comunicar que se entiendan desde el primer día. Empezamos por definir a quién le vendés y qué te hace distinto, y recién después diseñamos.',
+  },
+  {
+    t: 'Tu marca quedó vieja',
+    d: 'Un rebranding actualiza la imagen sin borrar lo que tus clientes ya reconocen. Antes de cambiar nada, separamos lo que conviene conservar de lo que hoy te frena.',
+  },
+  {
+    t: 'Cada cosa va por su lado',
+    d: 'El cartel dice una cosa, Instagram otra y la web otra. Ordenamos colores, tipografías y tono para que todo parezca del mismo negocio.',
+  },
+];
+
+const incluye = [
+  { t: 'Estrategia', d: 'A quién le hablás, qué prometés y en qué te diferenciás.', icon: 'ph:compass-tool-bold' },
+  { t: 'Nombre', d: 'Si todavía no lo tenés.', icon: 'ph:text-aa-bold' },
+  { t: 'Logo', d: 'Y sus versiones para cartel, redes y tamaños chicos.', icon: 'ph:paint-brush-broad-bold' },
+  { t: 'Colores y tipografías', d: 'La paleta y las familias tipográficas de la marca.', icon: 'ph:palette-bold' },
+  { t: 'Voz de marca', d: 'Cómo habla tu negocio, con ejemplos.', icon: 'ph:chat-circle-dots-bold' },
+  { t: 'Aplicaciones', d: 'Fachada, cartelería, packaging, redes y web.', icon: 'ph:squares-four-bold' },
+  { t: 'Manual de marca', d: 'Para que cualquiera la aplique igual.', icon: 'ph:book-open-bold' },
+];
+
+const comoTrabajamos = [
+  { t: 'Conocemos tu negocio', d: 'Si estás en Mar del Plata, vamos a tu local y vemos la fachada, el mostrador y cómo entra la gente.' },
+  { t: 'Definimos la estrategia', d: 'Público, competencia y personalidad de la marca.' },
+  { t: 'Diseñamos', d: 'Te mostramos la propuesta aplicada a tu negocio, no en una maqueta genérica.' },
+  { t: 'Ajustamos y entregamos', d: 'Recibís los archivos finales y el manual.' },
+];
+
+/** Los tres puntos locales que ya tenía la página. */
+const temporada = [
   { t: 'En verano compiten todos por la misma atención', d: 'En las avenidas comerciales hay un cartel al lado del otro, y el que se recuerda es el que tiene una identidad clara.' },
   { t: 'En invierno vivís de los que vuelven', d: 'Una marca coherente hace que te recuerden y te recomienden.' },
   { t: 'Las cadenas tienen presupuesto; vos tenés cercanía', d: 'La identidad tiene que mostrar eso.' },
 ];
 
 const faqs = [
-  { q: '¿Pueden encargarse también del cartel y de la imprenta?', a: 'Te entregamos los archivos listos para imprimir y el manual de marca, para que la imprenta o el cartelero que elijas lo aplique igual. La producción la contratás directamente con ellos.' },
-  { q: '¿Conviene hacer la marca antes de la temporada?', a: 'Sí. Lo ideal es tenerla aplicada en el local y en las redes antes de diciembre.' },
-  { q: '¿Cuánto cuesta?', a: 'Depende del alcance. Te pasamos el precio por escrito antes de empezar.' },
+  { q: '¿Cuánto cuesta un logo o un manual de marca?', a: 'Depende del alcance: no es lo mismo un logo que una identidad completa con nombre, manual y aplicaciones. Te pasamos el precio por escrito antes de empezar.' },
+  { q: '¿Qué es un manual de marca y para qué sirve?', a: 'Es el documento que explica cómo usar tu logo, colores, tipografías y tono. Sirve para que la imprenta, el cartelero o quien maneje tus redes apliquen la marca siempre igual.' },
+  { q: '¿Puedo hacer un rebranding sin perder clientes?', a: 'Sí, si se conserva lo que ya reconocen y se comunica el cambio. Por eso primero revisamos qué elementos de tu marca actual vale la pena mantener.' },
+  { q: '¿El diseño incluye registrar la marca?', a: 'No es lo mismo: el diseño crea la marca y el registro la protege legalmente. En Argentina ese trámite se hace ante el INPI.' },
+  { q: '¿Se encargan del cartel y la imprenta?', a: 'Te entregamos los archivos listos y el manual. La producción la contratás directamente con el proveedor que elijas.' },
+  { q: '¿Conviene hacerlo antes de la temporada?', a: 'Sí. Lo ideal es tener la marca aplicada en el local y en las redes antes de diciembre.' },
 ];
 
-const title = 'Identidad de marca y branding en Mar del Plata | Traka';
-const description = 'Branding para negocios de Mar del Plata: nombre, logo, colores, voz y aplicaciones en fachada, redes y web. Una marca que funcione todo el año.';
+const title = 'Agencia de branding en Mar del Plata | Traka';
+const description = 'Creamos o renovamos la marca de tu negocio en Mar del Plata: nombre, logo, colores y manual de marca, listos para el local, las redes y la web.';
 
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -59,7 +100,7 @@ const jsonLd = [
 ---
 <Base title={title} description={description} path={path} jsonLd={jsonLd}>
   <Mecha>
-    <!-- 1 · HERO -->
+    <!-- 1 · HERO + RESPUESTA DIRECTA -->
     <section id="hero" class="section s-papel on-light relative overflow-hidden pb-14 pt-10 md:pt-14" aria-labelledby="marca-mdp-title">
       <span class="node" aria-hidden="true"></span>
       <div class="glow glow--fuego left-[-16%] top-[-18%] size-[38rem]" aria-hidden="true"></div>
@@ -69,17 +110,18 @@ const jsonLd = [
           <a href="/" class="hover:underline">Inicio</a> / <a href="/#servicios" class="hover:underline">Servicios</a> / <a href={svc.page} class="hover:underline">Identidad de marca</a> / <span aria-current="page">Mar del Plata</span>
         </nav>
         <p class="label flex items-center gap-2.5"><span class="pulse-dot" aria-hidden="true"></span>Identidad de marca en Mar del Plata</p>
-        <h1 id="marca-mdp-title" class="h-xl mt-5 max-w-4xl">Identidad de marca para negocios de Mar del Plata</h1>
+        <h1 id="marca-mdp-title" class="h-xl mt-5 max-w-4xl">Agencia de branding en Mar del Plata</h1>
         <p class="lede mt-7 max-w-3xl text-carbon/80">
-          <strong>Una marca en Mar del Plata tiene que funcionar con dos públicos:</strong>{' '}
-          el vecino que pasa todos los días por la puerta y el turista que te descubre en enero desde el celular.
-          Armamos identidades que se reconocen en la vereda y en Instagram, y que no dependen de la temporada.
+          Traka es una agencia de branding de Mar del Plata que crea y renueva marcas para comercios
+          y pymes. Definimos la estrategia, el nombre, el logo, los colores y la voz, y te entregamos
+          un manual de marca con los archivos listos para usar en el local, las redes y la web.
         </p>
 
         <div class="hairline mt-9 grid max-w-xl gap-x-8 gap-y-5 pt-7 sm:grid-cols-2">
           <div>
             <p class="label">Precio</p>
             <p class="svc__price mt-1" style="font-size:clamp(1.5rem,1.05rem + 1.3vw,2rem)">{svc.price}</p>
+            <p class="mt-1 text-sm opacity-75">Por escrito antes de empezar</p>
           </div>
           <div>
             <p class="label">Dónde</p>
@@ -87,8 +129,9 @@ const jsonLd = [
           </div>
         </div>
 
-        <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <WaButton message={mensaje} label={svc.cta} origin="hero" campaign="identidad-de-marca-mar-del-plata" servicio="identidad-de-marca" ciudad="mar-del-plata" size="lg" />
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <WaButton message={mensaje} label="Pedir presupuesto" origin="hero" campaign="identidad-de-marca-mar-del-plata" servicio="identidad-de-marca" ciudad="mar-del-plata" size="lg" />
+          <WaButton message={mensajeAnalisisGratis} label="Pedir análisis gratis" origin="hero-analisis" campaign="analisis-gratis" servicio="identidad-de-marca" ciudad="mar-del-plata" variant="arena" size="lg" evento="analisis_whatsapp" />
           <a href="#incluye" class="btn btn-ghost btn-lg">Ver qué incluye</a>
         </div>
       </div>
@@ -96,13 +139,13 @@ const jsonLd = [
 
     <div class="s-papel"><Burn to="carbon" /></div>
 
-    <!-- 2 · POR QUÉ PESA MÁS ACÁ -->
-    <section id="por-que" class="section s-carbon" aria-labelledby="pq-title">
+    <!-- 2 · ¿MARCA NUEVA O REBRANDING? -->
+    <section id="situacion" class="section s-carbon" aria-labelledby="sit-title">
       <span class="node" aria-hidden="true"></span>
       <div class="wrap">
-        <SectionHead kicker="Negocios de Mar del Plata" id="pq-title" title="Por qué la marca pesa más en una ciudad como esta." />
+        <SectionHead kicker="Por dónde entrás" id="sit-title" title="¿Marca nueva o rebranding?" />
         <ul class="mt-12 grid gap-6 md:grid-cols-3">
-          {porQue.map((c, n) => (
+          {situaciones.map((c, n) => (
             <li class="flex gap-4 rounded-[26px] border-2 border-arena/15 bg-arena/[.04] p-7" data-reveal style={`--d:${n * 70}ms`}>
               <Chispa class="mt-1 size-7 shrink-0 text-fuego" stroke={50} />
               <div>
@@ -120,35 +163,90 @@ const jsonLd = [
     <!-- 3 · QUÉ INCLUYE -->
     <section id="incluye" class="section s-papel on-light" aria-labelledby="inc-title">
       <span class="node" aria-hidden="true"></span>
-      <div class="wrap wrap-narrow">
-        <SectionHead kicker="Qué incluye" id="inc-title" title="Qué incluye." />
-        <p class="lede mt-8 text-carbon/80">
-          Estrategia, nombre (si hace falta), voz, logo, colores, tipografías, aplicaciones
-          (fachada, cartelería, packaging, redes y web) y manual de marca.
+      <div class="wrap">
+        <SectionHead kicker="Qué incluye" id="inc-title" title="Qué incluye la identidad de marca." />
+        <ul class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {incluye.map((i, n) => (
+            <li class="tilt rounded-[26px] border-2 border-carbon/12 bg-papel p-7" data-reveal style={`--d:${n * 70}ms`}>
+              <Icon name={i.icon} class="size-9 text-brasa" aria-hidden="true" />
+              <h3 class="mt-5 text-xl md:text-2xl">{i.t}</h3>
+              <p class="mt-2 opacity-80">{i.d}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-10 flex flex-wrap gap-x-6 gap-y-2">
+          <a class="link font-medium" href={svc.page}>Ver el detalle del servicio</a>
+          <a class="link font-medium" href="/servicios/redes-sociales/">Aplicar la marca en las redes</a>
         </p>
-        <p class="mt-6"><a class="link font-medium" href={svc.page}>Ver el detalle del servicio</a></p>
         <p class="mt-8 text-sm opacity-75">{notaPrecios}</p>
       </div>
     </section>
 
-    <!-- 4 · CÓMO TRABAJAMOS ACÁ -->
-    <section id="atencion" class="section s-arena on-light" aria-labelledby="at-title">
+    <div class="s-papel"><Burn to="arena" /></div>
+
+    <!-- 4 · LOGO, IDENTIDAD Y BRANDING -->
+    <section id="diferencias" class="section s-arena on-light" aria-labelledby="dif-title">
       <span class="node" aria-hidden="true"></span>
       <div class="wrap wrap-narrow">
-        <SectionHead kicker="Cómo te atendemos" id="at-title" title="Cómo trabajamos en Mar del Plata." />
+        <SectionHead kicker="Para entendernos" id="dif-title" title="Logo, identidad y branding: en qué se diferencian." />
         <p class="lede mt-8 text-carbon/80">
-          Somos de acá: la primera reunión la hacemos en tu local, para ver la fachada, el mostrador
-          y cómo entra la gente. Después te mostramos la propuesta aplicada a tu negocio real,
-          no a una maqueta genérica.
+          El logo es el signo que te identifica. La identidad de marca es el sistema completo:
+          logo, colores, tipografías, voz y aplicaciones. El branding es el trabajo de definir
+          y sostener lo que la gente piensa de tu negocio. Un logo solo puede alcanzar para
+          empezar; si tenés local, redes y web, te conviene la identidad completa.
         </p>
       </div>
     </section>
 
-    <!-- 5 · PREGUNTAS + CTA -->
-    <section id="preguntas" class="section s-arena on-light pt-0" aria-labelledby="faq-title">
+    <!-- 5 · CÓMO TRABAJAMOS -->
+    <section id="como-trabajamos" class="section s-papel on-light" aria-labelledby="ct-title">
+      <span class="node" aria-hidden="true"></span>
+      <div class="wrap">
+        <SectionHead kicker="Cómo funciona" id="ct-title" title="Cómo trabajamos." />
+        <ol class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {comoTrabajamos.map((p, n) => (
+            <li class="rounded-[26px] border-2 border-carbon/12 bg-papel p-7" data-reveal style={`--d:${n * 70}ms`}>
+              <p class="label">{String(n + 1).padStart(2, '0')}</p>
+              <h3 class="mt-4 text-xl md:text-2xl">{p.t}</h3>
+              <p class="mt-2 opacity-80">{p.d}</p>
+            </li>
+          ))}
+        </ol>
+        <p class="mt-10">
+          ¿Vas a necesitar también la web? Mirá el{' '}
+          <a class="link font-medium" href="/servicios/desarrollo-web/mar-del-plata/">diseño de páginas web en Mar del Plata</a>.
+        </p>
+      </div>
+    </section>
+
+    <div class="s-papel"><Burn to="carbon" /></div>
+
+    <!-- 6 · TEMPORADA Y RESTO DEL AÑO -->
+    <section id="temporada" class="section s-carbon" aria-labelledby="temp-title">
+      <span class="node" aria-hidden="true"></span>
+      <div class="wrap">
+        <SectionHead kicker="Negocios de Mar del Plata" id="temp-title" title="Una marca para la temporada y para el resto del año." />
+        <ul class="mt-12 grid gap-6 md:grid-cols-3">
+          {temporada.map((c, n) => (
+            <li class="flex gap-4 rounded-[26px] border-2 border-arena/15 bg-arena/[.04] p-7" data-reveal style={`--d:${n * 70}ms`}>
+              <Chispa class="mt-1 size-7 shrink-0 text-fuego" stroke={50} />
+              <div>
+                <h3 class="text-xl md:text-2xl">{c.t}</h3>
+                <p class="mt-2 opacity-85">{c.d}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <div class="s-carbon"><Burn to="arena" /></div>
+
+    <!-- 7 · PREGUNTAS + CTA -->
+    <section id="preguntas" class="section s-arena on-light" aria-labelledby="faq-title">
       <span class="node" aria-hidden="true"></span>
       <div class="wrap wrap-narrow">
-        <SectionHead kicker="Preguntas frecuentes" id="faq-title" title="Preguntas frecuentes." />
+        <SectionHead kicker="Preguntas frecuentes" id="faq-title" title="Preguntas frecuentes sobre branding." />
         <div class="mt-10 divide-y divide-current/15 border-y border-current/15">
           {faqs.map((f) => (
             <details class="faq group py-1">
@@ -162,7 +260,7 @@ const jsonLd = [
         </div>
 
         <div class="mt-12 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <WaButton message={mensaje} label={svc.cta} origin="final" campaign="identidad-de-marca-mar-del-plata" servicio="identidad-de-marca" ciudad="mar-del-plata" size="lg" />
+          <WaButton message={mensaje} label="Pedir presupuesto" origin="final" campaign="identidad-de-marca-mar-del-plata" servicio="identidad-de-marca" ciudad="mar-del-plata" size="lg" />
           <a href="/donde-trabajamos/" class="btn btn-ghost btn-lg">Dónde trabajamos</a>
         </div>
       </div>

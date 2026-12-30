@@ -8,7 +8,7 @@ export const site = {
   name: 'Traka',
   tagline: 'Que te encuentren.',
   url: 'https://trakadigital.com',
-  description: 'Webs simples y Perfil de Empresa en Google para comercios y pymes. Precio cerrado, plazos por escrito y una persona que responde por WhatsApp.',
+  description: 'Webs simples y Perfil de Empresa en Google para comercios y pymes. Precio cerrado, plazos por escrito y un contacto directo por WhatsApp.',
 
   // Formato internacional sin "+": 54 9 223 6769943 (Mar del Plata).
   whatsapp: '5492236769943',
@@ -333,7 +333,73 @@ export function servicioPorSlug(slug: string): Servicio | undefined {
 /** Los tres servicios que tienen páginas por ciudad, en orden. */
 export const serviciosConCiudad = ['desarrollo-web', 'posicionamiento-seo', 'plataformas-a-medida'] as const;
 
+/**
+ * Mensaje del botón "Pedir análisis gratis". Abre WhatsApp con el pedido ya
+ * escrito y termina en dos puntos, para que la persona complete su web o su
+ * Instagram antes de enviarlo.
+ */
+export const mensajeAnalisisGratis = 'Hola, quiero el análisis gratis de mi negocio. Mi web o Instagram es: ';
+
+/**
+ * Junta las preguntas fijas del servicio con las propias de la ciudad y
+ * descarta las del servicio que la ciudad ya responde, mejor y con su contexto.
+ *
+ * Dos preguntas son la misma cuando, sin tildes ni signos, una empieza igual
+ * que la otra: "¿Cuánto tarda en verse?" y "¿Cuánto tarda en verse acá?", o
+ * "¿Cuánto sale?" y "¿Cuánto sale una plataforma?". Gana siempre la de la
+ * ciudad. Como de acá salen la FAQ visible y el FAQPage del schema, no pueden
+ * quedar distintos.
+ */
+export function faqsSinRepetir<T extends { q: string }>(delServicio: readonly T[], deLaCiudad: readonly T[]): T[] {
+  const limpiar = (q: string) =>
+    q.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+      .replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+  const esLaMisma = (a: string, b: string) => {
+    const [corta, larga] = a.length <= b.length ? [a, b] : [b, a];
+    return larga === corta || larga.startsWith(`${corta} `);
+  };
+  const locales = deLaCiudad.map((f) => limpiar(f.q));
+  return [
+    ...delServicio.filter((g) => !locales.some((l) => esLaMisma(limpiar(g.q), l))),
+    ...deLaCiudad,
+  ];
+}
+
 export const notaPrecios = 'Precios en pesos argentinos. El precio final te llega por escrito antes de empezar.';
+
+/* -------------------------------------------------------------- opiniones */
+
+export type Opinion = {
+  /** La cita, tal como la dio el cliente. No se reescribe ni se resume. */
+  texto: string;
+  /** Quién firma. */
+  firma: string;
+  /**
+   * Etiqueta del servicio. Las palabras clave van acá y no dentro de la cita:
+   * la cita es de la persona, la etiqueta es nuestra.
+   */
+  etiqueta: string;
+  /** Id del servicio en el que se muestra. */
+  servicio: string;
+  /** Enlace al caso, cuando el cliente tiene uno publicado. */
+  caso?: { href: string; label: string };
+};
+
+/**
+ * Las opiniones publicadas. Sumar una es agregar un objeto acá.
+ * Sin estrellas y sin AggregateRating: no hay un sistema de puntuación detrás.
+ */
+export const opiniones: readonly Opinion[] = [
+  {
+    texto: 'Contratamos el SEO por tres meses y nos ayudaron con la configuración y la estructura de la web. Estamos muy contentos con los resultados.',
+    firma: 'Canella en Rama',
+    etiqueta: 'Posicionamiento SEO',
+    servicio: 'seo',
+  },
+];
+
+/** La home muestra la sección recién cuando hay tres opiniones publicadas. */
+export const MINIMO_OPINIONES_HOME = 3;
 
 /* ------------------------------------------------- selector ¿Qué necesitás? */
 
@@ -404,6 +470,19 @@ export const pasos = [
 
 /* ----------------------------------------------------------------- proceso */
 
+/**
+ * El trabajo que mostramos en las ciudades donde todavía no tenemos un caso
+ * propio. Se nombra de dónde es el cliente para no dar a entender que el caso
+ * es de la ciudad que se está viendo. Los números llevan su fuente y su fecha.
+ */
+export const casoMdp = {
+  texto:
+    'Lo hicimos para un negocio de Mar del Plata: Aquabon, una lavandería de barrio. ' +
+    'Después de ordenar su web y su Perfil de Empresa, apareció 10.150 veces en Google en 28 días.',
+  fuente: 'Google Search Console, 12/11 al 9/12/2026.',
+  enlace: { href: '/proyectos/aquabon/', label: 'Ver el caso de Aquabon' },
+} as const;
+
 export const steps = [
   { t: 'Escuchamos', d: 'Nos contás cómo funciona tu negocio y qué querés que pase.' },
   { t: 'Plan a medida', d: 'Te pasamos alcance, plazo y precio cerrado, por escrito.' },
@@ -436,6 +515,6 @@ export const faqs = [
   },
   {
     q: '¿Con quién hablo?',
-    a: 'Con una sola persona, por WhatsApp. No hay call centers ni tickets.',
+    a: 'Tenés una persona de referencia durante todo el proyecto, por WhatsApp, y un equipo de diseño, SEO y gestión de proyectos detrás. No hay call centers ni tickets.',
   },
 ] as const;

@@ -23,7 +23,7 @@ import Process from '../../../components/Process.astro';
 import FinalCta from '../../../components/FinalCta.astro';
 import BloquesLocales from '../../../components/BloquesLocales.astro';
 import OtrosServiciosMdp from '../../../components/OtrosServiciosMdp.astro';
-import { SITE_URL, notaPrecios, servicioPorSlug, serviciosConCiudad } from '../../../site';
+import { SITE_URL, notaPrecios, mensajeAnalisisGratis, servicioPorSlug, serviciosConCiudad, faqsSinRepetir, casoMdp, steps } from '../../../site';
 
 export async function getStaticPaths() {
   const ciudades = await getCollection('ciudades');
@@ -61,10 +61,24 @@ const casosDelServicio = (await getCollection('proyectos'))
   .filter((c) => c.data.caso && c.data.servicio === svc.id)
   .sort((a, b) => a.data.orden - b.data.orden);
 
-const faqsTodas = [...d.faqs.slice(0, 3), ...loc.faqsCiudad];
+const faqsTodas = faqsSinRepetir(d.faqs.slice(0, 3), loc.faqsCiudad);
+// La prueba local va arriba, antes del contexto; el resto, después del caso.
+const bloquesArriba = loc.bloquesLocales.filter((b) => b.posicion === 'antes-del-contexto');
+const bloquesAbajo = loc.bloquesLocales.filter((b) => b.posicion !== 'antes-del-contexto');
 // Mar del Plata tiene su propia landing de identidad de marca, así que ahí se
 // muestran además los enlaces cruzados entre los cuatro servicios de la ciudad.
 const esMdp = ciudad.id === 'mar-del-plata';
+/**
+ * En las ciudades sin landing propia de cada servicio, lo que se repite entre
+ * páginas (qué incluye, el proceso) va resumido y con enlace a la página
+ * general: así pesa más el texto propio de la ciudad que el compartido.
+ * Sólo en web y SEO, que son las dos páginas por ciudad que se trabajaron.
+ */
+const resumida = !esMdp && (slug === 'desarrollo-web' || slug === 'posicionamiento-seo');
+const incluyeVisible = resumida ? d.incluye.slice(0, 3) : d.incluye;
+// Las páginas por rubro que le sirven a esta ciudad, menos la del servicio que
+// se está viendo, para que la página no se enlace a sí misma.
+const enlacesRubro = resumida ? ciudad.data.enlacesRubro.filter((e) => e.href !== svc.page) : [];
 const precioNumero = svc.price.match(/[\d.]+/)?.[0]?.replace(/\./g, '');
 
 const jsonLd = [
@@ -126,8 +140,9 @@ const jsonLd = [
             </div>
           </div>
 
-          <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <WaButton message={loc.whatsappMensaje} label={svc.cta} origin="hero" campaign={campaign} servicio={slug} ciudad={ciudad.id} size="lg" />
+            {esMdp && <WaButton message={mensajeAnalisisGratis} label="Pedir análisis gratis" origin="hero-analisis" campaign="analisis-gratis" servicio={slug} ciudad={ciudad.id} variant="arena" size="lg" evento="analisis_whatsapp" />}
             <a href="#incluye" class="btn btn-ghost btn-lg">Ver qué incluye</a>
           </div>
         </div>
@@ -135,6 +150,38 @@ const jsonLd = [
         <ServiceVisual servicio={svc.id} />
       </div>
     </section>
+
+    {loc.respuestaDirecta && (
+      <section id="respuesta" class="section s-papel on-light pt-0" aria-label={`Qué hacemos en ${nombre}`}>
+        <div class="wrap wrap-narrow">
+          <p class="lede hairline pt-9 text-carbon/85">{loc.respuestaDirecta}</p>
+        </div>
+      </section>
+    )}
+
+    {loc.etapas && (
+      <section id="etapas" class="section s-papel on-light pt-0" aria-labelledby="et-title">
+        <span class="node" aria-hidden="true"></span>
+        <div class="wrap wrap-narrow">
+          <SectionHead kicker="Cómo funciona" id="et-title" title={loc.etapas.titulo} />
+          <div class="tabla-etapas mt-10">
+            <table>
+              <thead>
+                <tr><th scope="col">Etapa</th><th scope="col">Qué hacemos</th></tr>
+              </thead>
+              <tbody>
+                {loc.etapas.filas.map((f) => (
+                  <tr><th scope="row">{f.cuando}</th><td>{f.que}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {loc.etapas.nota && <p class="lede mt-8 text-carbon/80">{loc.etapas.nota}</p>}
+        </div>
+      </section>
+    )}
+
+    <BloquesLocales bloques={bloquesArriba} prefijo="prueba" />
 
     <!--
       2 · PRUEBA — reseñas de Google y logos de clientes.
@@ -153,6 +200,45 @@ const jsonLd = [
         </div>
       </div>
     </section>
+
+    {enlacesRubro.length > 0 && (
+      <section id="rubros" class="section s-arena on-light pt-0" aria-labelledby="ru-title">
+        <div class="wrap wrap-narrow">
+          <h2 id="ru-title" class="text-2xl md:text-3xl">Negocios como los de acá</h2>
+          <ul class="mt-6 grid gap-4">
+            {enlacesRubro.map((e) => (
+              <li>
+                <a class="link" href={e.href}>{e.label}</a>
+                {e.texto && <span class="opacity-80"> — {e.texto}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    {loc.precioLocal && (
+      <section id="precio-local" class="section s-arena on-light pt-0" aria-labelledby="pl-title">
+        <span class="node" aria-hidden="true"></span>
+        <div class="wrap wrap-narrow">
+          <SectionHead kicker="Precio" id="pl-title" title={loc.precioLocal.titulo} />
+          <p class="lede mt-8 text-carbon/80">{loc.precioLocal.intro}</p>
+          <ul class="mt-10 grid gap-4">
+            {loc.precioLocal.factores.map((f, n) => (
+              <li class="tilt rounded-[26px] border-2 border-carbon/12 bg-papel p-6 md:p-7" data-reveal style={`--d:${n * 70}ms`}>
+                <h3 class="font-display text-xl font-bold md:text-2xl">{f.t}</h3>
+                <p class="mt-2 opacity-80">{f.d}</p>
+              </li>
+            ))}
+          </ul>
+          {loc.precioLocal.cierre && <p class="lede mt-10 text-carbon/80">{loc.precioLocal.cierre}</p>}
+          {loc.precioLocal.enlace && (
+            <p class="mt-6"><a class="link font-medium" href={loc.precioLocal.enlace.href}>{loc.precioLocal.enlace.label}</a></p>
+          )}
+          <p class="mt-8 text-sm opacity-75">{notaPrecios}</p>
+        </div>
+      </section>
+    )}
 
     <div class="s-arena"><Burn to="carbon" /></div>
 
@@ -188,7 +274,7 @@ const jsonLd = [
           lede={`Es lo mismo que en el resto del país: no cobramos ni entregamos distinto por estar en ${nombre}.`}
         />
         <ul class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {d.incluye.map((i, n) => (
+          {incluyeVisible.map((i, n) => (
             <li class="tilt rounded-[26px] border-2 border-carbon/12 bg-papel p-7" data-reveal style={`--d:${n * 70}ms`}>
               <Icon name={i.icon} class="size-9 text-brasa" aria-hidden="true" />
               <h3 class="mt-5 text-xl md:text-2xl">{i.t}</h3>
@@ -196,6 +282,9 @@ const jsonLd = [
             </li>
           ))}
         </ul>
+        {resumida && (
+          <p class="mt-10"><a class="link" href={svc.page}>Ver todo lo que incluye {svc.name.toLowerCase()}</a></p>
+        )}
         <p class="mt-10 text-sm opacity-75">{notaPrecios}</p>
       </div>
     </section>
@@ -210,12 +299,16 @@ const jsonLd = [
               kicker="Un trabajo nuestro"
               id="caso-title"
               title="Así se ve lo que entregamos."
-              lede="Lo que construimos para otros negocios, visto como lo ve su cliente."
+              lede={resumida ? casoMdp.texto : 'Lo que construimos para otros negocios, visto como lo ve su cliente.'}
             />
             <div class="snap-row snap-row--cases mt-12" data-scrollx tabindex="0" role="group" aria-label="Trabajos nuestros, deslizá para ver más">
               {casosDelServicio.map((c) => <a href={`/proyectos/${c.id}/`} class="block"><CaseCard name={c.data.nombre} kind={c.data.kind} tone={c.data.tone} servicio={c.data.servicio} captura={c.data.captura} /></a>)}
             </div>
-            <p class="mt-10"><a class="link" href="/proyectos/">Ver todos los proyectos</a></p>
+            {resumida && <p class="mt-8 text-sm opacity-75">Fuente: {casoMdp.fuente}</p>}
+            <p class="mt-10 flex flex-wrap gap-x-8 gap-y-3">
+              {resumida && <a class="link" href={casoMdp.enlace.href}>{casoMdp.enlace.label}</a>}
+              <a class="link" href="/proyectos/">Ver todos los proyectos</a>
+            </p>
           </>
         ) : (
           <>
@@ -223,9 +316,13 @@ const jsonLd = [
               kicker="Nuestros trabajos"
               id="caso-title"
               title="Mirá lo que venimos construyendo."
-              lede="Páginas y plataformas que hicimos para otros negocios."
+              lede={resumida ? casoMdp.texto : 'Páginas y plataformas que hicimos para otros negocios.'}
             />
-            <p class="mt-8"><a class="link" href="/proyectos/">Ver todos los proyectos</a></p>
+            {resumida && <p class="mt-8 text-sm opacity-75">Fuente: {casoMdp.fuente}</p>}
+            <p class="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+              {resumida && <a class="link" href={casoMdp.enlace.href}>{casoMdp.enlace.label}</a>}
+              <a class="link" href="/proyectos/">Ver todos los proyectos</a>
+            </p>
           </>
         )}
       </div>
@@ -233,13 +330,13 @@ const jsonLd = [
 
     <div class="s-mar"><Burn to="arena" /></div>
 
-    <BloquesLocales bloques={loc.bloquesLocales} />
+    <BloquesLocales bloques={bloquesAbajo} />
 
     <!-- 7 · CÓMO TE ATENDEMOS -->
     <section id="atencion" class="section s-arena on-light" aria-labelledby="at-title">
       <span class="node" aria-hidden="true"></span>
       <div class="wrap wrap-narrow">
-        <SectionHead kicker="Cómo te atendemos" id="at-title" title={`Una persona, y siempre la misma.`} />
+        <SectionHead kicker="Cómo te atendemos" id="at-title" title="Un equipo, y un contacto directo." />
         <p class="lede mt-8 text-carbon/80">{ciudad.data.atencion}</p>
       </div>
     </section>
@@ -249,7 +346,21 @@ const jsonLd = [
       <span class="node" aria-hidden="true"></span>
       <div class="wrap">
         <SectionHead kicker="Cómo funciona" id="proc-title" title="De la charla a la entrega, en cuatro pasos." />
-        <div class="mt-12"><Process /></div>
+        {resumida ? (
+          <>
+            <ol class="mt-10 flex flex-wrap gap-x-8 gap-y-3">
+              {steps.map((paso, n) => (
+                <li class="flex items-baseline gap-2">
+                  <span class="text-sm font-bold text-brasa">0{n + 1}</span>
+                  <strong class="text-lg">{paso.t}</strong>
+                </li>
+              ))}
+            </ol>
+            <p class="mt-10"><a class="link" href={svc.page}>Ver el proceso completo</a></p>
+          </>
+        ) : (
+          <div class="mt-12"><Process /></div>
+        )}
       </div>
     </section>
 
@@ -265,7 +376,14 @@ const jsonLd = [
                 <span>{f.q}</span>
                 <Icon name="ph:plus-bold" class="faq__plus size-6 shrink-0 text-fuego" aria-hidden="true" />
               </summary>
-              <p class="max-w-2xl pb-6 opacity-80">{f.a}</p>
+              <div class="max-w-2xl pb-6">
+                <p class="opacity-80">{f.a}</p>
+                {'enlaces' in f && f.enlaces.length > 0 && (
+                  <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                    {f.enlaces.map((e) => <li><a class="link text-sm" href={e.href}>{e.label}</a></li>)}
+                  </ul>
+                )}
+              </div>
             </details>
           ))}
         </div>
@@ -302,3 +420,18 @@ const jsonLd = [
 
   <FinalCta message={loc.whatsappMensaje} origin="cta-final" />
 </Base>
+
+<style>
+/* La tabla de etapas: en celular las celdas se apilan y la fila queda como una tarjeta. */
+.tabla-etapas table { width: 100%; border-collapse: collapse; text-align: left; }
+.tabla-etapas th, .tabla-etapas td { padding: 1rem 0; vertical-align: top; border-bottom: 1px solid rgb(27 23 20 / .15); }
+.tabla-etapas thead th { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+.tabla-etapas tbody th { font-weight: 700; padding-right: 1.5rem; width: 34%; }
+@media (max-width: 639px) {
+  .tabla-etapas thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tabla-etapas tr { display: block; border-bottom: 1px solid rgb(27 23 20 / .15); padding: 1rem 0; }
+  .tabla-etapas th, .tabla-etapas td { display: block; width: auto; padding: 0; border: 0; }
+  .tabla-etapas tbody th { width: auto; padding-right: 0; }
+  .tabla-etapas tbody td { margin-top: .4rem; opacity: .85; }
+}
+</style>

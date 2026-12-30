@@ -12,14 +12,22 @@ import CaseCard from '../components/CaseCard.astro';
 import { destinoProyecto } from '../proyectos';
 import Servicios from '../components/Servicios.astro';
 import Process from '../components/Process.astro';
+import Opiniones from '../components/Opiniones.astro';
 import Faq from '../components/Faq.astro';
 import FinalCta from '../components/FinalCta.astro';
 import { getCollection } from 'astro:content';
-import { faqs, pasos, servicios, notaPrecios, site, SITE_URL } from '../site';
+import { faqs, pasos, servicios, notaPrecios, mensajeAnalisisGratis, opiniones, MINIMO_OPINIONES_HOME, site, SITE_URL } from '../site';
 
 const servicioDe = (id: string) => servicios.find((s) => s.id === id)!;
 
-const proyectos = (await getCollection('proyectos')).sort((a, b) => a.data.orden - b.data.orden);
+const todosLosProyectos = (await getCollection('proyectos')).sort((a, b) => a.data.orden - b.data.orden);
+// "Negocios reales" es una afirmación: debajo van sólo clientes y productos
+// reales. Las demos por rubro se muestran aparte, con su propio título.
+const proyectos = todosLosProyectos.filter((p) => !p.data.demo);
+const demos = todosLosProyectos.filter((p) => p.data.demo);
+// En la home la sección aparece recién con tres opiniones: con una o dos,
+// un bloque entero para tan poco queda peor que no tenerlo.
+const opinionesHome = opiniones.length >= MINIMO_OPINIONES_HOME ? opiniones : [];
 const guias = (await getCollection('guias')).sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime()).slice(0, 2);
 
 const jsonLd = [
@@ -39,7 +47,7 @@ const jsonLd = [
 ---
 <Base
   title="Webs y posicionamiento en Google para negocios | Traka"
-  description="Webs desde $200.000 y Perfil de Empresa en Google para comercios y pymes. Precio por escrito y una persona que te responde por WhatsApp."
+  description="Webs desde $200.000 y Perfil de Empresa en Google para comercios y pymes. Precio por escrito y un contacto directo por WhatsApp."
   path="/"
   jsonLd={jsonLd}
 >
@@ -65,8 +73,9 @@ const jsonLd = [
             Armamos tu Perfil de Empresa en Google y una web clara para el celular. El objetivo no son las visitas: son los mensajes.
           </p>
 
-          <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <WaButton message="Hola, quiero una web para mi negocio. Vi que arrancan en $200.000." label="Quiero mi web" origin="hero" size="lg" />
+            <WaButton message={mensajeAnalisisGratis} label="Pedir análisis gratis" origin="hero-analisis" campaign="analisis-gratis" variant="arena" size="lg" evento="analisis_whatsapp" />
             <a href="#servicios" class="btn btn-ghost btn-lg">Ver precios</a>
           </div>
 
@@ -74,7 +83,7 @@ const jsonLd = [
             {[
               { k: 'Webs', v: 'Desde $200.000' },
               { k: 'Plazos', v: 'Por escrito' },
-              { k: 'Quién atiende', v: 'Una persona' },
+              { k: 'Quién atiende', v: 'Un equipo, un contacto' },
             ].map((s) => (
               <li>
                 <p class="label">{s.k}</p>
@@ -161,8 +170,9 @@ const jsonLd = [
         <div class="rounded-[26px] border-2 border-carbon/12 bg-arena/40 p-7 md:p-10" data-reveal>
           <h2 id="mdp-title" class="font-display text-2xl font-extrabold md:text-3xl">¿Tu negocio está en Mar del Plata?</h2>
           <p class="lede mt-4 max-w-3xl text-carbon/80">
-            Somos de acá. Mirá cómo trabajamos el <a class="link" href="/servicios/desarrollo-web/mar-del-plata/">diseño web en Mar del Plata</a>{' '}
-            y el <a class="link" href="/servicios/posicionamiento-seo/mar-del-plata/">posicionamiento en Google en Mar del Plata</a>.{' '}
+            Somos de acá. Mirá cómo trabajamos el <a class="link" href="/servicios/desarrollo-web/mar-del-plata/">diseño web en Mar del Plata</a>,{' '}
+            el <a class="link" href="/servicios/posicionamiento-seo/mar-del-plata/">posicionamiento en Google en Mar del Plata</a>{' '}
+            y el <a class="link" href="/servicios/identidad-de-marca/mar-del-plata/">branding en Mar del Plata</a>.{' '}
             También trabajamos en <a class="link" href="/donde-trabajamos/">Tandil, Necochea, Balcarce, Miramar y Tres Arroyos</a>.
           </p>
         </div>
@@ -179,10 +189,24 @@ const jsonLd = [
         <div class="snap-row snap-row--cases mt-12" data-scrollx tabindex="0" role="group" aria-label="Casos de clientes, deslizá para ver más">
           {proyectos.map((p) => <a href={destinoProyecto(p)} class="block"><CaseCard name={p.data.nombre} kind={p.data.kind} tone={p.data.tone} servicio={p.data.servicio} captura={p.data.captura} descripcion={p.data.descripcion} /></a>)}
         </div>
+
+        {demos.length > 0 && (
+          <div class="mt-20">
+            <h2 class="font-display text-2xl font-extrabold md:text-3xl">Demos por rubro</h2>
+            <p class="lede mt-4 max-w-2xl opacity-85">
+              No son clientes: son páginas que armamos para mostrar cómo se resuelve un rubro.
+            </p>
+            <div class="snap-row snap-row--cases mt-10" data-scrollx tabindex="0" role="group" aria-label="Demos por rubro, deslizá para ver más">
+              {demos.map((p) => <a href={destinoProyecto(p)} class="block"><CaseCard name={p.data.nombre} kind={p.data.kind} tone={p.data.tone} servicio={p.data.servicio} captura={p.data.captura} descripcion={p.data.descripcion} /></a>)}
+            </div>
+          </div>
+        )}
       </div>
     </section>
 
     <div class="s-mar"><Burn to="arena" /></div>
+
+    <Opiniones opiniones={opinionesHome} />
 
     <!-- 6 · PROCESO -->
     <section id="proceso" class="section s-arena on-light" aria-labelledby="proc-title">
@@ -200,7 +224,7 @@ const jsonLd = [
         <div>
           <SectionHead kicker="Sin vueltas" id="sv-title" title="Lo que prometemos es lo que podemos cumplir." />
           <ul class="mt-10 space-y-5">
-            {['Precio a la vista.', 'Plazos por escrito.', 'Una persona que responde.', 'Resultados medidos en consultas, no en likes.'].map((t, i) => (
+            {['Precio a la vista.', 'Plazos por escrito.', 'Un contacto directo.', 'Resultados medidos en consultas, no en likes.'].map((t, i) => (
               <li class="flex items-center gap-4 border-b border-carbon/15 pb-5 font-display text-2xl font-bold md:text-3xl" data-reveal style={`--d:${i * 80}ms`}>
                 <Chispa class="size-7 shrink-0 text-fuego" stroke={50} />{t}
               </li>

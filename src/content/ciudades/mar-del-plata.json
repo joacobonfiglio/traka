@@ -2,13 +2,13 @@
   "ciudadNombre": "Mar del Plata",
   "areaServed": "Mar del Plata, Buenos Aires, Argentina",
   "orden": 1,
-  "atencion": "Somos de acá, así que la primera reunión la hacemos donde te quede cómodo: en tu local, en un café del centro o por videollamada si estás corto de tiempo. Después seguimos por WhatsApp y hay una persona atrás, siempre la misma, haciendo seguimiento a lo largo de todo el proyecto. Si escribís en horario comercial, te contestamos el mismo día.",
+  "atencion": "Somos de acá, así que la primera reunión la hacemos donde te quede cómodo: en tu local, en un café del centro o por videollamada si estás corto de tiempo. Después seguimos por WhatsApp y tenés una persona de referencia haciendo seguimiento a lo largo de todo el proyecto, con el equipo detrás. Si escribís en horario comercial, te contestamos el mismo día.",
   "servicios": {
     "desarrollo-web": {
-      "title": "Diseño web en Mar del Plata desde $200.000 | Traka",
-      "metaDescription": "Diseño web en Mar del Plata pensado para el celular, con botón de WhatsApp. Desde $200.000 y lista en 3 a 4 semanas. Atención personal, acá.",
-      "h1": "Diseño web en Mar del Plata que trae consultas",
-      "bajada": "Tu web propia, armada primero para el celular, con un botón para que te escriban. Nos juntamos en persona, cerramos el precio por escrito y en 3 o 4 semanas está publicada.",
+      "title": "Diseño de páginas web en Mar del Plata | Traka",
+      "metaDescription": "Páginas web para comercios y pymes de Mar del Plata, desde $200.000. Textos incluidos, WhatsApp en cada sección y entrega en 3 a 4 semanas.",
+      "h1": "Diseño de páginas web en Mar del Plata",
+      "bajada": "Tu web propia, pensada para el celular y para que te escriban. Precio por escrito y publicada en 3 a 4 semanas.",
       "contextoLocal": [
         "En Mar del Plata casi todos los rubros conviven con dos ciudades distintas: la de enero y febrero, con la calle llena y gente que no conoce nada, y la del resto del año, con clientes de toda la vida. Esas dos ciudades buscan de maneras distintas, y una web que solo sirve para una de las dos te deja la mitad del año a media máquina.",
         "El visitante que llega en temporada no te conoce, no tiene tu teléfono y decide con el celular en la mano, muchas veces parado en la vereda. Si entra a tu web y no encuentra en diez segundos qué hacés, dónde estás y cómo escribirte, se va al local de al lado. Para el cliente de todo el año, la web es lo que lo convence de que seguís abierto y de que sos en serio."
@@ -25,6 +25,38 @@
         {
           "q": "¿Cuánto sale una web acá?",
           "a": "Desde $200.000, igual que en el resto del país: no cobramos distinto por ciudad. El precio final depende del alcance y te llega por escrito antes de arrancar."
+        },
+        {
+          "q": "¿Hacen páginas para mi rubro?",
+          "a": "Trabajamos con comercios y servicios. Tenemos páginas pensadas para cafeterías, lavanderías, alojamientos temporarios y salud y bienestar.",
+          "enlaces": [
+            {
+              "href": "/paginas-web-para/cafeterias/",
+              "label": "Cafeterías"
+            },
+            {
+              "href": "/paginas-web-para/lavanderias/",
+              "label": "Lavanderías"
+            },
+            {
+              "href": "/paginas-web-para/alojamientos-temporarios/",
+              "label": "Alojamientos temporarios"
+            },
+            {
+              "href": "/paginas-web-para/salud-y-bienestar/",
+              "label": "Salud y bienestar"
+            }
+          ]
+        },
+        {
+          "q": "¿Y si ya tengo una web?",
+          "a": "La revisamos gratis y te decimos si conviene mejorarla o hacerla de nuevo.",
+          "enlaces": [
+            {
+              "href": "/analisis-web-gratis/",
+              "label": "Pedir el análisis gratis"
+            }
+          ]
         }
       ],
       "whatsappMensaje": "Hola, tengo un negocio en Mar del Plata y quiero una página web",
@@ -41,33 +73,64 @@
       "bloquesLocales": [
         {
           "kicker": "Prueba local",
-          "titulo": "Negocios de Mar del Plata que ya trabajan con nosotros",
+          "titulo": "Webs que hicimos en Mar del Plata",
           "parrafos": [],
           "itemsTitulo": "",
           "items": [
             {
-              "nombre": "Tintorería Constitución",
-              "href": "/proyectos/tintoreria-constitucion/",
-              "texto": "tintorería de la zona norte sobre Av. Constitución: web con una página por servicio, páginas por barrio para el retiro a domicilio y guías de cuidado de prendas."
-            },
-            {
               "nombre": "Aquabon",
               "href": "/proyectos/aquabon/",
-              "texto": "lavandería en Gascón 2189: web con páginas para cada barrio donde retiran y un blog que responde las dudas que llegan al mostrador."
+              "texto": "Recibe más de 5 consultas, retiros y entregas a domicilio por día.",
+              "fuente": "Aquabon, diciembre de 2026",
+              "enlace": "Ver el caso de Aquabon"
+            },
+            {
+              "nombre": "Tintorería Constitución",
+              "href": "/proyectos/tintoreria-constitucion/",
+              "texto": "Pasó del boca en boca a recibir consultas todos los días.",
+              "fuente": "Tintorería Constitución, diciembre de 2026",
+              "enlace": "Ver el caso de Tintorería Constitución"
             },
             {
               "nombre": "Toston",
               "href": "/proyectos/toston/",
-              "texto": "tostones uruguayos en Mar del Plata."
+              "texto": "Marca, identidad y web de lanzamiento para una tostonería de la ciudad.",
+              "fuente": "",
+              "enlace": "Ver el proyecto de Toston"
             }
           ],
-          "cierre": "Las conocés: están en la ciudad. Por eso armamos cada web pensando en cómo busca la gente de acá, con temporada y sin temporada."
+          "cierre": "Las conocés: están en la ciudad. Por eso armamos cada web pensando en cómo busca la gente de acá, con temporada y sin temporada.",
+          "posicion": "antes-del-contexto"
         }
-      ]
+      ],
+      "respuestaDirecta": "En Traka diseñamos páginas web para comercios y pymes de Mar del Plata desde $200.000. Incluye diseño propio, textos, hasta 5 secciones, botón de WhatsApp y medición de consultas. El plazo normal es de 3 a 4 semanas desde que tenemos el material.",
+      "precioLocal": {
+        "titulo": "Cuánto cuesta una página web en Mar del Plata.",
+        "intro": "Arranca en $200.000. El precio final cambia según tres cosas:",
+        "factores": [
+          {
+            "t": "Cuántas secciones necesitás",
+            "d": "Una web de servicios no lleva lo mismo que una con una página por zona o por rubro."
+          },
+          {
+            "t": "Qué material tenés",
+            "d": "Fotos, logo y textos listos acortan el trabajo."
+          },
+          {
+            "t": "Qué querés que haga",
+            "d": "Mostrar y recibir consultas es una cosa; un sistema propio es otra."
+          }
+        ],
+        "cierre": "Te pasamos el precio cerrado antes de empezar.",
+        "enlace": {
+          "href": "/guias/cuanto-cuesta-una-pagina-web/",
+          "label": "Leer la guía: cuánto cuesta una página web"
+        }
+      }
     },
     "posicionamiento-seo": {
-      "title": "SEO en Mar del Plata: aparecé primero en Google | Traka",
-      "metaDescription": "Posicionamiento SEO en Mar del Plata: búsquedas locales, Perfil de Empresa en Google y Maps. Desde $150.000, con informe de lo que entra.",
+      "title": "Posicionamiento SEO en Mar del Plata | Traka",
+      "metaDescription": "SEO para negocios de Mar del Plata desde $150.000: Perfil de Empresa en Google, web y contenido, con un informe claro de lo que cambia.",
       "h1": "Posicionamiento SEO en Mar del Plata",
       "bajada": "Trabajamos para que aparezcas cuando alguien busca tu rubro en Mar del Plata, en Google y en Maps. Arranca en $150.000 y se presupuesta según la competencia que tengas.",
       "contextoLocal": [
@@ -86,6 +149,14 @@
         {
           "q": "¿Conviene arrancar antes de la temporada?",
           "a": "Sí. Si querés que el trabajo esté funcionando para enero, lo ideal es arrancar con varios meses de anticipación: Google tarda en acomodar los cambios y la temporada no espera."
+        },
+        {
+          "q": "¿Conviene SEO o publicidad en Google?",
+          "a": "La publicidad te muestra mientras pagás. El SEO tarda más, pero construye una presencia que no depende de cada clic. Si necesitás consultas ya, conviene tenerlo en cuenta al planificar."
+        },
+        {
+          "q": "¿También sirve para aparecer en las respuestas de la IA?",
+          "a": "Ayuda: datos claros, páginas que responden preguntas y un perfil coherente son la base para que te mencionen. Tampoco ahí se puede garantizar."
         }
       ],
       "whatsappMensaje": "Hola, tengo un negocio en Mar del Plata y quiero trabajar el posicionamiento en Google",
@@ -100,6 +171,24 @@
         }
       ],
       "bloquesLocales": [
+        {
+          "kicker": "Un ejemplo",
+          "titulo": "Un ejemplo de Mar del Plata",
+          "parrafos": [
+            "Aquabon, una lavandería de la ciudad, apareció 10.150 veces en Google en 28 días. En «lavandería mar del plata» tuvo una posición media de 7,6."
+          ],
+          "itemsTitulo": "",
+          "items": [],
+          "fuentes": [
+            "Google Search Console, 12/11 al 9/12/2026"
+          ],
+          "enlace": {
+            "href": "/proyectos/aquabon/",
+            "label": "Ver el caso de Aquabon"
+          },
+          "cierre": "",
+          "posicion": "antes-del-contexto"
+        },
         {
           "kicker": "Búsquedas locales",
           "titulo": "Lo que vemos en las búsquedas de Mar del Plata",
@@ -121,7 +210,26 @@
           ],
           "cierre": ""
         }
-      ]
+      ],
+      "respuestaDirecta": "El SEO en Mar del Plata se juega en dos lugares: el mapa y los resultados web. En Traka trabajamos los dos, desde $150.000: ordenamos tu Perfil de Empresa en Google, mejoramos tu web y creamos el contenido que responde lo que busca tu cliente.",
+      "etapas": {
+        "titulo": "Qué hacemos y cuándo.",
+        "filas": [
+          {
+            "cuando": "Primer mes",
+            "que": "Revisamos cómo aparecés hoy, corregimos la web y completamos el Perfil de Empresa"
+          },
+          {
+            "cuando": "Segundo y tercer mes",
+            "que": "Páginas por servicio y zona, contenido y plan de reseñas"
+          },
+          {
+            "cuando": "Desde el cuarto mes",
+            "que": "Reforzamos lo que empieza a aparecer y ajustamos con datos"
+          }
+        ],
+        "nota": "No prometemos un puesto. Te mostramos cada mes qué se movió."
+      }
     },
     "plataformas-a-medida": {
       "title": "Plataformas a medida en Mar del Plata | Traka",

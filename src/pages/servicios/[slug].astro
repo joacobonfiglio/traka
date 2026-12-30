@@ -9,8 +9,9 @@ import SectionHead from '../../components/SectionHead.astro';
 import WaButton from '../../components/WaButton.astro';
 import ServiceVisual from '../../components/ServiceVisual.astro';
 import Process from '../../components/Process.astro';
+import Opiniones from '../../components/Opiniones.astro';
 import FinalCta from '../../components/FinalCta.astro';
-import { SITE_URL, site, servicios, notaPrecios } from '../../site';
+import { SITE_URL, site, servicios, notaPrecios, opiniones } from '../../site';
 
 export function getStaticPaths() {
   return servicios
@@ -27,6 +28,7 @@ const guias = (await getCollection('guias'))
   .filter((g) => g.data.servicio === svc.id)
   .sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime());
 const precioNumero = svc.price.match(/[\d.]+/)?.[0]?.replace(/\./g, '');
+const opinionesDelServicio = opiniones.filter((o) => o.servicio === svc.id);
 
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -171,6 +173,8 @@ const jsonLd = [
         </div>
       </div>
     </section>
+
+    <Opiniones opiniones={opinionesDelServicio} />
 
     <!-- 6 · PREGUNTAS -->
     <section id="preguntas" class="section s-papel on-light" aria-labelledby="faq-title">

@@ -1,18 +1,91 @@
 {
   "nombre": "Tintorería Constitución",
-  "kind": "Página web",
+  "kind": "Caso de éxito",
   "servicio": "web",
   "tone": "arena",
   "orden": 1,
-  "title": "Tintorería Constitución: su página web | Traka",
-  "metaDescription": "La página web que hicimos para Tintorería Constitución: pensada para el celular, con los servicios claros y botón de WhatsApp en cada sección.",
-  "h1": "Tintorería Constitución",
-  "negocio": "Una tintorería de barrio que trabajaba casi todo de boca en boca y por WhatsApp. El problema no era la falta de clientes, era que quien no la conocía no tenía dónde ver qué servicios daba, cuánto tardaba cada uno ni si pasaban a buscar la ropa. Cada consulta nueva arrancaba de cero por mensaje.",
-  "queHicimos": [
-    "Una web de una sola página, armada primero para el celular, con los servicios y los tiempos de entrega a la vista.",
-    "Botón de WhatsApp en cada sección, con el mensaje ya escrito según desde dónde se toca.",
-    "Las dudas de siempre escritas en la página, para que la web las conteste sola y no haya que repetirlas por mensaje.",
-    "Datos de contacto, zona y horarios en un solo lugar, fáciles de actualizar."
+  "descripcion": "Web, SEO y redes para una tintorería de Mar del Plata con más de 25 años de oficio.",
+  "title": "Caso Tintorería Constitución: web y redes | Traka",
+  "metaDescription": "Cómo llevamos a internet a una tintorería de Mar del Plata con más de 25 años: web, SEO y redes que hoy traen consultas todos los días.",
+  "h1": "Tintorería Constitución: 25 años de oficio, ahora también en Google",
+  "resumen": [
+    "Tintorería y lavandería",
+    "Av. Constitución 5491, Mar del Plata",
+    "Web, SEO y redes sociales"
+  ],
+  "destacados": [
+    {
+      "valor": "Consultas todos los días",
+      "fuente": "Tintorería Constitución, diciembre de 2026."
+    }
+  ],
+  "portada": {
+    "src": "/proyectos/tintoreria-constitucion/home-escritorio.webp",
+    "alt": "Página de inicio de Tintorería Constitución, en Mar del Plata",
+    "width": 1333,
+    "height": 842
+  },
+  "secciones": [
+    {
+      "titulo": "El punto de partida: mucha trayectoria y poca presencia en internet",
+      "parrafos": [
+        "Tintorería Constitución lleva más de 25 años en la zona norte de Mar del Plata. Trabajaba casi todo de boca en boca: quien ya la conocía volvía, pero quien buscaba una tintorería en Google no la encontraba."
+      ]
+    },
+    {
+      "titulo": "Qué hicimos",
+      "items": [
+        {
+          "t": "Una web con una página para cada búsqueda",
+          "d": "11 servicios, 12 zonas y secciones para empresas, abonos y retiro a domicilio."
+        },
+        {
+          "t": "Pedidos por WhatsApp en un minuto",
+          "d": "El cliente elige el servicio y el mensaje ya sale escrito."
+        },
+        {
+          "t": "Guías que responden dudas reales",
+          "d": "12 guías sobre trajes, ambos médicos, vestidos de fiesta, cortinas y más."
+        },
+        {
+          "t": "Redes sociales con identidad propia",
+          "d": "Contenido constante para mostrar el oficio y que la recuerden."
+        }
+      ],
+      "imagenes": [
+        {
+          "src": "/proyectos/tintoreria-constitucion/home-celular.webp",
+          "alt": "Web de Tintorería Constitución en el celular",
+          "width": 484,
+          "height": 900
+        }
+      ]
+    },
+    {
+      "titulo": "Qué cambió",
+      "parrafos": [
+        "Hoy la tintorería recibe consultas todos los días. En 28 días, su web apareció 2.277 veces en los resultados de Google."
+      ],
+      "fuentes": [
+        "Tintorería Constitución, diciembre de 2026",
+        "Google Search Console, 12/11 al 9/12/2026"
+      ]
+    },
+    {
+      "titulo": "Lo que sigue",
+      "parrafos": [
+        "Trabajamos para que sea la tintorería de referencia de Mar del Plata también en internet."
+      ]
+    }
+  ],
+  "ctaCaso": {
+    "label": "Quiero algo así para mi negocio",
+    "mensaje": "Hola, vi el caso de Tintorería Constitución y quiero hacer algo así en mi negocio."
+  },
+  "relacionados": [
+    { "href": "/servicios/desarrollo-web/mar-del-plata/", "label": "Diseño web en Mar del Plata" },
+    { "href": "/servicios/posicionamiento-seo/mar-del-plata/", "label": "Posicionamiento SEO en Mar del Plata" },
+    { "href": "/servicios/redes-sociales/", "label": "Redes sociales" }
   ],
   "url": "https://www.tintoreriaconstitucion.com/",
   "captura": {

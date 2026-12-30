@@ -2,16 +2,25 @@
   "ciudadNombre": "Balcarce",
   "areaServed": "Balcarce, Buenos Aires, Argentina",
   "orden": 4,
-  "atencion": "Arrancamos con una videollamada y, si el proyecto lo amerita, viajamos a Balcarce para la reunión inicial: estamos a poco más de una hora. Después seguimos por WhatsApp, con una sola persona haciendo seguimiento de punta a punta del proyecto, y respuesta el mismo día en horario comercial.",
+  "atencion": "Arrancamos con una videollamada y, si el proyecto lo amerita, viajamos a Balcarce para la reunión inicial: estamos a poco más de una hora. Después seguimos por WhatsApp, con una persona de referencia haciendo seguimiento de punta a punta del proyecto y el equipo detrás, y respuesta el mismo día en horario comercial.",
+  "enlacesRubro": [
+    {
+      "href": "/servicios/plataformas-a-medida/",
+      "label": "Plataformas a medida",
+      "texto": "para los proveedores del agro que hoy manejan todo en planillas"
+    }
+  ],
   "servicios": {
     "desarrollo-web": {
       "title": "Diseño web en Balcarce desde $200.000 | Traka",
       "metaDescription": "Diseño web en Balcarce pensado para el celular, con botón de WhatsApp. Desde $200.000 y lista en 3 a 4 semanas. Seguimiento personal.",
       "h1": "Diseño web en Balcarce que trae consultas",
       "bajada": "Tu web propia, armada primero para el celular y con un botón para que te escriban. Precio cerrado por escrito y publicada en 3 o 4 semanas.",
+      "respuestaDirecta": "Hacemos páginas web para negocios de Balcarce desde $200.000, con alcance y precio cerrados por escrito. La armamos para que un cliente nuevo de la zona te tome en serio: qué hacés, a quién atendés y cómo contactarte, sin vueltas. Si el proyecto lo amerita viajamos para la reunión inicial.",
       "contextoLocal": [
         "Balcarce es una ciudad donde buena parte de la actividad gira alrededor del campo: proveedores de insumos, servicios para la producción, maquinaria, transporte y todo el comercio que vive de eso. Son negocios donde la venta se cierra por confianza y por recomendación, y donde la web no reemplaza al vínculo, pero sí decide si un cliente nuevo te toma en serio.",
-        "A eso se suma un turismo puntual y concentrado, con el Museo Fangio como gran referencia: gente que llega por el día, muchas veces de paso, y que busca en el celular dónde comer o qué hacer mientras está acá. Es una ventana corta, y el que aparece primero se la lleva."
+        "A eso se suma un turismo puntual y concentrado, con el Museo Fangio como gran referencia: gente que llega por el día, muchas veces de paso, y que busca en el celular dónde comer o qué hacer mientras está acá. Es una ventana corta, y el que aparece primero se la lleva.",
+        "Hay un tercer frente que suele quedar afuera: el proveedor que no le vende al público sino a otras empresas. Ahí la web no cierra la venta, abre la puerta. Te buscan antes de llamarte, para ver hace cuánto trabajás, qué marcas manejás y si tenés una dirección y un teléfono que existan. Una sola página bien hecha, con eso claro y el WhatsApp a la vista, alcanza para pasar ese filtro. Lo que no alcanza es un Facebook sin tocar desde hace dos años."
       ],
       "faqsCiudad": [
         {
@@ -40,13 +49,15 @@
       ]
     },
     "posicionamiento-seo": {
-      "title": "SEO en Balcarce: aparecé primero en Google | Traka",
+      "title": "Posicionamiento SEO en Balcarce desde $150.000 | Traka",
       "metaDescription": "Posicionamiento SEO en Balcarce: búsquedas locales y de la zona, Perfil de Empresa y Maps. Desde $150.000, con informe de lo que entra.",
       "h1": "Posicionamiento SEO en Balcarce",
       "bajada": "Que aparezcas cuando alguien busca tu rubro en Balcarce y en la zona. Arranca en $150.000 y se presupuesta según la competencia que tengas.",
+      "respuestaDirecta": "Trabajamos el posicionamiento en Google de negocios de Balcarce desde $150.000 por mes. Acá la competencia local es baja, así que con el Perfil de Empresa bien cargado y una web correcta se llega arriba antes. También trabajamos las búsquedas de la zona. Arrancamos por videollamada.",
       "contextoLocal": [
         "En una ciudad del tamaño de Balcarce la competencia por búsqueda local es baja, y eso cambia completamente el juego: muchas búsquedas de rubro más ciudad tienen pocos negocios peleándolas, así que con un Perfil de Empresa bien cargado y una web correcta se puede llegar arriba bastante rápido.",
-        "La oportunidad más grande, igual, no es la ciudad sino la zona. Muchos negocios balcarceños atienden partidos vecinos y clientes que están a varios kilómetros, y ahí lo que importa es tener bien definida el área de cobertura en el Perfil de Empresa: así apareces para quien busca desde afuera, no solo para el que ya está acá."
+        "La oportunidad más grande, igual, no es la ciudad sino la zona. Muchos negocios balcarceños atienden partidos vecinos y clientes que están a varios kilómetros, y ahí lo que importa es tener bien definida el área de cobertura en el Perfil de Empresa: así apareces para quien busca desde afuera, no solo para el que ya está acá.",
+        "Hay una búsqueda que acá vale doble: la del que está de paso. Llega por el día, no conoce nada y escribe lo que necesita con el nombre de la ciudad al lado. Ese tráfico no se gana con reseñas viejas ni con un perfil a medio cargar: necesita horarios reales, fotos actuales y la dirección bien puesta en el mapa. Son arreglos chicos, se hacen una vez y quedan trabajando para toda la temporada de visitantes."
       ],
       "faqsCiudad": [
         {
