@@ -1,35 +1,37 @@
 # Fase 1 · Seguimiento de lo publicado (T-27)
 
-Este archivo queda para completar **al publicar**, no antes. Nada de lo de abajo se
-puede dar por hecho desde el repositorio: la fecha real de publicación la fija el
-despliegue, y Search Console no se consulta desde acá.
+**Publicado el 30/12/2026.** El PR #4 se mergeó a `main` ese día y Vercel desplegó.
+Lo verificado en producción esa misma tarde: las seis redirecciones de T-09 dan 200,
+los titles nuevos están, el ejemplo de Aquabon sale con su fuente, y las quince URLs
+de la tabla responden 200.
+
+Lo que sigue abajo no se puede hacer desde el repositorio: Search Console se consulta
+a mano.
 
 ## 1 · Fecha de publicación de cada landing
 
-Anotar la fecha del día en que la página queda accesible en producción.
-
 | Página | URL | Publicada el |
 |---|---|---|
-| Branding en Mar del Plata (T-15) | `/servicios/identidad-de-marca/mar-del-plata/` | |
-| Web en Mar del Plata (T-24) | `/servicios/desarrollo-web/mar-del-plata/` | |
-| SEO en Mar del Plata (T-25) | `/servicios/posicionamiento-seo/mar-del-plata/` | |
-| Web en Tandil (T-26) | `/servicios/desarrollo-web/tandil/` | |
-| SEO en Tandil (T-26) | `/servicios/posicionamiento-seo/tandil/` | |
-| Web en Necochea (T-26) | `/servicios/desarrollo-web/necochea/` | |
-| SEO en Necochea (T-26) | `/servicios/posicionamiento-seo/necochea/` | |
-| Web en Miramar (T-26) | `/servicios/desarrollo-web/miramar/` | |
-| SEO en Miramar (T-26) | `/servicios/posicionamiento-seo/miramar/` | |
-| Web en Balcarce (T-26) | `/servicios/desarrollo-web/balcarce/` | |
-| SEO en Balcarce (T-26) | `/servicios/posicionamiento-seo/balcarce/` | |
-| Web en Tres Arroyos (T-26) | `/servicios/desarrollo-web/tres-arroyos/` | |
-| SEO en Tres Arroyos (T-26) | `/servicios/posicionamiento-seo/tres-arroyos/` | |
-| Caso Aquabon (T-16) | `/proyectos/aquabon/` | |
-| Caso Tintorería Constitución (T-23) | `/proyectos/tintoreria-constitucion/` | |
+| Branding en Mar del Plata (T-15) | `/servicios/identidad-de-marca/mar-del-plata/` | 30/12/2026 |
+| Web en Mar del Plata (T-24) | `/servicios/desarrollo-web/mar-del-plata/` | 30/12/2026 |
+| SEO en Mar del Plata (T-25) | `/servicios/posicionamiento-seo/mar-del-plata/` | 30/12/2026 |
+| Web en Tandil (T-26) | `/servicios/desarrollo-web/tandil/` | 30/12/2026 |
+| SEO en Tandil (T-26) | `/servicios/posicionamiento-seo/tandil/` | 30/12/2026 |
+| Web en Necochea (T-26) | `/servicios/desarrollo-web/necochea/` | 30/12/2026 |
+| SEO en Necochea (T-26) | `/servicios/posicionamiento-seo/necochea/` | 30/12/2026 |
+| Web en Miramar (T-26) | `/servicios/desarrollo-web/miramar/` | 30/12/2026 |
+| SEO en Miramar (T-26) | `/servicios/posicionamiento-seo/miramar/` | 30/12/2026 |
+| Web en Balcarce (T-26) | `/servicios/desarrollo-web/balcarce/` | 30/12/2026 |
+| SEO en Balcarce (T-26) | `/servicios/posicionamiento-seo/balcarce/` | 30/12/2026 |
+| Web en Tres Arroyos (T-26) | `/servicios/desarrollo-web/tres-arroyos/` | 30/12/2026 |
+| SEO en Tres Arroyos (T-26) | `/servicios/posicionamiento-seo/tres-arroyos/` | 30/12/2026 |
+| Caso Aquabon (T-16) | `/proyectos/aquabon/` | 30/12/2026 |
+| Caso Tintorería Constitución (T-23) | `/proyectos/tintoreria-constitucion/` | 30/12/2026 |
 
 ## 2 · Pedir indexación el mismo día
 
-En Search Console, Inspección de URLs → *Solicitar indexación*, para las tres que
-pide el plan:
+Pendiente al 30/12/2026. En Search Console, Inspección de URLs → *Solicitar
+indexación*, para las tres que pide el plan:
 
 1. `/servicios/identidad-de-marca/mar-del-plata/` (T-15)
 2. `/servicios/desarrollo-web/mar-del-plata/` (T-24)
@@ -40,8 +42,8 @@ semanas siguen sin indexar, pedirlas una por una igual.
 
 ## 3 · Revisión a los 28 días
 
-Antes de tocar nada más, mirar en Search Console el período de 28 días posterior a
-la publicación, comparado con los 28 anteriores:
+A partir del **27/01/2027**, que son 28 días desde la publicación. Antes de tocar
+nada más, mirar en Search Console ese período comparado con los 28 anteriores:
 
 - Impresiones y clics de cada URL de la tabla.
 - Consultas nuevas que aparecen con nombre de ciudad.
